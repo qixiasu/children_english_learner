@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'screens/splash_screen.dart';
+import 'screens/home_screen.dart';
 
 class ChildrenEnglishLearnerApp extends StatelessWidget {
   const ChildrenEnglishLearnerApp({super.key});
