@@ -1,0 +1,39 @@
+// ignore_for_file: constant_identifier_names
+
+class AppConstants {
+  // API配置
+  static const azureSpeechApiKey = 'YOUR_AZURE_SPEECH_API_KEY';
+  static const azureSpeechRegion = 'eastus';
+  static const azurePronunciationAssessmentUrl =
+      'https://$azureSpeechRegion.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=en-US';
+
+  // 音频配置
+  static const defaultRecordingDuration = 5; // 默认录音时长（秒）
+  static const audioSampleRate = 16000; // 采样率
+  static const audioChannels = 1; // 声道数
+
+  // 数据库配置
+  static const databaseName = 'english_learner.db';
+  static const databaseVersion = 1;
+
+  // 游戏化配置
+  static const maxStarsPerSentence = 3;
+  static const starThresholds = [70.0, 80.0, 90.0]; // 1星, 2星, 3星阈值
+
+  // 分类定义
+  static const CATEGORIES = [
+    {'id': 'animals', 'name': '动物世界', 'icon': '🐶'},
+    {'id': 'family', 'name': '家庭生活', 'icon': '🏠'},
+    {'id': 'school', 'name': '学校生活', 'icon': '🏫'},
+    {'id': 'food', 'name': '食物水果', 'icon': '🍎'},
+    {'id': 'transport', 'name': '交通工具', 'icon': '🚗'},
+    {'id': 'colors', 'name': '颜色形状', 'icon': '🎨'},
+  ];
+
+  // 难度定义
+  static const DIFFICULTIES = [
+    {'level': 1, 'name': '简单', 'icon': '⭐'},
+    {'level': 2, 'name': '中等', 'icon': '⭐⭐'},
+    {'level': 3, 'name': '困难', 'icon': '⭐⭐⭐'},
+  ];
+}

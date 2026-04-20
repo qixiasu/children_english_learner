@@ -1,0 +1,114 @@
+{
+  "categories": [
+    {
+      "id": "animals",
+      "name": "动物世界",
+      "icon": "🐶",
+      "description": "学习各种动物的英语表达"
+    },
+    {
+      "id": "family",
+      "name": "家庭生活",
+      "icon": "🏠",
+      "description": "学习家庭成员的英语表达"
+    },
+    {
+      "id": "school",
+      "name": "学校生活",
+      "icon": "🏫",
+      "description": "学习学校相关英语表达"
+    },
+    {
+      "id": "food",
+      "name": "食物水果",
+      "icon": "🍎",
+      "description": "学习食物和水果的英语表达"
+    },
+    {
+      "id": "transport",
+      "name": "交通工具",
+      "icon": "🚗",
+      "description": "学习交通工具的英语表达"
+    },
+    {
+      "id": "colors",
+      "name": "颜色形状",
+      "icon": "🎨",
+      "description": "学习颜色和形状的英语表达"
+    }
+  ],
+  "sentences": [
+    {
+      "id": "animal_001",
+      "text": "The cat is sleeping.",
+      "audio_path": "assets/audio/animals/cat_sleeping.wav",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": ["cat", "sleep", "animal"]
+    },
+    {
+      "id": "animal_002",
+      "text": "The dog is running in the park.",
+      "audio_path": "assets/audio/animals/dog_running.wav",
+      "category": "animals",
+      "difficulty": 2,
+      "keywords": ["dog", "run", "park", "animal"]
+    },
+    {
+      "id": "animal_003",
+      "text": "The bird is singing on the tree.",
+      "audio_path": "assets/audio/animals/bird_singing.wav",
+      "category": "animals",
+      "difficulty": 2,
+      "keywords": ["bird", "sing", "tree", "animal"]
+    },
+    {
+      "id": "family_001",
+      "text": "My mother is cooking dinner.",
+      "audio_path": "assets/audio/family/mother_cooking.wav",
+      "category": "family",
+      "difficulty": 1,
+      "keywords": ["mother", "cook", "dinner", "family"]
+    },
+    {
+      "id": "family_002",
+      "text": "My father is reading a newspaper.",
+      "audio_path": "assets/audio/family/father_reading.wav",
+      "category": "family",
+      "difficulty": 2,
+      "keywords": ["father", "read", "newspaper", "family"]
+    },
+    {
+      "id": "school_001",
+      "text": "The teacher is writing on the blackboard.",
+      "audio_path": "assets/audio/school/teacher_writing.wav",
+      "category": "school",
+      "difficulty": 2,
+      "keywords": ["teacher", "write", "blackboard", "school"]
+    },
+    {
+      "id": "food_001",
+      "text": "I like to eat apples.",
+      "audio_path": "assets/audio/food/eat_apples.wav",
+      "category": "food",
+      "difficulty": 1,
+      "keywords": ["eat", "apple", "fruit", "food"]
+    },
+    {
+      "id": "transport_001",
+      "text": "The car is red.",
+      "audio_path": "assets/audio/transport/red_car.wav",
+      "category": "transport",
+      "difficulty": 1,
+      "keywords": ["car", "red", "transport"]
+    },
+    {
+      "id": "colors_001",
+      "text": "The circle is blue.",
+      "audio_path": "assets/audio/colors/blue_circle.wav",
+      "category": "colors",
+      "difficulty": 1,
+      "keywords": ["circle", "blue", "color", "shape"]
+    }
+  ]
+}
