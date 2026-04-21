@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
+import 'package:children_english_learner/navigation/app_router.dart';
 import 'package:children_english_learner/providers/app_provider.dart';
 import 'package:children_english_learner/widgets/category_card.dart';
 import 'package:children_english_learner/utils/constants.dart';
@@ -45,13 +47,8 @@ class HomeScreen extends StatelessWidget {
           isSelected: isSelected,
           onTap: () {
             appProvider.selectCategory(categoryId);
-            // TODO: Navigate to category detail screen
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text('即将进入: ${category['name']}'),
-                duration: const Duration(seconds: 1),
-              ),
-            );
+            // 导航到学习页面
+            context.go(AppRoutes.learning);
           },
         );
       },

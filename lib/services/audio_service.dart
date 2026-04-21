@@ -55,6 +55,8 @@ class AudioService {
       await _player.stop();
       await _player.setFilePath(audioPath);
       await _player.play();
+      // 等待播放完成
+      await _player.playerStateStream.firstWhere((state) => !state.playing);
     } on Exception catch (e) {
       debugPrint('Error playing audio: $e');
       rethrow;
@@ -66,6 +68,8 @@ class AudioService {
       await _player.stop();
       await _player.setUrl(audioUrl);
       await _player.play();
+      // 等待播放完成
+      await _player.playerStateStream.firstWhere((state) => !state.playing);
     } on Exception catch (e) {
       debugPrint('Error playing audio from URL: $e');
       rethrow;
