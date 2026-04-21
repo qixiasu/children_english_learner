@@ -27,7 +27,7 @@ class CategoryCard extends StatelessWidget {
   final String description;
 
   /// 点击回调
-  final VoidCallback onTap;
+  final void Function() onTap;
 
   /// 是否被选中
   final bool isSelected;

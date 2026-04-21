@@ -38,6 +38,7 @@ class _LearningScreenState extends State<LearningScreen>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _initServices();
+    _loadSentencesAfterFrame();
   }
 
   Future<void> _initServices() async {
@@ -45,6 +46,16 @@ class _LearningScreenState extends State<LearningScreen>
     _assessmentService =
         AssessmentServiceFactory.createService(ApiProvider.azure);
     await _audioService.initialization;
+  }
+
+  void _loadSentencesAfterFrame() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final appProvider = Provider.of<AppProvider>(context, listen: false);
+      final selectedCategory = appProvider.selectedCategoryId;
+      if (selectedCategory != null) {
+        appProvider.loadSentencesByCategory(selectedCategory);
+      }
+    });
   }
 
   @override
