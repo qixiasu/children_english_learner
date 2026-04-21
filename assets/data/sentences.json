@@ -35,80 +35,926 @@
       "name": "颜色形状",
       "icon": "🎨",
       "description": "学习颜色和形状的英语表达"
+    },
+    {
+      "id": "daily",
+      "name": "日常生活",
+      "icon": "📅",
+      "description": "日常生活常用表达"
     }
   ],
   "sentences": [
     {
-      "id": "animal_001",
-      "text": "The cat is sleeping.",
-      "audio_path": "assets/audio/animals/animal_001.mp3",
+      "id": "qhs_ed200172-9586-4db5-a9c3-f2efe873a08e",
+      "text": "The tub has a white plug.",
+      "audio_path": "assets/audio/animals/qhs_ed200172-9586-4db5-a9c3-f2efe873a08e.mp3",
       "category": "animals",
       "difficulty": 1,
-      "keywords": ["cat", "sleep", "animal"]
+      "keywords": []
     },
     {
-      "id": "animal_002",
-      "text": "The dog is running in the park.",
-      "audio_path": "assets/audio/animals/animal_002.mp3",
+      "id": "qhs_73a7586d-8524-467c-9397-454e9296c390",
+      "text": "Her plant is going to wilt.",
+      "audio_path": "assets/audio/animals/qhs_73a7586d-8524-467c-9397-454e9296c390.mp3",
       "category": "animals",
-      "difficulty": 2,
-      "keywords": ["dog", "run", "park", "animal"]
+      "difficulty": 1,
+      "keywords": []
     },
     {
-      "id": "animal_003",
-      "text": "The bird is singing on the tree.",
-      "audio_path": "assets/audio/animals/animal_003.mp3",
+      "id": "qhs_3cdd9bae-4dca-4e94-ba9a-287a76403109",
+      "text": "I will give him a big slice.",
+      "audio_path": "assets/audio/animals/qhs_3cdd9bae-4dca-4e94-ba9a-287a76403109.mp3",
       "category": "animals",
-      "difficulty": 2,
-      "keywords": ["bird", "sing", "tree", "animal"]
-    },
-    {
-      "id": "family_001",
-      "text": "My mother is cooking dinner.",
-      "audio_path": "assets/audio/family/family_001.mp3",
-      "category": "family",
       "difficulty": 1,
-      "keywords": ["mother", "cook", "dinner", "family"]
+      "keywords": []
     },
     {
-      "id": "family_002",
-      "text": "My father is reading a newspaper.",
-      "audio_path": "assets/audio/family/family_002.mp3",
-      "category": "family",
-      "difficulty": 2,
-      "keywords": ["father", "read", "newspaper", "family"]
-    },
-    {
-      "id": "school_001",
-      "text": "The teacher is writing on the blackboard.",
-      "audio_path": "assets/audio/school/school_001.mp3",
-      "category": "school",
-      "difficulty": 2,
-      "keywords": ["teacher", "write", "blackboard", "school"]
-    },
-    {
-      "id": "food_001",
-      "text": "I like to eat apples.",
-      "audio_path": "assets/audio/food/food_001.mp3",
-      "category": "food",
+      "id": "qhs_86f89a69-0b81-42a2-b99b-2a47cf300ce1",
+      "text": "His old globe is round and big.",
+      "audio_path": "assets/audio/animals/qhs_86f89a69-0b81-42a2-b99b-2a47cf300ce1.mp3",
+      "category": "animals",
       "difficulty": 1,
-      "keywords": ["eat", "apple", "fruit", "food"]
+      "keywords": []
     },
     {
-      "id": "transport_001",
-      "text": "The car is red.",
-      "audio_path": "assets/audio/transport/transport_001.mp3",
-      "category": "transport",
+      "id": "qhs_81ad9edb-e5d7-4f30-bba2-31358af0311e",
+      "text": "How can a blimp go up and down?",
+      "audio_path": "assets/audio/animals/qhs_81ad9edb-e5d7-4f30-bba2-31358af0311e.mp3",
+      "category": "animals",
       "difficulty": 1,
-      "keywords": ["car", "red", "transport"]
+      "keywords": []
     },
     {
-      "id": "colors_001",
-      "text": "The circle is blue.",
-      "audio_path": "assets/audio/colors/colors_001.mp3",
-      "category": "colors",
+      "id": "qhs_03078a06-06ae-4c4a-8be1-03427bd5e78c",
+      "text": "Just put them in the sink.",
+      "audio_path": "assets/audio/animals/qhs_03078a06-06ae-4c4a-8be1-03427bd5e78c.mp3",
+      "category": "animals",
       "difficulty": 1,
-      "keywords": ["circle", "blue", "color", "shape"]
+      "keywords": []
+    },
+    {
+      "id": "qhs_43663215-53b3-466e-ab96-ad44c12296e1",
+      "text": "Do you know how to play golf?",
+      "audio_path": "assets/audio/animals/qhs_43663215-53b3-466e-ab96-ad44c12296e1.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_b28b0583-cf81-4239-954e-7398449a94d3",
+      "text": "Please let him put up the flag.",
+      "audio_path": "assets/audio/animals/qhs_b28b0583-cf81-4239-954e-7398449a94d3.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_58c5393f-395c-41bf-932f-6a08752af5d2",
+      "text": "We live over by the slope.",
+      "audio_path": "assets/audio/animals/qhs_58c5393f-395c-41bf-932f-6a08752af5d2.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_95f25c6e-0cc0-468f-b861-c74276e64bcd",
+      "text": "She may not want to eat the crust.",
+      "audio_path": "assets/audio/animals/qhs_95f25c6e-0cc0-468f-b861-c74276e64bcd.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_b2a73680-2e32-4410-9f3d-943375f1c1c4",
+      "text": "All of them are in that trunk.",
+      "audio_path": "assets/audio/animals/qhs_b2a73680-2e32-4410-9f3d-943375f1c1c4.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_6ae13b03-c05a-4870-a662-a7df0916118a",
+      "text": "How old is that frog over there?",
+      "audio_path": "assets/audio/animals/qhs_6ae13b03-c05a-4870-a662-a7df0916118a.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_29d6f5d5-a0ff-4112-94f7-7e8297913c9e",
+      "text": "All at once, he went down and broke.",
+      "audio_path": "assets/audio/animals/qhs_29d6f5d5-a0ff-4112-94f7-7e8297913c9e.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_f2eed0a4-3e10-4889-8863-c7da01dc2efa",
+      "text": "Open the clam to see what is there.",
+      "audio_path": "assets/audio/animals/qhs_f2eed0a4-3e10-4889-8863-c7da01dc2efa.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_a1da0d2f-c4d8-46bb-9751-93587bc3335a",
+      "text": "Stan came over to help him up.",
+      "audio_path": "assets/audio/animals/qhs_a1da0d2f-c4d8-46bb-9751-93587bc3335a.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_9e1028be-65b4-497c-96e1-34b18ffc1b14",
+      "text": "She's going to put her mask on.",
+      "audio_path": "assets/audio/animals/qhs_9e1028be-65b4-497c-96e1-34b18ffc1b14.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_711c306d-c8ca-4b8a-b8a7-c066eca6d857",
+      "text": "That lamp has a round base.",
+      "audio_path": "assets/audio/animals/qhs_711c306d-c8ca-4b8a-b8a7-c066eca6d857.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_3ce02304-04a0-4264-9460-d15f4b289f54",
+      "text": "Could you help me fold some please?",
+      "audio_path": "assets/audio/animals/qhs_3ce02304-04a0-4264-9460-d15f4b289f54.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_039a1f25-c2bd-4fa8-8aca-27cb65417c5a",
+      "text": "The wind will stop after that.",
+      "audio_path": "assets/audio/animals/qhs_039a1f25-c2bd-4fa8-8aca-27cb65417c5a.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_49aeeff6-c88d-4d9e-a363-fad2bdd0c84d",
+      "text": "They will take the cast off now.",
+      "audio_path": "assets/audio/animals/qhs_49aeeff6-c88d-4d9e-a363-fad2bdd0c84d.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_4cfdb24e-ecde-4a73-93e1-860531c1c363",
+      "text": "Did you thank her for the new dress?",
+      "audio_path": "assets/audio/animals/qhs_4cfdb24e-ecde-4a73-93e1-860531c1c363.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_2e6e94f2-6ee4-4ccb-9e8b-ac0acd27f45d",
+      "text": "We do not want them to melt.",
+      "audio_path": "assets/audio/animals/qhs_2e6e94f2-6ee4-4ccb-9e8b-ac0acd27f45d.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_5b50e8c8-0d02-4ef8-9ed7-a7ec215f3aba",
+      "text": "Then he will jump into the raft.",
+      "audio_path": "assets/audio/animals/qhs_5b50e8c8-0d02-4ef8-9ed7-a7ec215f3aba.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_ddf30212-ffb7-44d0-86c1-b4a9b48994aa",
+      "text": "I think that the vest is too little.",
+      "audio_path": "assets/audio/animals/qhs_ddf30212-ffb7-44d0-86c1-b4a9b48994aa.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_59102fb7-c31d-4fac-bc05-afaeddcfd34a",
+      "text": "Walk away from the yellow and black wasp.",
+      "audio_path": "assets/audio/animals/qhs_59102fb7-c31d-4fac-bc05-afaeddcfd34a.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_79a5a654-c106-4aba-9654-76fe632ca8e3",
+      "text": "We were there to see her act.",
+      "audio_path": "assets/audio/animals/qhs_79a5a654-c106-4aba-9654-76fe632ca8e3.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_3a3acd2e-9cd4-4482-959d-dd05ac640e8a",
+      "text": "When do we get to make a craft?",
+      "audio_path": "assets/audio/animals/qhs_3a3acd2e-9cd4-4482-959d-dd05ac640e8a.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_0cda7447-8766-4068-af59-0c822463cb24",
+      "text": "I always take a bath after work.",
+      "audio_path": "assets/audio/animals/qhs_0cda7447-8766-4068-af59-0c822463cb24.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_ac2d561d-9a32-40ee-8cee-f9e59a60b370",
+      "text": "Walk around the path to get home.",
+      "audio_path": "assets/audio/animals/qhs_ac2d561d-9a32-40ee-8cee-f9e59a60b370.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_f697be3c-be5a-428c-869f-3e6de786f4ce",
+      "text": "Put on a shirt because it is cold.",
+      "audio_path": "assets/audio/animals/qhs_f697be3c-be5a-428c-869f-3e6de786f4ce.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_196f4f28-b926-4468-8f45-246525d85f25",
+      "text": "Have you ever been to that shop?",
+      "audio_path": "assets/audio/animals/qhs_196f4f28-b926-4468-8f45-246525d85f25.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_8422efdb-249f-404e-8db6-c7d9aa4f3e75",
+      "text": "Get in fast before the storm comes!",
+      "audio_path": "assets/audio/animals/qhs_8422efdb-249f-404e-8db6-c7d9aa4f3e75.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_78be3542-3c0f-4def-a795-d61f623c35d4",
+      "text": "She was the best nurse around.",
+      "audio_path": "assets/audio/animals/qhs_78be3542-3c0f-4def-a795-d61f623c35d4.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_062cf64b-c7a0-467e-a4ea-16192faa539e",
+      "text": "Both of them are very sick right now.",
+      "audio_path": "assets/audio/animals/qhs_062cf64b-c7a0-467e-a4ea-16192faa539e.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_6aa9d51f-59f0-4a8b-ba3e-e9535bd33ef4",
+      "text": "We could buy a green one at the store.",
+      "audio_path": "assets/audio/animals/qhs_6aa9d51f-59f0-4a8b-ba3e-e9535bd33ef4.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_6a14e9ea-6cc8-4b23-ab01-a26a6166f25f",
+      "text": "Use the phone to call the girl.",
+      "audio_path": "assets/audio/animals/qhs_6a14e9ea-6cc8-4b23-ab01-a26a6166f25f.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_5472f5a0-081c-4c7f-945b-a42c09663cbf",
+      "text": "The corn was too cold to eat.",
+      "audio_path": "assets/audio/animals/qhs_5472f5a0-081c-4c7f-945b-a42c09663cbf.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_a8119f51-b5b0-40ac-9713-c471f1dd57bb",
+      "text": "Does she know the shark is there?",
+      "audio_path": "assets/audio/animals/qhs_a8119f51-b5b0-40ac-9713-c471f1dd57bb.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_c24d67d7-3f1d-4e6a-a30a-cd1b906b4f5a",
+      "text": "I don't know how to play chess.",
+      "audio_path": "assets/audio/animals/qhs_c24d67d7-3f1d-4e6a-a30a-cd1b906b4f5a.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_58404b27-7c51-4a04-9e05-c30babf21d33",
+      "text": "His fast car is the best!",
+      "audio_path": "assets/audio/animals/qhs_58404b27-7c51-4a04-9e05-c30babf21d33.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_7879dc76-86a0-4e2a-8001-d41ba10a6acf",
+      "text": "They must first eat their lunch.",
+      "audio_path": "assets/audio/animals/qhs_7879dc76-86a0-4e2a-8001-d41ba10a6acf.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_21e6b048-cfea-4c78-b5d4-d98099f0ec7f",
+      "text": "She found five shells on the shore.",
+      "audio_path": "assets/audio/animals/qhs_21e6b048-cfea-4c78-b5d4-d98099f0ec7f.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_32c468d8-de2a-4b16-8337-4c5bf663964f",
+      "text": "He found the lost blue sock.",
+      "audio_path": "assets/audio/animals/qhs_32c468d8-de2a-4b16-8337-4c5bf663964f.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_f3852dcc-58c0-42f9-93aa-17111aa44d5b",
+      "text": "She gave me a whisk to stir with.",
+      "audio_path": "assets/audio/animals/qhs_f3852dcc-58c0-42f9-93aa-17111aa44d5b.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_7c7b5bc1-bd30-4e9d-9ee5-efc7a43bb463",
+      "text": "Our big ship goes very fast.",
+      "audio_path": "assets/audio/animals/qhs_7c7b5bc1-bd30-4e9d-9ee5-efc7a43bb463.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_e018832b-41a5-4079-98ab-4c7fea89bff0",
+      "text": "We ran around the green bush.",
+      "audio_path": "assets/audio/animals/qhs_e018832b-41a5-4079-98ab-4c7fea89bff0.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_9ffc5d38-562d-46d9-a11a-d0d54eba9704",
+      "text": "The horse went into its barn.",
+      "audio_path": "assets/audio/animals/qhs_9ffc5d38-562d-46d9-a11a-d0d54eba9704.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_e484ec8b-c2df-405f-a358-5ebe5fcc2f40",
+      "text": "We made a shake in the blender.",
+      "audio_path": "assets/audio/animals/qhs_e484ec8b-c2df-405f-a358-5ebe5fcc2f40.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_bfc0023e-3672-4de4-a4be-17dca32a704e",
+      "text": "How many fingers do you see?",
+      "audio_path": "assets/audio/animals/qhs_bfc0023e-3672-4de4-a4be-17dca32a704e.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_e819b963-d131-4fa3-9887-1568814919fa",
+      "text": "Would you please turn that off?",
+      "audio_path": "assets/audio/animals/qhs_e819b963-d131-4fa3-9887-1568814919fa.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_081ca9e9-037c-4d3b-9890-bd2e67860daa",
+      "text": "Does he like green or blue more?",
+      "audio_path": "assets/audio/animals/qhs_081ca9e9-037c-4d3b-9890-bd2e67860daa.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_99448a58-9355-4565-a02d-80a23e352cf9",
+      "text": "First, you must pull off your jacket.",
+      "audio_path": "assets/audio/animals/qhs_99448a58-9355-4565-a02d-80a23e352cf9.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_57e9a0fc-cc27-453a-a6c9-65f60244757e",
+      "text": "Whisper to me what you read.",
+      "audio_path": "assets/audio/animals/qhs_57e9a0fc-cc27-453a-a6c9-65f60244757e.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_51953a7d-52b8-4fa8-b9e4-477b6a1f278c",
+      "text": "Would we turn right or left?",
+      "audio_path": "assets/audio/animals/qhs_51953a7d-52b8-4fa8-b9e4-477b6a1f278c.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_b5b7ea18-8d4c-44d8-99d1-e1639049c42c",
+      "text": "The bird will sing a pretty song.",
+      "audio_path": "assets/audio/animals/qhs_b5b7ea18-8d4c-44d8-99d1-e1639049c42c.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_cd3f3fbe-ce73-4755-b024-5bd5573e6910",
+      "text": "The fox will sit in the chair.",
+      "audio_path": "assets/audio/animals/qhs_cd3f3fbe-ce73-4755-b024-5bd5573e6910.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_b36504d0-f933-40a4-a7b8-4356cbadabe3",
+      "text": "Before I sleep, I always brush my teeth.",
+      "audio_path": "assets/audio/animals/qhs_b36504d0-f933-40a4-a7b8-4356cbadabe3.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_e1b4f365-d003-4e13-a95c-2726a49805cd",
+      "text": "Tell me what is in your purse.",
+      "audio_path": "assets/audio/animals/qhs_e1b4f365-d003-4e13-a95c-2726a49805cd.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_4a879897-ac83-4a4b-9ac5-7a81fa473bee",
+      "text": "Their church is white and brown.",
+      "audio_path": "assets/audio/animals/qhs_4a879897-ac83-4a4b-9ac5-7a81fa473bee.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_c68c3c82-6262-4f8c-a964-5a7617dbd61f",
+      "text": "Which one of these jars has bugs?",
+      "audio_path": "assets/audio/animals/qhs_c68c3c82-6262-4f8c-a964-5a7617dbd61f.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_cf0ea33e-4ab7-4cfc-8c5a-6c693b410ab9",
+      "text": "Would you please give me those forks?",
+      "audio_path": "assets/audio/animals/qhs_cf0ea33e-4ab7-4cfc-8c5a-6c693b410ab9.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_ea5ececb-3f3d-438b-ba03-ff12bcb92530",
+      "text": "We could sit upon that chest.",
+      "audio_path": "assets/audio/animals/qhs_ea5ececb-3f3d-438b-ba03-ff12bcb92530.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_d159afeb-6df4-44ca-bd63-ce04cc31f60e",
+      "text": "They gave us a big trophy.",
+      "audio_path": "assets/audio/animals/qhs_d159afeb-6df4-44ca-bd63-ce04cc31f60e.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_900c7f53-5f0c-40e7-b3ba-2987c9954d2d",
+      "text": "I would use the horn to play it.",
+      "audio_path": "assets/audio/animals/qhs_900c7f53-5f0c-40e7-b3ba-2987c9954d2d.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_322e2161-4436-4803-9573-446275c7f5c1",
+      "text": "The song of that harp was very pretty.",
+      "audio_path": "assets/audio/animals/qhs_322e2161-4436-4803-9573-446275c7f5c1.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_3fb57baf-01d2-489d-849a-6b3f3d9a7027",
+      "text": "Please wash the dirt off of it.",
+      "audio_path": "assets/audio/animals/qhs_3fb57baf-01d2-489d-849a-6b3f3d9a7027.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_957fb923-0684-40de-b1c4-88152a103cac",
+      "text": "Do you know which booth to sit at?",
+      "audio_path": "assets/audio/animals/qhs_957fb923-0684-40de-b1c4-88152a103cac.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_a69a5b7f-fcd8-4889-9780-8d775f0aa945",
+      "text": "Why don't you come see the whales?",
+      "audio_path": "assets/audio/animals/qhs_a69a5b7f-fcd8-4889-9780-8d775f0aa945.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_44ed5fbb-4ced-4f2e-a539-c5316acdbb77",
+      "text": "When you wish upon a star...",
+      "audio_path": "assets/audio/animals/qhs_44ed5fbb-4ced-4f2e-a539-c5316acdbb77.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_7aac84b5-76f5-439f-a6e7-a4dc5d9d7bf5",
+      "text": "I have to go back to work.",
+      "audio_path": "assets/audio/animals/qhs_7aac84b5-76f5-439f-a6e7-a4dc5d9d7bf5.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_c2e847e3-0764-4ee3-874a-52325b7dd7d8",
+      "text": "Would you like to see the dolphin?",
+      "audio_path": "assets/audio/animals/qhs_c2e847e3-0764-4ee3-874a-52325b7dd7d8.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_d0f3a890-052c-4aca-b4c4-83e3e755a258",
+      "text": "Please write some math with your black marker.",
+      "audio_path": "assets/audio/animals/qhs_d0f3a890-052c-4aca-b4c4-83e3e755a258.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_26684b58-570c-4894-8c9f-e71ece7843cf",
+      "text": "Does your fish want to eat?",
+      "audio_path": "assets/audio/animals/qhs_26684b58-570c-4894-8c9f-e71ece7843cf.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_178c7184-ffdd-47df-8dcb-7d5b246aa33e",
+      "text": "He will write about a strong knight.",
+      "audio_path": "assets/audio/animals/qhs_178c7184-ffdd-47df-8dcb-7d5b246aa33e.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_dc31e422-4124-4ed9-9d9c-d53c456686ce",
+      "text": "We better not let the food spoil.",
+      "audio_path": "assets/audio/animals/qhs_dc31e422-4124-4ed9-9d9c-d53c456686ce.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_08ddff8b-c991-4e72-a326-75790627ea01",
+      "text": "The cowboy will bring me a toy.",
+      "audio_path": "assets/audio/animals/qhs_08ddff8b-c991-4e72-a326-75790627ea01.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_882e54e8-1769-4ef6-a22d-afb742136585",
+      "text": "Could you carry the can of paint?",
+      "audio_path": "assets/audio/animals/qhs_882e54e8-1769-4ef6-a22d-afb742136585.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_63608e2a-8e8e-4135-a7d6-0d8fe08dcddc",
+      "text": "She will scrub the floor clean.",
+      "audio_path": "assets/audio/animals/qhs_63608e2a-8e8e-4135-a7d6-0d8fe08dcddc.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_beebfab8-8980-41fa-932c-685225e1ccdf",
+      "text": "You could cut the steak with the knife.",
+      "audio_path": "assets/audio/animals/qhs_beebfab8-8980-41fa-932c-685225e1ccdf.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_db8507ac-18dd-4252-b83c-029997f7eadc",
+      "text": "When you are done, put your tray away.",
+      "audio_path": "assets/audio/animals/qhs_db8507ac-18dd-4252-b83c-029997f7eadc.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_5a1be0e7-4688-497c-96d3-80a86eed4369",
+      "text": "Please do not draw on the screen.",
+      "audio_path": "assets/audio/animals/qhs_5a1be0e7-4688-497c-96d3-80a86eed4369.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_0c73ff04-b626-407c-8a81-cc0b7fe0a4d3",
+      "text": "I would drink it from a straw.",
+      "audio_path": "assets/audio/animals/qhs_0c73ff04-b626-407c-8a81-cc0b7fe0a4d3.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_8f11400c-9161-4121-8a50-f28d31204443",
+      "text": "We will need eight cups of sauce.",
+      "audio_path": "assets/audio/animals/qhs_8f11400c-9161-4121-8a50-f28d31204443.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_681e7a49-b190-47f2-a1bc-b1170a5975bc",
+      "text": "Try not to fall down to the ground.",
+      "audio_path": "assets/audio/animals/qhs_681e7a49-b190-47f2-a1bc-b1170a5975bc.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_0e6cfd3f-44e4-403e-a90c-53888456c9e9",
+      "text": "Her house was far from the stream.",
+      "audio_path": "assets/audio/animals/qhs_0e6cfd3f-44e4-403e-a90c-53888456c9e9.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_3b84a7d6-3e96-41ab-93e1-fea5f1884b9a",
+      "text": "Squeeze eight full cups to make it.",
+      "audio_path": "assets/audio/animals/qhs_3b84a7d6-3e96-41ab-93e1-fea5f1884b9a.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_84722d35-ca8d-48ab-b949-ff708dd96c75",
+      "text": "We got the money from the vault.",
+      "audio_path": "assets/audio/animals/qhs_84722d35-ca8d-48ab-b949-ff708dd96c75.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_1b6bc8a0-a763-4478-a02e-fe828e586f82",
+      "text": "The sprout will grow if you help it.",
+      "audio_path": "assets/audio/animals/qhs_1b6bc8a0-a763-4478-a02e-fe828e586f82.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_c604f014-e2e7-49ea-b343-2a6999b966cf",
+      "text": "Can the box hold all of the mail?",
+      "audio_path": "assets/audio/animals/qhs_c604f014-e2e7-49ea-b343-2a6999b966cf.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_36241582-1f2a-4386-9744-3ffe24697c9a",
+      "text": "The stew is too hot to eat right now.",
+      "audio_path": "assets/audio/animals/qhs_36241582-1f2a-4386-9744-3ffe24697c9a.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_8c8404f8-65da-4e64-a1f0-9fd5d087d0bd",
+      "text": "The scrape on my arm hurt badly.",
+      "audio_path": "assets/audio/animals/qhs_8c8404f8-65da-4e64-a1f0-9fd5d087d0bd.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_fe8161d9-bb8f-493d-9453-f564ecc9249a",
+      "text": "See if you can throw it  far.",
+      "audio_path": "assets/audio/animals/qhs_fe8161d9-bb8f-493d-9453-f564ecc9249a.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_c8005571-7dcc-495f-acc4-57f6d088ffc1",
+      "text": "Keep it in a splint for two weeks.",
+      "audio_path": "assets/audio/animals/qhs_c8005571-7dcc-495f-acc4-57f6d088ffc1.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_0cca4dc8-f833-4fe5-9d35-cbc4e9e2bbc1",
+      "text": "It' is not very kind to argue.",
+      "audio_path": "assets/audio/animals/qhs_0cca4dc8-f833-4fe5-9d35-cbc4e9e2bbc1.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_9d2ee1dd-4dd2-4484-ac4f-17243c0eab3e",
+      "text": "The book made her laugh out loud.",
+      "audio_path": "assets/audio/animals/qhs_9d2ee1dd-4dd2-4484-ac4f-17243c0eab3e.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_e92e4baf-5c5f-408a-af4f-fe062d66245c",
+      "text": "A ray of light shines down on me.",
+      "audio_path": "assets/audio/animals/qhs_e92e4baf-5c5f-408a-af4f-fe062d66245c.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_cbf5a7e4-9895-4465-888e-2655d8051984",
+      "text": "How long is the string of beads?",
+      "audio_path": "assets/audio/animals/qhs_cbf5a7e4-9895-4465-888e-2655d8051984.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_90851593-452a-43cf-80e9-425b08684ae1",
+      "text": "How much money did he save?",
+      "audio_path": "assets/audio/animals/qhs_90851593-452a-43cf-80e9-425b08684ae1.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_a5144efe-5bb6-4e2b-9581-f366db082e06",
+      "text": "I like to splash myself.",
+      "audio_path": "assets/audio/animals/qhs_a5144efe-5bb6-4e2b-9581-f366db082e06.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_98ab95c7-746d-438e-a350-1e47c61c8df6",
+      "text": "I have never been in a wreck.",
+      "audio_path": "assets/audio/animals/qhs_98ab95c7-746d-438e-a350-1e47c61c8df6.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_1e6eab71-0969-4165-b0ae-568f53a3acd4",
+      "text": "She only grew seven inches so far.",
+      "audio_path": "assets/audio/animals/qhs_1e6eab71-0969-4165-b0ae-568f53a3acd4.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_66b9e813-3741-40db-aeae-517efcd84c74",
+      "text": "He will pay for his own black suit.",
+      "audio_path": "assets/audio/animals/qhs_66b9e813-3741-40db-aeae-517efcd84c74.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_9372ab25-d32e-4907-8cf2-0e70e8a9174e",
+      "text": "Please pick a squash from the garden.",
+      "audio_path": "assets/audio/animals/qhs_9372ab25-d32e-4907-8cf2-0e70e8a9174e.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_79505a09-30da-44d8-bdd8-a28bd6a4a1d1",
+      "text": "I can count seven coins in it.",
+      "audio_path": "assets/audio/animals/qhs_79505a09-30da-44d8-bdd8-a28bd6a4a1d1.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_bedfccc5-2f9e-4979-89a4-46689e22bf76",
+      "text": "Shall we play in the sprinkler today?",
+      "audio_path": "assets/audio/animals/qhs_bedfccc5-2f9e-4979-89a4-46689e22bf76.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_8f0b5e97-01d3-4b20-aa83-12aef3d9c14e",
+      "text": "Show me the flowers that he gave.",
+      "audio_path": "assets/audio/animals/qhs_8f0b5e97-01d3-4b20-aa83-12aef3d9c14e.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_eb5d5822-1f37-48c9-9d74-285e42267aa7",
+      "text": "There are six seeds inside of it.",
+      "audio_path": "assets/audio/animals/qhs_eb5d5822-1f37-48c9-9d74-285e42267aa7.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_d6d0104f-9281-49b5-b82c-002911a3dd4b",
+      "text": "It will be too small if it shrinks.",
+      "audio_path": "assets/audio/animals/qhs_d6d0104f-9281-49b5-b82c-002911a3dd4b.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_8943eace-9b38-4083-88da-cc07fbd76175",
+      "text": "She will start to strum it now.",
+      "audio_path": "assets/audio/animals/qhs_8943eace-9b38-4083-88da-cc07fbd76175.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_045937dd-056f-43f9-8211-bc0f0bc87d97",
+      "text": "My goal is to read ten books.",
+      "audio_path": "assets/audio/animals/qhs_045937dd-056f-43f9-8211-bc0f0bc87d97.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_fabdafd8-217d-41af-bd1b-f23ba9f902f3",
+      "text": "Today I want to draw a shrimp.",
+      "audio_path": "assets/audio/animals/qhs_fabdafd8-217d-41af-bd1b-f23ba9f902f3.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_195f452c-db8e-43d6-b8b5-ad29489d32cc",
+      "text": "We can get together and drink tea.",
+      "audio_path": "assets/audio/animals/qhs_195f452c-db8e-43d6-b8b5-ad29489d32cc.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_89985c53-f9b8-4546-adae-39bfd58c2bda",
+      "text": "She will try her best to sprint fast.",
+      "audio_path": "assets/audio/animals/qhs_89985c53-f9b8-4546-adae-39bfd58c2bda.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
+    },
+    {
+      "id": "qhs_ff2cd253-fa31-414d-be85-f5aa044dbdf4",
+      "text": "She will make a warm meal to eat.",
+      "audio_path": "assets/audio/animals/qhs_ff2cd253-fa31-414d-be85-f5aa044dbdf4.mp3",
+      "category": "animals",
+      "difficulty": 1,
+      "keywords": []
     }
   ]
 }

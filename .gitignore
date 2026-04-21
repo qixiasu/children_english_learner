@@ -63,3 +63,6 @@ ios/Runner.xcworkspace/xcuserdata/
 # OS temporary files
 Thumbs.db
 Desktop.ini
+
+
+*.mp3
