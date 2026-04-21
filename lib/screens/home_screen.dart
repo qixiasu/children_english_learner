@@ -45,10 +45,13 @@ class HomeScreen extends StatelessWidget {
           icon: category['icon'] as String,
           description: _getCategoryDescription(categoryId),
           isSelected: isSelected,
-          onTap: () {
+          onTap: () async {
             appProvider.selectCategory(categoryId);
-            // 导航到学习页面
-            context.go(AppRoutes.learning);
+            // 加载该分类的句子并导航到学习页面
+            await appProvider.loadSentencesByCategory(categoryId);
+            if (context.mounted) {
+              context.go(AppRoutes.learning);
+            }
           },
         );
       },
