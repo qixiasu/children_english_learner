@@ -7,21 +7,22 @@ import 'database_service.dart';
 class SentenceRepository {
   final DatabaseService _dbService;
   final Uuid _uuid = const Uuid();
-  bool _isInitialized = false;
 
   SentenceRepository(this._dbService);
 
   Future<void> initialize() async {
-    if (_isInitialized) return;
-
-    // 检查数据库中是否已有句子
+    // 每次都检查，确保句子数据已加载
+    // 即使之前初始化过，如果句子为空也重新加载
     final categories = await _dbService.getAllCategories();
     final totalCount = await _dbService.countSentences();
     if (categories.isEmpty || totalCount == 0) {
+      // ignore: avoid_print
+      print('No sentences found in DB, loading from assets...');
       await _loadInitialSentences();
+      final afterCount = await _dbService.countSentences();
+      // ignore: avoid_print
+      print('Loaded $afterCount sentences from assets');
     }
-
-    _isInitialized = true;
   }
 
   Future<void> _loadInitialSentences() async {
