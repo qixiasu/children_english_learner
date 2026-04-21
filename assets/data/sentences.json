@@ -41,7 +41,7 @@
     {
       "id": "animal_001",
       "text": "The cat is sleeping.",
-      "audio_path": "assets/audio/animals/cat_sleeping.wav",
+      "audio_path": "https://actions.google.com/sounds/v1/ambiences/cat_purr.ogg",
       "category": "animals",
       "difficulty": 1,
       "keywords": ["cat", "sleep", "animal"]
@@ -49,7 +49,7 @@
     {
       "id": "animal_002",
       "text": "The dog is running in the park.",
-      "audio_path": "assets/audio/animals/dog_running.wav",
+      "audio_path": "https://actions.google.com/sounds/v1/animals/dog_barking.ogg",
       "category": "animals",
       "difficulty": 2,
       "keywords": ["dog", "run", "park", "animal"]
@@ -57,7 +57,7 @@
     {
       "id": "animal_003",
       "text": "The bird is singing on the tree.",
-      "audio_path": "assets/audio/animals/bird_singing.wav",
+      "audio_path": "https://actions.google.com/sounds/v1/animals/bird_singing.ogg",
       "category": "animals",
       "difficulty": 2,
       "keywords": ["bird", "sing", "tree", "animal"]
@@ -65,7 +65,7 @@
     {
       "id": "family_001",
       "text": "My mother is cooking dinner.",
-      "audio_path": "assets/audio/family/mother_cooking.wav",
+      "audio_path": "https://actions.google.com/sounds/v1/food/cooking_frying.ogg",
       "category": "family",
       "difficulty": 1,
       "keywords": ["mother", "cook", "dinner", "family"]
@@ -73,7 +73,7 @@
     {
       "id": "family_002",
       "text": "My father is reading a newspaper.",
-      "audio_path": "assets/audio/family/father_reading.wav",
+      "audio_path": "https://actions.google.com/sounds/v1/ambiences/rain_inside_quiet.ogg",
       "category": "family",
       "difficulty": 2,
       "keywords": ["father", "read", "newspaper", "family"]
@@ -81,7 +81,7 @@
     {
       "id": "school_001",
       "text": "The teacher is writing on the blackboard.",
-      "audio_path": "assets/audio/school/teacher_writing.wav",
+      "audio_path": "https://actions.google.com/sounds/v1/writing/writing_on_blackboard.ogg",
       "category": "school",
       "difficulty": 2,
       "keywords": ["teacher", "write", "blackboard", "school"]
@@ -89,7 +89,7 @@
     {
       "id": "food_001",
       "text": "I like to eat apples.",
-      "audio_path": "assets/audio/food/eat_apples.wav",
+      "audio_path": "https://actions.google.com/sounds/v1/food/eating_crunchy.ogg",
       "category": "food",
       "difficulty": 1,
       "keywords": ["eat", "apple", "fruit", "food"]
@@ -97,7 +97,7 @@
     {
       "id": "transport_001",
       "text": "The car is red.",
-      "audio_path": "assets/audio/transport/red_car.wav",
+      "audio_path": "https://actions.google.com/sounds/v1/transport/car_horn_lean.ogg",
       "category": "transport",
       "difficulty": 1,
       "keywords": ["car", "red", "transport"]
@@ -105,7 +105,7 @@
     {
       "id": "colors_001",
       "text": "The circle is blue.",
-      "audio_path": "assets/audio/colors/blue_circle.wav",
+      "audio_path": "https://actions.google.com/sounds/v1/alarms/beep_short.ogg",
       "category": "colors",
       "difficulty": 1,
       "keywords": ["circle", "blue", "color", "shape"]
