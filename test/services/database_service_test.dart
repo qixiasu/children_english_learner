@@ -38,6 +38,9 @@ void main() {
       await deleteDatabase(path);
       // Create fresh instance for each test
       dbService = DatabaseService();
+      // 确保数据库初始化并清空所有句子
+      await dbService.database;
+      await dbService.deleteAllSentences();
       // 测试中会使用内存数据库
     });
 

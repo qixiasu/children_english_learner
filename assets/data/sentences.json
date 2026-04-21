@@ -41,7 +41,7 @@
     {
       "id": "animal_001",
       "text": "The cat is sleeping.",
-      "audio_path": "https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3",
+      "audio_path": "assets/audio/animals/animal_001.mp3",
       "category": "animals",
       "difficulty": 1,
       "keywords": ["cat", "sleep", "animal"]
@@ -49,7 +49,7 @@
     {
       "id": "animal_002",
       "text": "The dog is running in the park.",
-      "audio_path": "https://interactive-examples.mdn.mozilla.net/media/cc0-audio/horse.ogg",
+      "audio_path": "assets/audio/animals/animal_002.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": ["dog", "run", "park", "animal"]
@@ -57,7 +57,7 @@
     {
       "id": "animal_003",
       "text": "The bird is singing on the tree.",
-      "audio_path": "https://interactive-examples.mdn.mozilla.net/media/examples/t-rex-roar.mp3",
+      "audio_path": "assets/audio/animals/animal_003.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": ["bird", "sing", "tree", "animal"]
@@ -65,7 +65,7 @@
     {
       "id": "family_001",
       "text": "My mother is cooking dinner.",
-      "audio_path": "https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3",
+      "audio_path": "assets/audio/family/family_001.mp3",
       "category": "family",
       "difficulty": 1,
       "keywords": ["mother", "cook", "dinner", "family"]
@@ -73,7 +73,7 @@
     {
       "id": "family_002",
       "text": "My father is reading a newspaper.",
-      "audio_path": "https://interactive-examples.mdn.mozilla.net/media/cc0-audio/horse.ogg",
+      "audio_path": "assets/audio/family/family_002.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": ["father", "read", "newspaper", "family"]
@@ -81,7 +81,7 @@
     {
       "id": "school_001",
       "text": "The teacher is writing on the blackboard.",
-      "audio_path": "https://interactive-examples.mdn.mozilla.net/media/examples/t-rex-roar.mp3",
+      "audio_path": "assets/audio/school/school_001.mp3",
       "category": "school",
       "difficulty": 2,
       "keywords": ["teacher", "write", "blackboard", "school"]
@@ -89,7 +89,7 @@
     {
       "id": "food_001",
       "text": "I like to eat apples.",
-      "audio_path": "https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3",
+      "audio_path": "assets/audio/food/food_001.mp3",
       "category": "food",
       "difficulty": 1,
       "keywords": ["eat", "apple", "fruit", "food"]
@@ -97,7 +97,7 @@
     {
       "id": "transport_001",
       "text": "The car is red.",
-      "audio_path": "https://interactive-examples.mdn.mozilla.net/media/cc0-audio/horse.ogg",
+      "audio_path": "assets/audio/transport/transport_001.mp3",
       "category": "transport",
       "difficulty": 1,
       "keywords": ["car", "red", "transport"]
@@ -105,7 +105,7 @@
     {
       "id": "colors_001",
       "text": "The circle is blue.",
-      "audio_path": "https://interactive-examples.mdn.mozilla.net/media/examples/t-rex-roar.mp3",
+      "audio_path": "assets/audio/colors/colors_001.mp3",
       "category": "colors",
       "difficulty": 1,
       "keywords": ["circle", "blue", "color", "shape"]

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart';
 
 import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart';
@@ -82,54 +83,98 @@ class DatabaseService {
 
   // 句子相关操作
   Future<List<Sentence>> getSentencesByCategory(String category) async {
-    final db = await database;
-    final maps = await db.query(
-      'sentences',
-      where: 'category = ?',
-      whereArgs: [category],
-      orderBy: 'difficulty ASC, created_at ASC',
-    );
+    try {
+      final db = await database;
+      final maps = await db.query(
+        'sentences',
+        where: 'category = ?',
+        whereArgs: [category],
+        orderBy: 'difficulty ASC, created_at ASC',
+      );
 
-    return maps.map((map) => Sentence(
-      id: map['id'] as String,
-      text: map['text'] as String,
-      audioPath: map['audio_path'] as String,
-      category: map['category'] as String,
-      difficulty: map['difficulty'] as int,
-      keywords: (map['keywords'] as String?)?.split(',') ?? [],
-      createdAt: DateTime.fromMillisecondsSinceEpoch(map['created_at'] as int),
-    )).toList();
+      return maps.map((map) => Sentence(
+        id: map['id'] as String,
+        text: map['text'] as String,
+        audioPath: map['audio_path'] as String,
+        category: map['category'] as String,
+        difficulty: map['difficulty'] as int,
+        keywords: (map['keywords'] as String?)?.split(',') ?? [],
+        createdAt: DateTime.fromMillisecondsSinceEpoch(map['created_at'] as int),
+      )).toList();
+    } on Exception catch (e) {
+      debugPrint('Error in getSentencesByCategory: $e');
+      rethrow;
+    }
+  }
+
+  Future<List<Sentence>> getSentencesByCategoryAndDifficulty(
+    String category,
+    int difficulty,
+  ) async {
+    try {
+      final db = await database;
+      final maps = await db.query(
+        'sentences',
+        where: 'category = ? AND difficulty = ?',
+        whereArgs: [category, difficulty],
+        orderBy: 'created_at ASC',
+      );
+
+      return maps.map((map) => Sentence(
+        id: map['id'] as String,
+        text: map['text'] as String,
+        audioPath: map['audio_path'] as String,
+        category: map['category'] as String,
+        difficulty: map['difficulty'] as int,
+        keywords: (map['keywords'] as String?)?.split(',') ?? [],
+        createdAt: DateTime.fromMillisecondsSinceEpoch(map['created_at'] as int),
+      )).toList();
+    } on Exception catch (e) {
+      // 使用debugPrint替代print，避免生产代码中的调试日志
+      debugPrint('Error in getSentencesByCategoryAndDifficulty: $e');
+      rethrow;
+    }
   }
 
   Future<List<String>> getAllCategories() async {
-    final db = await database;
-    final maps = await db.rawQuery(
-      'SELECT DISTINCT category FROM sentences ORDER BY category',
-    );
-    return maps.map((map) => map['category'] as String).toList();
+    try {
+      final db = await database;
+      final maps = await db.rawQuery(
+        'SELECT DISTINCT category FROM sentences ORDER BY category',
+      );
+      return maps.map((map) => map['category'] as String).toList();
+    } on Exception catch (e) {
+      debugPrint('Error in getAllCategories: $e');
+      rethrow;
+    }
   }
 
   Future<void> insertSentences(List<Sentence> sentences) async {
-    final db = await database;
-    final batch = db.batch();
+    try {
+      final db = await database;
+      final batch = db.batch();
 
-    for (final sentence in sentences) {
-      batch.insert(
-        'sentences',
-        {
-          'id': sentence.id,
-          'text': sentence.text,
-          'audio_path': sentence.audioPath,
-          'category': sentence.category,
-          'difficulty': sentence.difficulty,
-          'keywords': sentence.keywords.join(','),
-          'created_at': sentence.createdAt.millisecondsSinceEpoch,
-        },
-        conflictAlgorithm: ConflictAlgorithm.replace,
-      );
+      for (final sentence in sentences) {
+        batch.insert(
+          'sentences',
+          {
+            'id': sentence.id,
+            'text': sentence.text,
+            'audio_path': sentence.audioPath,
+            'category': sentence.category,
+            'difficulty': sentence.difficulty,
+            'keywords': sentence.keywords.join(','),
+            'created_at': sentence.createdAt.millisecondsSinceEpoch,
+          },
+          conflictAlgorithm: ConflictAlgorithm.replace,
+        );
+      }
+
+      await batch.commit();
+    } on Exception catch (e) {
+      debugPrint('Error in insertSentences: $e');
+      rethrow;
     }
-
-    await batch.commit();
   }
 
   // 用户进度相关操作
@@ -139,91 +184,101 @@ class DatabaseService {
     required double score,
     required int stars,
   }) async {
-    final db = await database;
-    final now = DateTime.now().millisecondsSinceEpoch;
+    try {
+      final db = await database;
+      final now = DateTime.now().millisecondsSinceEpoch;
 
-    // 检查是否已有记录
-    final existing = await db.query(
-      'user_progress',
-      where: 'user_id = ? AND sentence_id = ?',
-      whereArgs: [userId, sentenceId],
-    );
-
-    if (existing.isEmpty) {
-      // 插入新记录
-      await db.insert(
+      // 检查是否已有记录
+      final existing = await db.query(
         'user_progress',
-        {
-          'user_id': userId,
-          'sentence_id': sentenceId,
-          'score': score,
-          'stars': stars,
-          'practice_count': 1,
-          'last_practiced_at': now,
-        },
-      );
-    } else {
-      // 更新现有记录
-      await db.update(
-        'user_progress',
-        {
-          'score': score,
-          'stars': stars,
-          'practice_count': (existing.first['practice_count'] as int) + 1,
-          'last_practiced_at': now,
-        },
         where: 'user_id = ? AND sentence_id = ?',
         whereArgs: [userId, sentenceId],
       );
+
+      if (existing.isEmpty) {
+        // 插入新记录
+        await db.insert(
+          'user_progress',
+          {
+            'user_id': userId,
+            'sentence_id': sentenceId,
+            'score': score,
+            'stars': stars,
+            'practice_count': 1,
+            'last_practiced_at': now,
+          },
+        );
+      } else {
+        // 更新现有记录
+        await db.update(
+          'user_progress',
+          {
+            'score': score,
+            'stars': stars,
+            'practice_count': (existing.first['practice_count'] as int) + 1,
+            'last_practiced_at': now,
+          },
+          where: 'user_id = ? AND sentence_id = ?',
+          whereArgs: [userId, sentenceId],
+        );
+      }
+    } on Exception catch (e) {
+      debugPrint('Error in updateUserProgress: $e');
+      rethrow;
     }
   }
 
   Future<UserProgress> getUserProgress(String userId) async {
-    final db = await database;
+    try {
+      final db = await database;
 
-    // 获取游戏数据
-    final gameData = await db.query(
-      'game_data',
-      where: 'user_id = ?',
-      whereArgs: [userId],
-    );
+      // 获取游戏数据
+      final gameData = await db.query(
+        'game_data',
+        where: 'user_id = ?',
+        whereArgs: [userId],
+      );
 
-    if (gameData.isEmpty) {
-      return UserProgress.empty(userId);
+      if (gameData.isEmpty) {
+        return UserProgress.empty(userId);
+      }
+
+      final data = gameData.first;
+      final categoryStars = <String, int>{};
+
+      // 计算每个分类的星星数
+      final categoryResults = await db.rawQuery('''
+        SELECT s.category, SUM(up.stars) as total_stars
+        FROM user_progress up
+        JOIN sentences s ON up.sentence_id = s.id
+        WHERE up.user_id = ?
+        GROUP BY s.category
+      ''', [userId]);
+
+      for (final row in categoryResults) {
+        categoryStars[row['category'] as String] = row['total_stars'] as int;
+      }
+
+      // 获取已解锁徽章
+      final unlockedBadgesJson = data['unlocked_badges'] as String? ?? '[]';
+      final unlockedBadges = (json.decode(unlockedBadgesJson) as List<dynamic>)
+          .cast<String>()
+          .toList();
+
+      return UserProgress(
+        userId: userId,
+        totalStars: data['total_stars'] as int,
+        categoryStars: categoryStars,
+        unlockedBadgeIds: unlockedBadges,
+        lastPracticeDate: DateTime.fromMillisecondsSinceEpoch(
+          data['last_practice_date'] as int,
+        ),
+        currentStreak: data['current_streak'] as int,
+      );
+    } on Exception catch (e) {
+      debugPrint('Error in getUserProgress: $e');
+      rethrow;
     }
-
-    final data = gameData.first;
-    final categoryStars = <String, int>{};
-
-    // 计算每个分类的星星数
-    final categoryResults = await db.rawQuery('''
-      SELECT s.category, SUM(up.stars) as total_stars
-      FROM user_progress up
-      JOIN sentences s ON up.sentence_id = s.id
-      WHERE up.user_id = ?
-      GROUP BY s.category
-    ''', [userId]);
-
-    for (final row in categoryResults) {
-      categoryStars[row['category'] as String] = row['total_stars'] as int;
-    }
-
-    // 获取已解锁徽章
-    final unlockedBadgesJson = data['unlocked_badges'] as String? ?? '[]';
-    final unlockedBadges = (json.decode(unlockedBadgesJson) as List<dynamic>)
-        .cast<String>()
-        .toList();
-
-    return UserProgress(
-      userId: userId,
-      totalStars: data['total_stars'] as int,
-      categoryStars: categoryStars,
-      unlockedBadgeIds: unlockedBadges,
-      lastPracticeDate: DateTime.fromMillisecondsSinceEpoch(
-        data['last_practice_date'] as int,
-      ),
-      currentStreak: data['current_streak'] as int,
-    );
   }
 
   Future<void> updateGameData({
@@ -232,55 +287,220 @@ class DatabaseService {
     required List<String> unlockedBadges,
     required int currentStreak,
   }) async {
-    final db = await database;
-    final now = DateTime.now().millisecondsSinceEpoch;
+    try {
+      final db = await database;
+      final now = DateTime.now().millisecondsSinceEpoch;
 
-    await db.insert(
-      'game_data',
-      {
-        'user_id': userId,
-        'total_stars': totalStars,
-        'unlocked_badges': json.encode(unlockedBadges),
-        'current_streak': currentStreak,
-        'last_practice_date': now,
-      },
-      conflictAlgorithm: ConflictAlgorithm.replace,
-    );
+      await db.insert(
+        'game_data',
+        {
+          'user_id': userId,
+          'total_stars': totalStars,
+          'unlocked_badges': json.encode(unlockedBadges),
+          'current_streak': currentStreak,
+          'last_practice_date': now,
+        },
+        conflictAlgorithm: ConflictAlgorithm.replace,
+      );
+    } on Exception catch (e) {
+      debugPrint('Error in updateGameData: $e');
+      rethrow;
+    }
   }
 
   // 数据导出/导入
   Future<String> exportUserData(String userId) async {
-    final userProgress = await getUserProgress(userId);
-    final db = await database;
+    try {
+      final userProgress = await getUserProgress(userId);
+      final db = await database;
 
-    // 获取所有练习记录
-    final practiceRecords = await db.query(
-      'user_progress',
-      where: 'user_id = ?',
-      whereArgs: [userId],
-    );
+      // 获取所有练习记录
+      final practiceRecords = await db.query(
+        'user_progress',
+        where: 'user_id = ?',
+        whereArgs: [userId],
+      );
 
-    final exportData = {
-      'user_id': userId,
-      'user_progress': userProgress.toJson(),
-      'practice_records': practiceRecords,
-      'exported_at': DateTime.now().toIso8601String(),
-    };
+      final exportData = {
+        'user_id': userId,
+        'user_progress': userProgress.toJson(),
+        'practice_records': practiceRecords,
+        'exported_at': DateTime.now().toIso8601String(),
+      };
 
-    return json.encode(exportData);
+      return json.encode(exportData);
+    } on Exception catch (e) {
+      debugPrint('Error in exportUserData: $e');
+      rethrow;
+    }
   }
 
   Future<void> close() async {
-    if (_database != null) {
-      await _database!.close();
-      _database = null;
+    try {
+      if (_database != null) {
+        await _database!.close();
+        _database = null;
+      }
+    } on Exception catch (e) {
+      debugPrint('Error in close: $e');
+      rethrow;
     }
   }
 
   /// 获取句子总数
   Future<int> countSentences() async {
-    final db = await database;
-    final result = await db.rawQuery('SELECT COUNT(*) as count FROM sentences');
-    return result.first['count'] as int;
+    try {
+      final db = await database;
+      final result = await db.rawQuery('SELECT COUNT(*) as count FROM sentences');
+      return result.first['count'] as int;
+    } on Exception catch (e) {
+      debugPrint('Error in countSentences: $e');
+      rethrow;
+    }
+  }
+
+  /// 获取所有句子
+  Future<List<Sentence>> getAllSentences() async {
+    try {
+      final db = await database;
+      final maps = await db.query(
+        'sentences',
+        orderBy: 'category ASC, difficulty ASC, created_at ASC',
+      );
+
+      return maps.map((map) => Sentence(
+        id: map['id'] as String,
+        text: map['text'] as String,
+        audioPath: map['audio_path'] as String,
+        category: map['category'] as String,
+        difficulty: map['difficulty'] as int,
+        keywords: (map['keywords'] as String?)?.split(',') ?? [],
+        createdAt: DateTime.fromMillisecondsSinceEpoch(map['created_at'] as int),
+      )).toList();
+    } on Exception catch (e) {
+      debugPrint('Error in getAllSentences: $e');
+      rethrow;
+    }
+  }
+
+  /// 删除所有句子
+  Future<void> deleteAllSentences() async {
+    try {
+      final db = await database;
+      await db.delete('sentences');
+    } on Exception catch (e) {
+      debugPrint('Error in deleteAllSentences: $e');
+      rethrow;
+    }
+  }
+
+  /// 检查数据库句子表是否为空
+  Future<bool> isEmpty() async {
+    try {
+      final count = await countSentences();
+      return count == 0;
+    } on Exception catch (e) {
+      debugPrint('Error in isEmpty: $e');
+      rethrow;
+    }
+  }
+
+  /// 更新句子难度
+  Future<void> updateSentenceDifficulty(String sentenceId, int difficulty) async {
+    try {
+      final db = await database;
+      await db.update(
+        'sentences',
+        {'difficulty': difficulty},
+        where: 'id = ?',
+        whereArgs: [sentenceId],
+      );
+    } on Exception catch (e) {
+      debugPrint('Error in updateSentenceDifficulty: $e');
+      rethrow;
+    }
+  }
+
+  /// 根据ID获取单个句子
+  Future<Sentence?> getSentenceById(String sentenceId) async {
+    try {
+      final db = await database;
+      final maps = await db.query(
+        'sentences',
+        where: 'id = ?',
+        whereArgs: [sentenceId],
+        limit: 1,
+      );
+
+      if (maps.isEmpty) return null;
+
+      return Sentence(
+        id: maps.first['id'] as String,
+        text: maps.first['text'] as String,
+        audioPath: maps.first['audio_path'] as String,
+        category: maps.first['category'] as String,
+        difficulty: maps.first['difficulty'] as int,
+        keywords: (maps.first['keywords'] as String?)?.split(',') ?? [],
+        createdAt: DateTime.fromMillisecondsSinceEpoch(
+          maps.first['created_at'] as int,
+        ),
+      );
+    } on Exception catch (e) {
+      debugPrint('Error in getSentenceById: $e');
+      rethrow;
+    }
+  }
+
+  /// 搜索句子（在数据库层面过滤）
+  Future<List<Sentence>> searchSentences(String query) async {
+    try {
+      final db = await database;
+      // 使用 LIKE 查询进行搜索，搜索 text 和 keywords 字段
+      final maps = await db.query(
+        'sentences',
+        where: 'text LIKE ? OR keywords LIKE ?',
+        whereArgs: ['%$query%', '%$query%'],
+        orderBy: 'difficulty ASC, created_at ASC',
+      );
+
+      return maps.map((map) => Sentence(
+        id: map['id'] as String,
+        text: map['text'] as String,
+        audioPath: map['audio_path'] as String,
+        category: map['category'] as String,
+        difficulty: map['difficulty'] as int,
+        keywords: (map['keywords'] as String?)?.split(',') ?? [],
+        createdAt: DateTime.fromMillisecondsSinceEpoch(map['created_at'] as int),
+      )).toList();
+    } on Exception catch (e) {
+      debugPrint('Error in searchSentences: $e');
+      rethrow;
+    }
+  }
+
+  /// 获取推荐句子（使用数据库 LIMIT 优化）
+  Future<List<Sentence>> getRecommendedSentences(int limit) async {
+    try {
+      final db = await database;
+      // SQLite 不支持 ORDER BY RANDOM()，这里使用随机排序
+      final maps = await db.query(
+        'sentences',
+        orderBy: 'RANDOM()',
+        limit: limit,
+      );
+
+      return maps.map((map) => Sentence(
+        id: map['id'] as String,
+        text: map['text'] as String,
+        audioPath: map['audio_path'] as String,
+        category: map['category'] as String,
+        difficulty: map['difficulty'] as int,
+        keywords: (map['keywords'] as String?)?.split(',') ?? [],
+        createdAt: DateTime.fromMillisecondsSinceEpoch(map['created_at'] as int),
+      )).toList();
+    } on Exception catch (e) {
+      debugPrint('Error in getRecommendedSentences: $e');
+      rethrow;
+    }
   }
 }

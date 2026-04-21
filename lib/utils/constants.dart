@@ -1,8 +1,8 @@
 // ignore_for_file: constant_identifier_names
 
 class AppConstants {
-  // API配置
-  static const azureSpeechApiKey = 'YOUR_AZURE_SPEECH_API_KEY';
+  // API配置 - 使用编译时常量从环境变量读取，例如：--dart-define=AZURE_SPEECH_API_KEY=your_key
+  static const azureSpeechApiKey = String.fromEnvironment('AZURE_SPEECH_API_KEY', defaultValue: '');
   static const azureSpeechRegion = 'eastus';
   static const azurePronunciationAssessmentUrl =
       'https://$azureSpeechRegion.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=en-US';

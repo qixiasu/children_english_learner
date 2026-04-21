@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:children_english_learner/navigation/app_router.dart';
 import 'package:children_english_learner/providers/app_provider.dart';
 import 'package:children_english_learner/services/sentence_repository.dart';
+import 'package:children_english_learner/services/database_service.dart';
 
 class ChildrenEnglishLearnerApp extends StatelessWidget {
   const ChildrenEnglishLearnerApp({super.key});
@@ -10,7 +11,7 @@ class ChildrenEnglishLearnerApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
-      create: (context) => AppProvider(SentenceRepository()),
+      create: (context) => AppProvider(SentenceRepository(DatabaseService())),
       child: MaterialApp.router(
         title: '英语小达人',
         theme: ThemeData(

@@ -53,7 +53,14 @@ class AudioService {
   Future<void> playSentence(String audioPath) async {
     try {
       await _player.stop();
-      await _player.setFilePath(audioPath);
+      // Check if it's an asset path or a file path
+      if (audioPath.startsWith('assets/')) {
+        // It's a local asset
+        await _player.setAsset(audioPath);
+      } else {
+        // It's a file path (recording)
+        await _player.setFilePath(audioPath);
+      }
       await _player.play();
       // 等待播放完成
       await _player.playerStateStream.firstWhere((state) => !state.playing);

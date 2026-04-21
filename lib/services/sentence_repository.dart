@@ -1,42 +1,77 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:uuid/uuid.dart';
-import '../models/sentence.dart';
+import 'package:children_english_learner/models/sentence.dart';
+import 'package:children_english_learner/services/database_service.dart';
 
 class SentenceRepository {
+  final DatabaseService _databaseService;
   final Uuid _uuid = const Uuid();
-  List<Sentence> _allSentences = [];
   bool _isInitialized = false;
 
-  SentenceRepository();
+  SentenceRepository(this._databaseService);
 
   Future<void> initialize() async {
-    if (_isInitialized && _allSentences.isNotEmpty) return;
+    if (_isInitialized) return;
 
     try {
-      // ignore: avoid_print
-      print('Loading sentences from assets...');
-      final jsonString = await rootBundle.loadString('assets/data/sentences.json');
-      final jsonData = json.decode(jsonString) as Map<String, dynamic>;
+      debugPrint('Initializing SentenceRepository with database...');
+      final isEmpty = await _databaseService.isEmpty();
 
-      final sentencesJson = jsonData['sentences'] as List<dynamic>;
-      _allSentences = sentencesJson.map((sentenceJson) {
-        return Sentence.fromJson(sentenceJson as Map<String, dynamic>);
-      }).toList();
+      if (isEmpty) {
+        debugPrint('Database is empty, importing initial sentences from assets...');
+        await _importInitialSentences();
+        debugPrint('Import completed');
+      } else {
+        final count = await _databaseService.countSentences();
+        debugPrint('Database already has $count sentences, skipping import');
+      }
 
       _isInitialized = true;
-      // ignore: avoid_print
-      print('Loaded ${_allSentences.length} sentences from assets');
     } catch (e) {
-      // ignore: avoid_print
-      print('Error loading sentences from assets: $e');
+      debugPrint('Error initializing SentenceRepository: $e');
       rethrow;
     }
   }
 
+  Future<void> _importInitialSentences() async {
+    final jsonString = await rootBundle.loadString('assets/data/sentences.json');
+    final jsonData = json.decode(jsonString) as Map<String, dynamic>;
+    final sentencesJson = jsonData['sentences'] as List<dynamic>;
+
+    final sentences = sentencesJson.map((sentenceJson) {
+      return Sentence.fromJson(sentenceJson as Map<String, dynamic>);
+    }).toList();
+
+    await _databaseService.insertSentences(sentences);
+  }
+
+  /// 从 JSON 字符串批量导入句子（用于用户导入自己的数据）
+  Future<int> importFromJsonString(String jsonString) async {
+    await initialize();
+    final jsonData = json.decode(jsonString) as Map<String, dynamic>;
+    final sentencesJson = jsonData['sentences'] as List<dynamic>;
+
+    final sentences = sentencesJson.map((sentenceJson) {
+      return Sentence.fromJson(sentenceJson as Map<String, dynamic>);
+    }).toList();
+
+    await _databaseService.insertSentences(sentences);
+    return sentences.length;
+  }
+
+  /// 清空所有句子并重新导入（用于更新数据）
+  Future<int> reimportAllFromAssets() async {
+    await initialize();
+    await _databaseService.deleteAllSentences();
+    await _importInitialSentences();
+    return _databaseService.countSentences();
+  }
+
   Future<List<Sentence>> getSentencesByCategory(String category) async {
     await initialize();
-    return _allSentences.where((s) => s.category == category).toList();
+    return _databaseService.getSentencesByCategory(category);
   }
 
   Future<List<Sentence>> getSentencesByCategoryAndDifficulty(
@@ -44,43 +79,34 @@ class SentenceRepository {
     int difficulty,
   ) async {
     await initialize();
-    return _allSentences
-        .where((s) => s.category == category && s.difficulty == difficulty)
-        .toList();
+    return _databaseService.getSentencesByCategoryAndDifficulty(category, difficulty);
   }
 
   Future<List<String>> getAllCategories() async {
     await initialize();
-    final categories = _allSentences.map((s) => s.category).toSet().toList();
-    categories.sort();
-    return categories;
+    return _databaseService.getAllCategories();
   }
 
   Future<Map<String, List<Sentence>>> getSentencesGroupedByCategory() async {
     await initialize();
+    final allSentences = await _databaseService.getAllSentences();
     final result = <String, List<Sentence>>{};
-    final categories = await getAllCategories();
 
-    for (final category in categories) {
-      result[category] = await getSentencesByCategory(category);
+    for (final sentence in allSentences) {
+      result.putIfAbsent(sentence.category, () => []).add(sentence);
     }
+
+    // 对每个分类的句子按难度排序
+    result.forEach((category, sentences) {
+      sentences.sort((a, b) => a.difficulty.compareTo(b.difficulty));
+    });
 
     return result;
   }
 
   Future<List<Sentence>> searchSentences(String query) async {
     await initialize();
-    final results = <Sentence>[];
-    final lowerQuery = query.toLowerCase();
-
-    for (final sentence in _allSentences) {
-      if (sentence.text.toLowerCase().contains(lowerQuery) ||
-          sentence.keywords.any((keyword) => keyword.toLowerCase().contains(lowerQuery))) {
-        results.add(sentence);
-      }
-    }
-
-    return results;
+    return _databaseService.searchSentences(query);
   }
 
   Future<Sentence> addCustomSentence({
@@ -92,17 +118,34 @@ class SentenceRepository {
   }) async {
     await initialize();
 
+    // 输入验证
+    if (text.trim().isEmpty) {
+      throw ArgumentError('句子文本不能为空');
+    }
+    if (text.length > 500) {
+      throw ArgumentError('句子文本不能超过 500 字符');
+    }
+    if (category.trim().isEmpty) {
+      throw ArgumentError('分类名称不能为空');
+    }
+    if (category.length > 50) {
+      throw ArgumentError('分类名称不能超过 50 字符');
+    }
+    if (keywords.length > 20) {
+      throw ArgumentError('关键词不能超过 20 个');
+    }
+
     final sentence = Sentence(
       id: _uuid.v4(),
-      text: text,
+      text: text.trim(),
       audioPath: audioPath ?? '',
-      category: category,
+      category: category.trim(),
       difficulty: difficulty,
       keywords: keywords,
       createdAt: DateTime.now(),
     );
 
-    _allSentences.add(sentence);
+    await _databaseService.insertSentences([sentence]);
     return sentence;
   }
 
@@ -111,33 +154,22 @@ class SentenceRepository {
     int limit = 5,
   }) async {
     await initialize();
-
-    // 简单推荐算法：随机选择
-    final shuffled = List<Sentence>.from(_allSentences)..shuffle();
-    return shuffled.take(limit).toList();
+    return _databaseService.getRecommendedSentences(limit);
   }
 
   Future<Sentence?> getSentenceById(String sentenceId) async {
     await initialize();
-
-    try {
-      return _allSentences.firstWhere((s) => s.id == sentenceId);
-    } on StateError {
-      return null;
-    }
+    return _databaseService.getSentenceById(sentenceId);
   }
 
   Future<void> updateSentenceDifficulty(String sentenceId, int newDifficulty) async {
     await initialize();
-    final index = _allSentences.indexWhere((s) => s.id == sentenceId);
-    if (index >= 0) {
-      // 由于 Sentence 是不可变的，这里无法直接修改
-      // 对于自定义句子功能，这个方法可以留待后续实现
-      // ignore: avoid_print
-      print('TODO: updateSentenceDifficulty not implemented for in-memory repo');
-    }
+    await _databaseService.updateSentenceDifficulty(sentenceId, newDifficulty);
   }
 
   /// 获取句子总数（用于调试）
-  int get totalSentences => _allSentences.length;
+  Future<int> get totalSentences async {
+    await initialize();
+    return _databaseService.countSentences();
+  }
 }
