@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
-import '../utils/constants.dart';
+import 'package:provider/provider.dart';
+import 'package:children_english_learner/providers/app_provider.dart';
+import 'package:children_english_learner/widgets/category_card.dart';
+import 'package:children_english_learner/utils/constants.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -13,11 +16,13 @@ class HomeScreen extends StatelessWidget {
         foregroundColor: Colors.white,
         elevation: 4,
       ),
-      body: _buildCategoryGrid(),
+      body: _buildCategoryGrid(context),
     );
   }
 
-  Widget _buildCategoryGrid() {
+  Widget _buildCategoryGrid(BuildContext context) {
+    final appProvider = Provider.of<AppProvider>(context);
+
     return GridView.builder(
       padding: const EdgeInsets.all(16),
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
@@ -29,65 +34,27 @@ class HomeScreen extends StatelessWidget {
       itemCount: AppConstants.CATEGORIES.length,
       itemBuilder: (context, index) {
         final category = AppConstants.CATEGORIES[index];
-        return _buildCategoryCard(context, category);
-      },
-    );
-  }
+        final categoryId = category['id'] as String;
+        final isSelected = appProvider.selectedCategoryId == categoryId;
 
-  Widget _buildCategoryCard(BuildContext context, Map<String, dynamic> category) {
-    return Card(
-      elevation: 6,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-      ),
-      color: Colors.green.shade50,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(16),
-        onTap: () {
-          // TODO: Navigate to category detail screen
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text('即将进入: ${category['name']}'),
-              duration: const Duration(seconds: 1),
-            ),
-          );
-        },
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                category['icon'] ?? '📚',
-                style: const TextStyle(fontSize: 48),
+        return CategoryCard(
+          id: categoryId,
+          name: category['name'] as String,
+          icon: category['icon'] as String,
+          description: _getCategoryDescription(categoryId),
+          isSelected: isSelected,
+          onTap: () {
+            appProvider.selectCategory(categoryId);
+            // TODO: Navigate to category detail screen
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text('即将进入: ${category['name']}'),
+                duration: const Duration(seconds: 1),
               ),
-              const SizedBox(height: 12),
-              Text(
-                category['name'] ?? 'Unknown',
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.green,
-                ),
-                textAlign: TextAlign.center,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-              ),
-              const SizedBox(height: 8),
-              Text(
-                _getCategoryDescription(category['id']),
-                style: TextStyle(
-                  fontSize: 12,
-                  color: Colors.grey.shade700,
-                ),
-                textAlign: TextAlign.center,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ],
-          ),
-        ),
-      ),
+            );
+          },
+        );
+      },
     );
   }
 

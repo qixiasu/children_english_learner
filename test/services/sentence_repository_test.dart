@@ -6,7 +6,6 @@ import 'package:path/path.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:children_english_learner/services/sentence_repository.dart';
 import 'package:children_english_learner/services/database_service.dart';
-import 'package:children_english_learner/models/sentence.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
