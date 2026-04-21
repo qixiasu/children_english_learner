@@ -16,7 +16,8 @@ class SentenceRepository {
 
     // 检查数据库中是否已有句子
     final categories = await _dbService.getAllCategories();
-    if (categories.isEmpty) {
+    final totalCount = await _dbService.countSentences();
+    if (categories.isEmpty || totalCount == 0) {
       await _loadInitialSentences();
     }
 

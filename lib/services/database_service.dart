@@ -276,4 +276,11 @@ class DatabaseService {
       _database = null;
     }
   }
+
+  /// 获取句子总数
+  Future<int> countSentences() async {
+    final db = await database;
+    final result = await db.rawQuery('SELECT COUNT(*) as count FROM sentences');
+    return result.first['count'] as int;
+  }
 }
