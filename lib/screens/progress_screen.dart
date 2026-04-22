@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:children_english_learner/providers/app_provider.dart';
 import 'package:children_english_learner/models/badge.dart' as badge_model;
@@ -48,6 +49,11 @@ class _ProgressScreenState extends State<ProgressScreen> {
         title: const Text('学习进度'),
         backgroundColor: Colors.green,
         elevation: 0,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          tooltip: '返回',
+          onPressed: () => context.go('/home'),
+        ),
       ),
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
