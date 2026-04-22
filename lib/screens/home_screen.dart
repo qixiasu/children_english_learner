@@ -13,9 +13,7 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('英语小达人'),
-        backgroundColor: Colors.green,
-        foregroundColor: Colors.white,
+        title: const Text('口语喵'),
         elevation: 4,
         actions: [
           IconButton(
@@ -61,7 +59,6 @@ class HomeScreen extends StatelessWidget {
           id: categoryId,
           name: category['name'] as String,
           icon: category['icon'] as String,
-          description: _getCategoryDescription(categoryId),
           isSelected: isSelected,
           onTap: () {
             appProvider.selectCategory(categoryId);
@@ -73,22 +70,4 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  String _getCategoryDescription(String categoryId) {
-    switch (categoryId) {
-      case 'animals':
-        return '学习各种动物的英语表达';
-      case 'family':
-        return '学习家庭成员的英语表达';
-      case 'school':
-        return '学习学校相关英语表达';
-      case 'food':
-        return '学习食物和水果的英语表达';
-      case 'transport':
-        return '学习交通工具的英语表达';
-      case 'colors':
-        return '学习颜色和形状的英语表达';
-      default:
-        return '开始学习英语句子';
-    }
-  }
 }

@@ -19,7 +19,7 @@ class ChildrenEnglishLearnerApp extends StatelessWidget {
         GameService(databaseService),
       ),
       child: MaterialApp.router(
-        title: '英语小达人',
+        title: '口语喵',
         theme: AppTheme.lightTheme,
         darkTheme: AppTheme.darkTheme,
         themeMode: ThemeMode.light,

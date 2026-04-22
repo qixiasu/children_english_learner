@@ -10,7 +10,6 @@ class CategoryCard extends StatelessWidget {
     required this.id,
     required this.name,
     required this.icon,
-    required this.description,
     required this.onTap,
     this.isSelected = false,
   });
@@ -23,9 +22,6 @@ class CategoryCard extends StatelessWidget {
 
   /// 图标Emoji
   final String icon;
-
-  /// 分类描述
-  final String description;
 
   /// 点击回调
   final void Function() onTap;
@@ -53,26 +49,15 @@ class CategoryCard extends StatelessWidget {
             children: [
               Text(
                 icon,
-                style: const TextStyle(fontSize: 48),
+                style: const TextStyle(fontSize: 56),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 16),
               Text(
                 name,
                 style: TextStyle(
-                  fontSize: 20,
+                  fontSize: 22,
                   fontWeight: FontWeight.bold,
                   color: cardColor,
-                ),
-                textAlign: TextAlign.center,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-              ),
-              const SizedBox(height: 8),
-              Text(
-                description,
-                style: const TextStyle(
-                  fontSize: 13,
-                  color: AppTheme.textSecondary,
                 ),
                 textAlign: TextAlign.center,
                 maxLines: 2,

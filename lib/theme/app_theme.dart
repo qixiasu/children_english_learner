@@ -54,7 +54,7 @@ class AppTheme {
     'school': blue,
     'food': green,
     'transport': purple,
-    'colors': yellow,
+    'colors': Color(0xFFFF9800),
     'greetings': primary,
     'numbers': red,
     'daily': Color(0xFF8D6E63),

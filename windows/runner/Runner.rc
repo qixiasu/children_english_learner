@@ -89,13 +89,13 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "com.example" "\0"
-            VALUE "FileDescription", "children_english_learner" "\0"
+            VALUE "CompanyName", "口语喵" "\0"
+            VALUE "FileDescription", "口语喵" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "children_english_learner" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2026 com.example. All rights reserved." "\0"
-            VALUE "OriginalFilename", "children_english_learner.exe" "\0"
-            VALUE "ProductName", "children_english_learner" "\0"
+            VALUE "InternalName", "口语喵" "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 口语喵. All rights reserved." "\0"
+            VALUE "OriginalFilename", "口语喵.exe" "\0"
+            VALUE "ProductName", "口语喵" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END
