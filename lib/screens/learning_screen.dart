@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'dart:async';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:children_english_learner/navigation/app_router.dart';
 import 'package:children_english_learner/providers/app_provider.dart';
 import 'package:children_english_learner/services/audio_service.dart';
 import 'package:children_english_learner/services/speech_assessment_service.dart';
@@ -275,21 +277,25 @@ class _LearningScreenState extends State<LearningScreen>
         title: const Text('句子练习'),
         backgroundColor: Colors.green,
         foregroundColor: Colors.white,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          tooltip: '返回分类选择',
+          onPressed: () => context.go(AppRoutes.home),
+        ),
         actions: [
+          if (appProvider.hasPrevious)
+            IconButton(
+              icon: const Icon(Icons.skip_previous),
+              tooltip: '上一句',
+              onPressed: _goToPrevious,
+            ),
           if (appProvider.hasNext)
             IconButton(
-              icon: const Icon(Icons.arrow_forward),
+              icon: const Icon(Icons.skip_next),
               tooltip: '下一句',
               onPressed: _goToNext,
             ),
         ],
-        leading: appProvider.hasPrevious
-            ? IconButton(
-                icon: const Icon(Icons.arrow_back),
-                tooltip: '上一句',
-                onPressed: _goToPrevious,
-              )
-            : null,
       ),
       body: appProvider.isLoading
           ? const Center(child: CircularProgressIndicator())
