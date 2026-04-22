@@ -31,9 +31,11 @@ class _LearningScreenState extends State<LearningScreen>
 
   bool _isPlaying = false;
   bool _isRecording = false;
+  bool _isPlayingRecording = false;
   Duration _recordingTime = Duration.zero;
   Timer? _recordingTimer;
   String? _recordingError;
+  String? _lastRecordingPath;
 
   @override
   void initState() {
@@ -172,7 +174,13 @@ class _LearningScreenState extends State<LearningScreen>
       );
 
       if (mounted) {
-        // 录音完成，开始评估
+        // 录音完成，先保存录音路径（这样用户可以立即播放）
+        setState(() {
+          _lastRecordingPath = recording.filePath;
+          _isRecording = false;
+        });
+
+        // 然后开始评估
         await _assessRecording(recording.filePath, sentence.text);
       }
     } on Exception catch (e) {
@@ -189,11 +197,35 @@ class _LearningScreenState extends State<LearningScreen>
 
   Future<void> _stopRecording() async {
     _recordingTimer?.cancel();
+    // 停止录音 - recordUserSpeech 的 Future 会自动完成并处理评估
     await _audioService.stopRecording();
-    // The recording future will complete and handle assessment
+  }
+
+  Future<void> _playRecording() async {
+    if (_lastRecordingPath == null) return;
+
     setState(() {
-      _isRecording = false;
+      _isPlayingRecording = true;
     });
+
+    try {
+      await _audioService.playSentence(_lastRecordingPath!);
+    } on Exception catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('播放录音失败: $e'),
+            backgroundColor: Colors.red,
+          ),
+        );
+      }
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isPlayingRecording = false;
+        });
+      }
+    }
   }
 
   Future<void> _assessRecording(String audioPath, String referenceText) async {
@@ -211,18 +243,27 @@ class _LearningScreenState extends State<LearningScreen>
       appProvider.setAssessmentResult(result);
     } on Exception catch (e) {
       if (mounted) {
+        // 评估失败时，仍然保留播放按钮，只显示提示
+        String errorMsg = '发音评估暂时不可用';
+        if (e.toString().contains('401')) {
+          errorMsg = '评估服务未配置，请检查 API 密钥';
+        } else if (e.toString().contains('400')) {
+          errorMsg = '评估请求参数有误';
+        }
+
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('评估失败: $e'),
-            backgroundColor: Colors.red,
+            content: Text('$errorMsg，但你仍然可以播放录音'),
+            backgroundColor: Colors.orange,
+            duration: const Duration(seconds: 5),
           ),
         );
+        // 重置到初始状态，但保留录音路径
         appProvider.setLearningStatus(LearningStatus.initial);
       }
-    } finally {
-      // 清理临时文件
-      await _audioService.cleanupTempFiles();
     }
+    // 注意：不在这里清理临时文件，因为用户还需要播放
+    // 临时文件会在 dispose 时或切换句子时清理
   }
 
   void _retryAssessment() {
@@ -231,6 +272,7 @@ class _LearningScreenState extends State<LearningScreen>
     setState(() {
       _recordingError = null;
       _recordingTime = Duration.zero;
+      _lastRecordingPath = null;
     });
   }
 
@@ -242,6 +284,7 @@ class _LearningScreenState extends State<LearningScreen>
     setState(() {
       _recordingError = null;
       _recordingTime = Duration.zero;
+      _lastRecordingPath = null;
     });
   }
 
@@ -253,6 +296,7 @@ class _LearningScreenState extends State<LearningScreen>
     setState(() {
       _recordingError = null;
       _recordingTime = Duration.zero;
+      _lastRecordingPath = null;
     });
   }
 
@@ -361,6 +405,42 @@ class _LearningScreenState extends State<LearningScreen>
               recordingTime: _recordingTime,
             ),
           ),
+          const SizedBox(height: 16),
+          // 播放录音按钮
+          if (_lastRecordingPath != null && !_isRecording)
+            Center(
+              child: ElevatedButton.icon(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.blue,
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 32,
+                    vertical: 12,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(30),
+                  ),
+                ),
+                onPressed: (learningStatus == LearningStatus.assessing || _isPlayingRecording)
+                    ? null
+                    : _playRecording,
+                icon: Icon(
+                  _isPlayingRecording ? Icons.pause : Icons.play_arrow,
+                  size: 24,
+                ),
+                label: Text(
+                  _isPlayingRecording
+                      ? '正在播放...'
+                      : learningStatus == LearningStatus.assessing
+                          ? '评估中...'
+                          : '听听你的发音',
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ),
           const SizedBox(height: 24),
           if (learningStatus == LearningStatus.assessing) ...[
             const Center(
