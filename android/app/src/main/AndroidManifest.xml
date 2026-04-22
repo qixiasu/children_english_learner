@@ -4,7 +4,7 @@
     <!-- 网络访问权限（用于语音评估API） -->
     <uses-permission android:name="android.permission.INTERNET" />
     <application
-        android:label="children_english_learner"
+        android:label="口语喵"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
