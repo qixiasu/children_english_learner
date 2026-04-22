@@ -174,4 +174,17 @@ class SentenceRepository {
     await initialize();
     return _databaseService.countSentences();
   }
+
+  /// 随机获取指定数量的句子
+  /// [categoryFilter] 可选：按分类筛选
+  Future<List<Sentence>> getRandomSentences(
+    int count, {
+    String? categoryFilter,
+  }) async {
+    await initialize();
+    return _databaseService.getRandomSentences(
+      count,
+      categoryFilter: categoryFilter,
+    );
+  }
 }

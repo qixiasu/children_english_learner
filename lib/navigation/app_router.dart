@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:children_english_learner/screens/splash_screen.dart';
 import 'package:children_english_learner/screens/home_screen.dart';
 import 'package:children_english_learner/screens/learning_screen.dart';
+import 'package:children_english_learner/screens/learning_plan_screen.dart';
 import 'package:children_english_learner/screens/progress_screen.dart';
 import 'package:children_english_learner/screens/badges_screen.dart';
 import 'package:children_english_learner/screens/settings_screen.dart';
@@ -11,6 +12,7 @@ class AppRoutes {
   static const splash = '/';
   static const home = '/home';
   static const learning = '/learning';
+  static const learningPlan = '/learning-plan';
   static const progress = '/progress';
   static const badges = '/badges';
   static const settings = '/settings';
@@ -30,6 +32,10 @@ final GoRouter _router = GoRouter(
     GoRoute(
       path: AppRoutes.learning,
       builder: (context, state) => const LearningScreen(),
+    ),
+    GoRoute(
+      path: AppRoutes.learningPlan,
+      builder: (context, state) => const LearningPlanScreen(),
     ),
     GoRoute(
       path: AppRoutes.progress,

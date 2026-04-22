@@ -41,32 +41,116 @@ class HomeScreen extends StatelessWidget {
   Widget _buildCategoryGrid(BuildContext context) {
     final appProvider = Provider.of<AppProvider>(context);
 
-    return GridView.builder(
-      padding: const EdgeInsets.all(16),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        crossAxisSpacing: 16,
-        mainAxisSpacing: 16,
-        childAspectRatio: 0.9,
-      ),
-      itemCount: AppConstants.CATEGORIES.length,
-      itemBuilder: (context, index) {
-        final category = AppConstants.CATEGORIES[index];
-        final categoryId = category['id'] as String;
-        final isSelected = appProvider.selectedCategoryId == categoryId;
+    return Column(
+      children: [
+        // 自由练习入口
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+          child: _buildFreePracticeCard(context),
+        ),
+        // 分类网格
+        Expanded(
+          child: GridView.builder(
+            padding: const EdgeInsets.all(16),
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              crossAxisSpacing: 16,
+              mainAxisSpacing: 16,
+              childAspectRatio: 0.9,
+            ),
+            itemCount: AppConstants.CATEGORIES.length,
+            itemBuilder: (context, index) {
+              final category = AppConstants.CATEGORIES[index];
+              final categoryId = category['id'] as String;
+              final isSelected = appProvider.selectedCategoryId == categoryId;
 
-        return CategoryCard(
-          id: categoryId,
-          name: category['name'] as String,
-          icon: category['icon'] as String,
-          isSelected: isSelected,
-          onTap: () {
-            appProvider.selectCategory(categoryId);
-            // 导航到学习页面，在学习页面加载数据
-            context.go(AppRoutes.learning);
-          },
-        );
-      },
+              return CategoryCard(
+                id: categoryId,
+                name: category['name'] as String,
+                icon: category['icon'] as String,
+                isSelected: isSelected,
+                onTap: () {
+                  appProvider.selectCategory(categoryId);
+                  // 导航到学习页面，在学习页面加载数据
+                  context.go(AppRoutes.learning);
+                },
+              );
+            },
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildFreePracticeCard(BuildContext context) {
+    return GestureDetector(
+      onTap: () => context.go(AppRoutes.learningPlan),
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            colors: [
+              const Color(0xFF667EEA),
+              const Color(0xFF764BA2).withValues(alpha: 0.8),
+            ],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          ),
+          borderRadius: BorderRadius.circular(16),
+          boxShadow: [
+            BoxShadow(
+              color: const Color(0xFF667EEA).withValues(alpha: 0.3),
+              blurRadius: 8,
+              offset: const Offset(0, 4),
+            ),
+          ],
+        ),
+        child: Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.2),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: const Icon(
+                Icons.auto_awesome,
+                color: Colors.white,
+                size: 28,
+              ),
+            ),
+            const SizedBox(width: 16),
+            const Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    '自由练习',
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                    ),
+                  ),
+                  SizedBox(height: 4),
+                  Text(
+                    '自定义学习计划，随机抽取句子练习',
+                    style: TextStyle(
+                      fontSize: 13,
+                      color: Colors.white70,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const Icon(
+              Icons.arrow_forward_ios,
+              color: Colors.white,
+              size: 20,
+            ),
+          ],
+        ),
+      ),
     );
   }
 

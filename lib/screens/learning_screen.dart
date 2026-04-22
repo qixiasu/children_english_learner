@@ -356,6 +356,20 @@ class _LearningScreenState extends State<LearningScreen>
     });
   }
 
+  void _showCompletionCelebration(AppProvider appProvider) {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => _LearningCompletedDialog(
+        totalSentences: appProvider.totalSentences,
+        onReturnHome: () {
+          Navigator.pop(context);
+          context.go(AppRoutes.home);
+        },
+      ),
+    );
+  }
+
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
@@ -374,10 +388,10 @@ class _LearningScreenState extends State<LearningScreen>
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('句子练习'),
+        title: Text(appProvider.isRandomLearningMode ? '自由练习' : '句子练习'),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
-          tooltip: '返回分类选择',
+          tooltip: '返回',
           onPressed: () => context.go(AppRoutes.home),
         ),
         actions: [
@@ -556,9 +570,242 @@ class _LearningScreenState extends State<LearningScreen>
                   '下一句',
                   style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                 ),
+              )
+            else if (appProvider.isRandomLearningMode)
+              ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppTheme.success,
+                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                ),
+                onPressed: () => _showCompletionCelebration(appProvider),
+                child: const Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(Icons.celebration, size: 24),
+                    SizedBox(width: 8),
+                    Text(
+                      '完成学习',
+                      style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                    ),
+                  ],
+                ),
               ),
           ],
         ],
+      ),
+    );
+  }
+}
+
+class _LearningCompletedDialog extends StatefulWidget {
+  const _LearningCompletedDialog({
+    required this.totalSentences,
+    required this.onReturnHome,
+  });
+
+  final int totalSentences;
+  final VoidCallback onReturnHome;
+
+  @override
+  State<_LearningCompletedDialog> createState() =>
+      _LearningCompletedDialogState();
+}
+
+class _LearningCompletedDialogState extends State<_LearningCompletedDialog>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _animationController;
+  late Animation<double> _scaleAnimation;
+  late Animation<double> _fadeAnimation;
+
+  final _encouragements = [
+    '太棒了！你真是英语小达人！🌟',
+    '继续保持，你的发音越来越棒了！💪',
+    '真是了不起的成就！为你骄傲！🎉',
+    '你今天的表现太出色了！🏆',
+    '坚持就是胜利，你做到了！⭐',
+    '英语学习小能手，继续加油！🚀',
+    '每一次练习都在进步！💫',
+    '你完成了今天的学习目标，真棒！🎊',
+  ];
+
+  late String _randomEncouragement;
+
+  @override
+  void initState() {
+    super.initState();
+    _randomEncouragement = _encouragements[
+        DateTime.now().millisecondsSinceEpoch % _encouragements.length];
+
+    _animationController = AnimationController(
+      duration: const Duration(milliseconds: 1200),
+      vsync: this,
+    );
+
+    _scaleAnimation = Tween<double>(begin: 0.3, end: 1.0).animate(
+      CurvedAnimation(parent: _animationController, curve: Curves.elasticOut),
+    );
+
+    _fadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
+      CurvedAnimation(parent: _animationController, curve: Curves.easeOut),
+    );
+
+    _animationController.forward();
+  }
+
+  @override
+  void dispose() {
+    _animationController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: Colors.black54,
+      child: FadeTransition(
+        opacity: _fadeAnimation,
+        child: ScaleTransition(
+          scale: _scaleAnimation,
+          child: Center(
+            child: Container(
+              margin: const EdgeInsets.all(32),
+              padding: const EdgeInsets.all(32),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(24),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.2),
+                    blurRadius: 20,
+                    offset: const Offset(0, 10),
+                  ),
+                ],
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  // 奖杯图标
+                  Container(
+                    width: 100,
+                    height: 100,
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: [
+                          AppTheme.primary.withValues(alpha: 0.8),
+                          AppTheme.primary,
+                        ],
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                      ),
+                      shape: BoxShape.circle,
+                      boxShadow: [
+                        BoxShadow(
+                          color: AppTheme.primary.withValues(alpha: 0.4),
+                          blurRadius: 20,
+                          spreadRadius: 5,
+                        ),
+                      ],
+                    ),
+                    child: const Icon(
+                      Icons.emoji_events,
+                      size: 50,
+                      color: Colors.white,
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                  // 标题
+                  const Text(
+                    '恭喜完成！',
+                    style: TextStyle(
+                      fontSize: 28,
+                      fontWeight: FontWeight.bold,
+                      color: AppTheme.textPrimary,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  // 统计数据
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 24,
+                      vertical: 16,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppTheme.primary.withValues(alpha: 0.1),
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Column(
+                          children: [
+                            Icon(Icons.menu_book, color: AppTheme.primary),
+                            const SizedBox(height: 4),
+                            Text(
+                              '${widget.totalSentences}',
+                              style: const TextStyle(
+                                fontSize: 24,
+                                fontWeight: FontWeight.bold,
+                                color: AppTheme.primary,
+                              ),
+                            ),
+                            const Text(
+                              '句子',
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: AppTheme.textSecondary,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                  // 鼓励话语
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: Text(
+                      _randomEncouragement,
+                      style: TextStyle(
+                        fontSize: 16,
+                        color: Colors.grey[600],
+                        height: 1.5,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                  const SizedBox(height: 32),
+                  // 返回首页按钮
+                  SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton(
+                      onPressed: widget.onReturnHome,
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppTheme.primary,
+                        foregroundColor: Colors.white,
+                        padding: const EdgeInsets.symmetric(vertical: 16),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                      ),
+                      child: const Text(
+                        '返回首页',
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }

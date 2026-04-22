@@ -496,7 +496,6 @@ class DatabaseService {
   Future<List<Sentence>> getRecommendedSentences(int limit) async {
     try {
       final db = await database;
-      // SQLite 不支持 ORDER BY RANDOM()，这里使用随机排序
       final maps = await db.query(
         'sentences',
         orderBy: 'RANDOM()',
@@ -515,6 +514,59 @@ class DatabaseService {
       )).toList();
     } on Exception catch (e) {
       debugPrint('Error in getRecommendedSentences: $e');
+      rethrow;
+    }
+  }
+
+  /// 随机获取指定数量的句子（支持分类筛选）
+  Future<List<Sentence>> getRandomSentences(
+    int count, {
+    String? categoryFilter,
+  }) async {
+    try {
+      final db = await database;
+
+      if (categoryFilter != null && categoryFilter.isNotEmpty) {
+        // 按分类筛选
+        final maps = await db.query(
+          'sentences',
+          where: 'category = ?',
+          whereArgs: [categoryFilter],
+          orderBy: 'RANDOM()',
+          limit: count,
+        );
+
+        return maps.map((map) => Sentence(
+          id: map['id'] as String,
+          text: map['text'] as String,
+          translationZh: map['translation_zh'] as String?,
+          audioPath: map['audio_path'] as String,
+          category: map['category'] as String,
+          difficulty: map['difficulty'] as int,
+          keywords: (map['keywords'] as String?)?.split(',') ?? [],
+          createdAt: DateTime.fromMillisecondsSinceEpoch(map['created_at'] as int),
+        )).toList();
+      } else {
+        // 全局随机
+        final maps = await db.query(
+          'sentences',
+          orderBy: 'RANDOM()',
+          limit: count,
+        );
+
+        return maps.map((map) => Sentence(
+          id: map['id'] as String,
+          text: map['text'] as String,
+          translationZh: map['translation_zh'] as String?,
+          audioPath: map['audio_path'] as String,
+          category: map['category'] as String,
+          difficulty: map['difficulty'] as int,
+          keywords: (map['keywords'] as String?)?.split(',') ?? [],
+          createdAt: DateTime.fromMillisecondsSinceEpoch(map['created_at'] as int),
+        )).toList();
+      }
+    } on Exception catch (e) {
+      debugPrint('Error in getRandomSentences: $e');
       rethrow;
     }
   }

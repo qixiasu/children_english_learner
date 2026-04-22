@@ -38,6 +38,10 @@ class AppProvider extends ChangeNotifier {
   LearningStatus _learningStatus = LearningStatus.initial;
   AssessmentResult? _lastAssessmentResult;
 
+  // 随机学习模式相关
+  bool _isRandomLearningMode = false;
+  int? _plannedSentenceCount;
+
   /// 当前用户ID（简化为默认用户）
   final String _userId = 'default_user';
 
@@ -92,6 +96,17 @@ class AppProvider extends ChangeNotifier {
   /// 最近一次评估结果
   AssessmentResult? get lastAssessmentResult => _lastAssessmentResult;
 
+  /// 是否为随机学习模式
+  bool get isRandomLearningMode => _isRandomLearningMode;
+
+  /// 计划学习的句子数量
+  int? get plannedSentenceCount => _plannedSentenceCount;
+
+  /// 是否完成所有句子学习
+  bool get isAllSentencesCompleted =>
+      _currentSentenceIndex >= _sentences.length - 1 &&
+      _learningStatus == LearningStatus.done;
+
   /// 加载指定分类的句子
   Future<void> loadSentencesByCategory(String categoryId) async {
     _isLoading = true;
@@ -99,6 +114,8 @@ class AppProvider extends ChangeNotifier {
     _currentSentenceIndex = 0;
     _learningStatus = LearningStatus.initial;
     _lastAssessmentResult = null;
+    _isRandomLearningMode = false;
+    _plannedSentenceCount = null;
     notifyListeners();
 
     try {
@@ -106,6 +123,33 @@ class AppProvider extends ChangeNotifier {
     } on Exception catch (e) {
       if (kDebugMode) {
         print('Error loading sentences: $e');
+      }
+      _sentences = [];
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
+  }
+
+  /// 加载随机句子并进入随机学习模式
+  Future<void> loadRandomSentences(int count, {String? categoryFilter}) async {
+    _isLoading = true;
+    _selectedCategoryId = categoryFilter;
+    _currentSentenceIndex = 0;
+    _learningStatus = LearningStatus.initial;
+    _lastAssessmentResult = null;
+    _isRandomLearningMode = true;
+    _plannedSentenceCount = count;
+    notifyListeners();
+
+    try {
+      _sentences = await _repository.getRandomSentences(
+        count,
+        categoryFilter: categoryFilter,
+      );
+    } on Exception catch (e) {
+      if (kDebugMode) {
+        print('Error loading random sentences: $e');
       }
       _sentences = [];
     } finally {
@@ -261,5 +305,10 @@ class AppProvider extends ChangeNotifier {
       _isLoading = false;
       notifyListeners();
     }
+  }
+
+  /// 获取所有分类列表
+  Future<List<String>> getAllCategories() async {
+    return _repository.getAllCategories();
   }
 }
