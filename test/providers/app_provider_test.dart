@@ -1,6 +1,7 @@
 import 'package:children_english_learner/models/sentence.dart';
 import 'package:children_english_learner/models/assessment_result.dart';
 import 'package:children_english_learner/models/user_progress.dart';
+import 'package:children_english_learner/models/app_settings.dart';
 import 'package:children_english_learner/providers/app_provider.dart';
 import 'package:children_english_learner/services/sentence_repository.dart';
 import 'package:children_english_learner/services/game_service.dart';
@@ -492,5 +493,56 @@ void main() {
     // Act & Assert - attempting to modify should throw
     expect(() => appProvider.sentences.add(testSentences.first),
         throwsA(anything));
+  });
+
+  group('AppProvider - Settings', () {
+    test('initial settings have correct default values', () {
+      expect(appProvider.settings.autoPlayEnabled, isTrue);
+      expect(appProvider.settings.volume, equals(1.0));
+      expect(appProvider.settings.userName, equals('小达人'));
+    });
+
+    test('updateSettings updates settings and notifies listeners', () {
+      // Arrange
+      var notified = false;
+      appProvider.addListener(() {
+        notified = true;
+      });
+
+      const newSettings = AppSettings(
+        autoPlayEnabled: false,
+        volume: 0.5,
+        userName: '新用户',
+      );
+
+      // Act
+      appProvider.updateSettings(newSettings);
+
+      // Assert
+      expect(notified, isTrue);
+      expect(appProvider.settings.autoPlayEnabled, isFalse);
+      expect(appProvider.settings.volume, equals(0.5));
+      expect(appProvider.settings.userName, equals('新用户'));
+    });
+
+    test('updateSettings preserves existing values when only some fields change', () {
+      // Arrange
+      const initialSettings = AppSettings(
+        autoPlayEnabled: true,
+        volume: 0.8,
+        userName: '初始用户',
+      );
+      appProvider.updateSettings(initialSettings);
+
+      // Act - only change autoPlayEnabled
+      appProvider.updateSettings(
+        appProvider.settings.copyWith(autoPlayEnabled: false),
+      );
+
+      // Assert
+      expect(appProvider.settings.autoPlayEnabled, isFalse);
+      expect(appProvider.settings.volume, equals(0.8)); // preserved
+      expect(appProvider.settings.userName, equals('初始用户')); // preserved
+    });
   });
 }

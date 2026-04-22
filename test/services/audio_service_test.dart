@@ -9,14 +9,44 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   // Mock path_provider method channel
-  const channel = MethodChannel('plugins.flutter.io/path_provider');
+  const pathChannel = MethodChannel('plugins.flutter.io/path_provider');
   TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
-    channel,
+    pathChannel,
     (MethodCall methodCall) async {
       if (methodCall.method == 'getTemporaryDirectory') {
         return Directory.systemTemp.path;
       }
       return null;
+    },
+  );
+
+  // Mock record plugin method channels
+  const recordChannel = MethodChannel('com.llfbandit.record/messages');
+  TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
+    recordChannel,
+    (MethodCall methodCall) async {
+      switch (methodCall.method) {
+        case 'create':
+          return null;
+        case 'dispose':
+          return null;
+        case 'start':
+          return null;
+        case 'stop':
+          return null;
+        case 'pause':
+          return null;
+        case 'resume':
+          return null;
+        case 'isRecording':
+          return false;
+        case 'isPaused':
+          return false;
+        case 'hasPermission':
+          return true;
+        default:
+          return null;
+      }
     },
   );
 
