@@ -1,0 +1,94 @@
+/// 应用设置模型
+class AppSettings {
+  /// 是否启用自动播放标准发音
+  final bool autoPlayEnabled;
+
+  /// 是否启用录音播放反馈
+  final bool playbackFeedbackEnabled;
+
+  /// 播放音量 (0.0 - 1.0)
+  final double volume;
+
+  /// 是否启用暗模式
+  final bool darkModeEnabled;
+
+  /// 用户昵称
+  final String userName;
+
+  /// 用户头像颜色种子值
+  final int avatarColorSeed;
+
+  const AppSettings({
+    this.autoPlayEnabled = true,
+    this.playbackFeedbackEnabled = true,
+    this.volume = 1.0,
+    this.darkModeEnabled = false,
+    this.userName = '小达人',
+    this.avatarColorSeed = 0,
+  });
+
+  /// 复制并修改设置
+  AppSettings copyWith({
+    bool? autoPlayEnabled,
+    bool? playbackFeedbackEnabled,
+    double? volume,
+    bool? darkModeEnabled,
+    String? userName,
+    int? avatarColorSeed,
+  }) {
+    return AppSettings(
+      autoPlayEnabled: autoPlayEnabled ?? this.autoPlayEnabled,
+      playbackFeedbackEnabled: playbackFeedbackEnabled ?? this.playbackFeedbackEnabled,
+      volume: volume ?? this.volume,
+      darkModeEnabled: darkModeEnabled ?? this.darkModeEnabled,
+      userName: userName ?? this.userName,
+      avatarColorSeed: avatarColorSeed ?? this.avatarColorSeed,
+    );
+  }
+
+  /// 转换为 JSON
+  Map<String, dynamic> toJson() {
+    return {
+      'autoPlayEnabled': autoPlayEnabled,
+      'playbackFeedbackEnabled': playbackFeedbackEnabled,
+      'volume': volume,
+      'darkModeEnabled': darkModeEnabled,
+      'userName': userName,
+      'avatarColorSeed': avatarColorSeed,
+    };
+  }
+
+  /// 从 JSON 创建
+  factory AppSettings.fromJson(Map<String, dynamic> json) {
+    return AppSettings(
+      autoPlayEnabled: json['autoPlayEnabled'] as bool? ?? true,
+      playbackFeedbackEnabled: json['playbackFeedbackEnabled'] as bool? ?? true,
+      volume: (json['volume'] as num?)?.toDouble() ?? 1.0,
+      darkModeEnabled: json['darkModeEnabled'] as bool? ?? false,
+      userName: json['userName'] as String? ?? '小达人',
+      avatarColorSeed: json['avatarColorSeed'] as int? ?? 0,
+    );
+  }
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is AppSettings &&
+          runtimeType == other.runtimeType &&
+          autoPlayEnabled == other.autoPlayEnabled &&
+          playbackFeedbackEnabled == other.playbackFeedbackEnabled &&
+          volume == other.volume &&
+          darkModeEnabled == other.darkModeEnabled &&
+          userName == other.userName &&
+          avatarColorSeed == other.avatarColorSeed;
+
+  @override
+  int get hashCode => Object.hash(
+        autoPlayEnabled,
+        playbackFeedbackEnabled,
+        volume,
+        darkModeEnabled,
+        userName,
+        avatarColorSeed,
+      );
+}

@@ -1,0 +1,413 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
+import 'package:children_english_learner/providers/app_provider.dart';
+import 'package:children_english_learner/models/app_settings.dart';
+
+class SettingsScreen extends StatefulWidget {
+  const SettingsScreen({super.key});
+
+  @override
+  State<SettingsScreen> createState() => _SettingsScreenState();
+}
+
+class _SettingsScreenState extends State<SettingsScreen> {
+  final _nameController = TextEditingController();
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final appProvider = Provider.of<AppProvider>(context);
+    final settings = appProvider.settings;
+
+    return Scaffold(
+      backgroundColor: Colors.green.shade50,
+      appBar: AppBar(
+        title: const Text('设置'),
+        backgroundColor: Colors.green,
+        elevation: 0,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          tooltip: '返回',
+          onPressed: () => context.go('/home'),
+        ),
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          // 用户资料卡片
+          _buildUserProfileCard(settings, appProvider),
+          const SizedBox(height: 16),
+
+          // 音频设置
+          _buildSectionTitle('音频设置'),
+          _buildSwitchTile(
+            icon: Icons.play_circle_fill,
+            title: '自动播放标准发音',
+            subtitle: '进入句子时自动播放标准发音',
+            value: settings.autoPlayEnabled,
+            onChanged: (value) {
+              appProvider.updateSettings(settings.copyWith(autoPlayEnabled: value));
+            },
+          ),
+          _buildSwitchTile(
+            icon: Icons.volume_up,
+            title: '播放录音反馈',
+            subtitle: '录音完成后自动播放录音',
+            value: settings.playbackFeedbackEnabled,
+            onChanged: (value) {
+              appProvider.updateSettings(settings.copyWith(playbackFeedbackEnabled: value));
+            },
+          ),
+          _buildVolumeSlider(settings, appProvider),
+          const SizedBox(height: 16),
+
+          // 外观设置
+          _buildSectionTitle('外观设置'),
+          _buildSwitchTile(
+            icon: Icons.dark_mode,
+            title: '深色模式',
+            subtitle: '切换应用主题配色',
+            value: settings.darkModeEnabled,
+            onChanged: (value) {
+              appProvider.updateSettings(settings.copyWith(darkModeEnabled: value));
+            },
+          ),
+          const SizedBox(height: 24),
+
+          // 关于
+          _buildSectionTitle('关于'),
+          const _AboutTile(),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildUserProfileCard(AppSettings settings, AppProvider appProvider) {
+    final avatarColors = [
+      Colors.green,
+      Colors.blue,
+      Colors.purple,
+      Colors.orange,
+      Colors.red,
+      Colors.teal,
+    ];
+    final avatarColor = avatarColors[settings.avatarColorSeed % avatarColors.length];
+
+    return Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.green.withValues(alpha: 0.1),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: Column(
+        children: [
+          GestureDetector(
+            onTap: () => _showAvatarColorPicker(settings, appProvider),
+            child: CircleAvatar(
+              radius: 40,
+              backgroundColor: avatarColor,
+              child: Text(
+                settings.userName.isNotEmpty ? settings.userName[0] : '?',
+                style: const TextStyle(
+                  fontSize: 32,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          TextButton(
+            onPressed: () => _showNameEditor(settings, appProvider),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  settings.userName,
+                  style: const TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.green,
+                  ),
+                ),
+                const SizedBox(width: 4),
+                const Icon(Icons.edit, size: 18, color: Colors.green),
+              ],
+            ),
+          ),
+          const SizedBox(height: 8),
+          FutureBuilder<Map<String, dynamic>>(
+            future: appProvider.getProgressStats(),
+            builder: (context, snapshot) {
+              final totalStars = snapshot.data?['totalStars'] as int? ?? 0;
+              return Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Icon(Icons.star, color: Colors.amber, size: 20),
+                  const SizedBox(width: 4),
+                  Text(
+                    '已收集 $totalStars 颗星星',
+                    style: TextStyle(
+                      fontSize: 14,
+                      color: Colors.grey.shade600,
+                    ),
+                  ),
+                ],
+              );
+            },
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildSectionTitle(String title) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8, left: 4),
+      child: Text(
+        title,
+        style: TextStyle(
+          fontSize: 16,
+          fontWeight: FontWeight.bold,
+          color: Colors.green.shade700,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSwitchTile({
+    required IconData icon,
+    required String title,
+    required String subtitle,
+    required bool value,
+    required ValueChanged<bool> onChanged,
+  }) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 8),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Theme(
+        data: ThemeData(
+          switchTheme: SwitchThemeData(
+            thumbColor: WidgetStateProperty.resolveWith((states) {
+              if (states.contains(WidgetState.selected)) {
+                return Colors.green;
+              }
+              return null;
+            }),
+            trackColor: WidgetStateProperty.resolveWith((states) {
+              if (states.contains(WidgetState.selected)) {
+                return Colors.green.withValues(alpha: 0.5);
+              }
+              return null;
+            }),
+          ),
+        ),
+        child: SwitchListTile(
+          secondary: Icon(icon, color: Colors.green),
+          title: Text(
+            title,
+            style: const TextStyle(fontWeight: FontWeight.w500),
+          ),
+          subtitle: Text(subtitle, style: TextStyle(fontSize: 13, color: Colors.grey.shade600)),
+          value: value,
+          onChanged: onChanged,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildVolumeSlider(AppSettings settings, AppProvider appProvider) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(Icons.volume_down, color: Colors.green),
+              const SizedBox(width: 12),
+              const Text(
+                '音量',
+                style: TextStyle(fontWeight: FontWeight.w500),
+              ),
+              const Spacer(),
+              Text(
+                '${(settings.volume * 100).round()}%',
+                style: TextStyle(color: Colors.grey.shade600),
+              ),
+            ],
+          ),
+          SliderTheme(
+            data: SliderThemeData(
+              activeTrackColor: Colors.green,
+              thumbColor: Colors.green,
+              overlayColor: Colors.green.withValues(alpha: 0.2),
+            ),
+            child: Slider(
+              value: settings.volume,
+              min: 0.0,
+              max: 1.0,
+              divisions: 10,
+              onChanged: (value) {
+                appProvider.updateSettings(settings.copyWith(volume: value));
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _showNameEditor(AppSettings settings, AppProvider appProvider) {
+    _nameController.text = settings.userName;
+
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('修改昵称'),
+        content: TextField(
+          controller: _nameController,
+          autofocus: true,
+          maxLength: 10,
+          decoration: const InputDecoration(
+            hintText: '请输入你的昵称',
+            border: OutlineInputBorder(),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('取消'),
+          ),
+          TextButton(
+            onPressed: () {
+              final newName = _nameController.text.trim();
+              if (newName.isNotEmpty) {
+                appProvider.updateSettings(settings.copyWith(userName: newName));
+              }
+              Navigator.pop(context);
+            },
+            child: const Text('确定'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _showAvatarColorPicker(AppSettings settings, AppProvider appProvider) {
+    final avatarColors = [
+      Colors.green,
+      Colors.blue,
+      Colors.purple,
+      Colors.orange,
+      Colors.red,
+      Colors.teal,
+    ];
+
+    showModalBottomSheet(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (context) => Container(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Text(
+              '选择头像颜色',
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 20),
+            GridView.builder(
+              shrinkWrap: true,
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 6,
+                crossAxisSpacing: 12,
+                mainAxisSpacing: 12,
+              ),
+              itemCount: avatarColors.length,
+              itemBuilder: (context, index) {
+                final color = avatarColors[index];
+                final isSelected = settings.avatarColorSeed % avatarColors.length == index;
+                return GestureDetector(
+                  onTap: () {
+                    appProvider.updateSettings(settings.copyWith(avatarColorSeed: index));
+                    Navigator.pop(context);
+                  },
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: color,
+                      shape: BoxShape.circle,
+                      border: isSelected
+                          ? Border.all(color: Colors.black, width: 3)
+                          : null,
+                    ),
+                    child: isSelected
+                        ? const Icon(Icons.check, color: Colors.white)
+                        : null,
+                  ),
+                );
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _AboutTile extends StatelessWidget {
+  const _AboutTile();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: const Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            '儿童英语学习',
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+          ),
+          SizedBox(height: 4),
+          Text(
+            '版本 1.0.0',
+            style: TextStyle(fontSize: 14, color: Colors.grey),
+          ),
+          SizedBox(height: 8),
+          Text(
+            '让每个孩子都能快乐地学习英语发音',
+            style: TextStyle(fontSize: 14, color: Colors.grey),
+          ),
+        ],
+      ),
+    );
+  }
+}

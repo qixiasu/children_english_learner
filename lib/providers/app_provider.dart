@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:children_english_learner/models/sentence.dart';
 import 'package:children_english_learner/models/assessment_result.dart';
 import 'package:children_english_learner/models/user_progress.dart';
+import 'package:children_english_learner/models/app_settings.dart';
 import 'package:children_english_learner/services/sentence_repository.dart';
 import 'package:children_english_learner/services/game_service.dart';
 
@@ -51,6 +52,10 @@ class AppProvider extends ChangeNotifier {
   /// 用户进度数据
   UserProgress? _userProgress;
   UserProgress? get userProgress => _userProgress;
+
+  /// 应用设置
+  AppSettings _settings = const AppSettings();
+  AppSettings get settings => _settings;
 
   /// 是否正在加载
   bool get isLoading => _isLoading;
@@ -228,6 +233,12 @@ class AppProvider extends ChangeNotifier {
     _currentSentenceIndex = 0;
     _learningStatus = LearningStatus.initial;
     _lastAssessmentResult = null;
+    notifyListeners();
+  }
+
+  /// 更新应用设置
+  void updateSettings(AppSettings newSettings) {
+    _settings = newSettings;
     notifyListeners();
   }
 }

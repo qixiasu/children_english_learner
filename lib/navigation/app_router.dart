@@ -4,6 +4,7 @@ import 'package:children_english_learner/screens/home_screen.dart';
 import 'package:children_english_learner/screens/learning_screen.dart';
 import 'package:children_english_learner/screens/progress_screen.dart';
 import 'package:children_english_learner/screens/badges_screen.dart';
+import 'package:children_english_learner/screens/settings_screen.dart';
 
 /// 路由名称常量
 class AppRoutes {
@@ -12,6 +13,7 @@ class AppRoutes {
   static const learning = '/learning';
   static const progress = '/progress';
   static const badges = '/badges';
+  static const settings = '/settings';
 }
 
 final GoRouter _router = GoRouter(
@@ -36,6 +38,10 @@ final GoRouter _router = GoRouter(
     GoRoute(
       path: AppRoutes.badges,
       builder: (context, state) => const BadgesScreen(),
+    ),
+    GoRoute(
+      path: AppRoutes.settings,
+      builder: (context, state) => const SettingsScreen(),
     ),
   ],
 );

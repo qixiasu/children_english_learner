@@ -28,6 +28,11 @@ class HomeScreen extends StatelessWidget {
             tooltip: '学习进度',
             onPressed: () => context.go(AppRoutes.progress),
           ),
+          IconButton(
+            icon: const Icon(Icons.settings),
+            tooltip: '设置',
+            onPressed: () => context.go(AppRoutes.settings),
+          ),
           const SizedBox(width: 8),
         ],
       ),
