@@ -17,6 +17,19 @@ class HomeScreen extends StatelessWidget {
         backgroundColor: Colors.green,
         foregroundColor: Colors.white,
         elevation: 4,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.emoji_events),
+            tooltip: '我的徽章',
+            onPressed: () => context.go(AppRoutes.badges),
+          ),
+          IconButton(
+            icon: const Icon(Icons.bar_chart),
+            tooltip: '学习进度',
+            onPressed: () => context.go(AppRoutes.progress),
+          ),
+          const SizedBox(width: 8),
+        ],
       ),
       body: _buildCategoryGrid(context),
     );

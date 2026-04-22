@@ -1,14 +1,18 @@
 import 'package:children_english_learner/models/sentence.dart';
 import 'package:children_english_learner/models/assessment_result.dart';
+import 'package:children_english_learner/models/user_progress.dart';
 import 'package:children_english_learner/providers/app_provider.dart';
 import 'package:children_english_learner/services/sentence_repository.dart';
+import 'package:children_english_learner/services/game_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
 class MockSentenceRepository extends Mock implements SentenceRepository {}
+class MockGameService extends Mock implements GameService {}
 
 void main() {
   late MockSentenceRepository mockRepository;
+  late MockGameService mockGameService;
   late AppProvider appProvider;
 
   // Test data
@@ -51,7 +55,26 @@ void main() {
 
   setUp(() {
     mockRepository = MockSentenceRepository();
-    appProvider = AppProvider(mockRepository);
+    mockGameService = MockGameService();
+
+    // Mock getUserProgress 返回空进度
+    when(() => mockGameService.getUserProgress(any())).thenAnswer(
+      (_) async => UserProgress.empty('default_user'),
+    );
+    // Mock updateProgress 正常完成
+    when(() => mockGameService.updateProgress(
+          userId: any(named: 'userId'),
+          sentenceId: any(named: 'sentenceId'),
+          category: any(named: 'category'),
+          score: any(named: 'score'),
+          practiceTime: any(named: 'practiceTime'),
+        )).thenAnswer((_) async => UserProgress.empty('default_user'));
+    // Mock getProgressStats
+    when(() => mockGameService.getProgressStats(any())).thenAnswer(
+      (_) async => {},
+    );
+
+    appProvider = AppProvider(mockRepository, mockGameService);
   });
 
   group('AppProvider - Initial State', () {

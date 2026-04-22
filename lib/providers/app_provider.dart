@@ -1,7 +1,9 @@
 import 'package:flutter/foundation.dart';
 import 'package:children_english_learner/models/sentence.dart';
 import 'package:children_english_learner/models/assessment_result.dart';
+import 'package:children_english_learner/models/user_progress.dart';
 import 'package:children_english_learner/services/sentence_repository.dart';
+import 'package:children_english_learner/services/game_service.dart';
 
 /// 学习流程状态枚举
 enum LearningStatus {
@@ -23,9 +25,10 @@ enum LearningStatus {
 
 /// 应用全局状态Provider
 class AppProvider extends ChangeNotifier {
-  AppProvider(this._repository);
+  AppProvider(this._repository, this._gameService);
 
   final SentenceRepository _repository;
+  final GameService _gameService;
 
   bool _isLoading = false;
   String? _selectedCategoryId;
@@ -33,6 +36,21 @@ class AppProvider extends ChangeNotifier {
   int _currentSentenceIndex = 0;
   LearningStatus _learningStatus = LearningStatus.initial;
   AssessmentResult? _lastAssessmentResult;
+
+  /// 当前用户ID（简化为默认用户）
+  final String _userId = 'default_user';
+
+  /// 最近一次获得的星星数
+  int _earnedStars = 0;
+  int get earnedStars => _earnedStars;
+
+  /// 是否正在保存进度
+  bool _isSavingProgress = false;
+  bool get isSavingProgress => _isSavingProgress;
+
+  /// 用户进度数据
+  UserProgress? _userProgress;
+  UserProgress? get userProgress => _userProgress;
 
   /// 是否正在加载
   bool get isLoading => _isLoading;
@@ -123,11 +141,70 @@ class AppProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// 保存评估结果
-  void setAssessmentResult(AssessmentResult result) {
+  /// 保存评估结果并自动保存进度
+  Future<void> setAssessmentResult(AssessmentResult result) async {
     _lastAssessmentResult = result;
     _learningStatus = LearningStatus.done;
+
+    // 计算获得的星星
+    _earnedStars = _calculateStars(result.overallScore);
     notifyListeners();
+
+    // 自动保存进度
+    if (_selectedCategoryId != null && currentSentence != null) {
+      await _saveProgress(result.overallScore);
+    }
+  }
+
+  /// 根据分数计算获得的星星数
+  int _calculateStars(double score) {
+    if (score >= 90) return 3;
+    if (score >= 70) return 2;
+    if (score >= 50) return 1;
+    return 0;
+  }
+
+  /// 保存学习进度
+  Future<void> _saveProgress(double score) async {
+    if (_selectedCategoryId == null || currentSentence == null) return;
+
+    _isSavingProgress = true;
+    notifyListeners();
+
+    try {
+      await _gameService.updateProgress(
+        userId: _userId,
+        sentenceId: currentSentence!.id,
+        category: _selectedCategoryId!,
+        score: score,
+      );
+      // 重新加载用户进度
+      await loadUserProgress();
+    } on Exception catch (e) {
+      if (kDebugMode) {
+        print('Error saving progress: $e');
+      }
+    } finally {
+      _isSavingProgress = false;
+      notifyListeners();
+    }
+  }
+
+  /// 加载用户进度
+  Future<void> loadUserProgress() async {
+    try {
+      _userProgress = await _gameService.getUserProgress(_userId);
+      notifyListeners();
+    } on Exception catch (e) {
+      if (kDebugMode) {
+        print('Error loading user progress: $e');
+      }
+    }
+  }
+
+  /// 获取进度统计数据
+  Future<Map<String, dynamic>> getProgressStats() async {
+    return _gameService.getProgressStats(_userId);
   }
 
   /// 重置当前句子评估状态

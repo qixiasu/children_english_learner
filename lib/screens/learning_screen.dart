@@ -240,7 +240,7 @@ class _LearningScreenState extends State<LearningScreen>
         audioFilePath: convertedPath,
       );
 
-      appProvider.setAssessmentResult(result);
+      await appProvider.setAssessmentResult(result);
     } on Exception catch (e) {
       if (mounted) {
         // 评估失败时，仍然保留播放按钮，只显示提示
