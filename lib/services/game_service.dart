@@ -62,6 +62,12 @@ class GameService {
 
   // 计算连胜增量
   int _calculateStreakIncrement(DateTime lastDate, DateTime currentDate, int currentStreak) {
+    // 首次练习（从未练习过的情况）- currentStreak 为 0 表示新用户
+    // 注意：不能仅靠日期判断，因为 UserProgress.empty() 的 lastDate 是今天
+    if (currentStreak == 0) {
+      return 1;
+    }
+
     // 如果今天已经练习过，连胜不增加
     if (lastDate.year == currentDate.year &&
         lastDate.month == currentDate.month &&
@@ -77,8 +83,8 @@ class GameService {
       return 1;
     }
 
-    // 不是连续天，重置连胜
-    return -currentStreak; // 返回负值表示重置
+    // 不是连续天，重置连胜为 1（今天开始新的连胜）
+    return -currentStreak + 1;
   }
 
   // 检查并解锁徽章
