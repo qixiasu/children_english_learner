@@ -53,6 +53,9 @@ class AudioService {
 
   // 播放句子音频
   Future<void> playSentence(String audioPath) async {
+    final completer = Completer<void>();
+    StreamSubscription<PlayerState>? subscription;
+
     try {
       await _player.stop();
       // Check if it's an asset path or a file path
@@ -80,25 +83,72 @@ class AudioService {
           throw Exception('音频文件不存在: $audioPath');
         }
       }
+
+      // 在播放之前就开始监听状态变化，避免错过 completed 事件
+      // 只在 processingState == completed 时完成，不要检查 !state.playing
+      // 因为初始状态 playing 就是 false，会导致 Future 立即完成
+      subscription = _player.playerStateStream.listen(
+        (state) {
+          if (state.processingState == ProcessingState.completed) {
+            if (!completer.isCompleted) {
+              completer.complete();
+            }
+          }
+        },
+        onError: (Object error) {
+          if (!completer.isCompleted) {
+            completer.completeError(error);
+          }
+        },
+      );
+
       await _player.play();
-      // 等待播放完成
-      await _player.playerStateStream.firstWhere((state) => !state.playing);
+      await completer.future;
     } on Exception catch (e) {
       debugPrint('播放音频错误: $e');
-      rethrow;
+      if (!completer.isCompleted) {
+        rethrow;
+      }
+    } finally {
+      await subscription?.cancel();
     }
   }
 
   Future<void> playSentenceFromUrl(String audioUrl) async {
+    final completer = Completer<void>();
+    StreamSubscription<PlayerState>? subscription;
+
     try {
       await _player.stop();
       await _player.setUrl(audioUrl);
+
+      // 在播放之前就开始监听状态变化，避免错过 completed 事件
+      // 只在 processingState == completed 时完成，不要检查 !state.playing
+      // 因为初始状态 playing 就是 false，会导致 Future 立即完成
+      subscription = _player.playerStateStream.listen(
+        (state) {
+          if (state.processingState == ProcessingState.completed) {
+            if (!completer.isCompleted) {
+              completer.complete();
+            }
+          }
+        },
+        onError: (Object error) {
+          if (!completer.isCompleted) {
+            completer.completeError(error);
+          }
+        },
+      );
+
       await _player.play();
-      // 等待播放完成
-      await _player.playerStateStream.firstWhere((state) => !state.playing);
+      await completer.future;
     } on Exception catch (e) {
       debugPrint('Error playing audio from URL: $e');
-      rethrow;
+      if (!completer.isCompleted) {
+        rethrow;
+      }
+    } finally {
+      await subscription?.cancel();
     }
   }
 
