@@ -47,9 +47,26 @@ class _LearningScreenState extends State<LearningScreen>
 
   Future<void> _initServices() async {
     _audioService = AudioService();
-    _assessmentService =
-        AssessmentServiceFactory.createService(ApiProvider.azure);
+    // 根据设置选择评估服务
+    final appProvider = Provider.of<AppProvider>(context, listen: false);
+    final provider = _parseApiProvider(appProvider.settings.assessmentProvider);
+    _assessmentService = AssessmentServiceFactory.createService(provider);
     await _audioService.initialization;
+  }
+
+  ApiProvider _parseApiProvider(String provider) {
+    switch (provider) {
+      case 'azure':
+        return ApiProvider.azure;
+      case 'local':
+        return ApiProvider.local;
+      case 'google':
+        return ApiProvider.google;
+      case 'iflytek':
+        return ApiProvider.iflytek;
+      default:
+        return ApiProvider.azure;
+    }
   }
 
   void _loadSentencesAfterFrame() {
@@ -238,28 +255,37 @@ class _LearningScreenState extends State<LearningScreen>
       final result = await _assessmentService.assessPronunciation(
         referenceText: referenceText,
         audioFilePath: convertedPath,
+        additionalParams: {
+          'recordingDuration': _recordingTime.inSeconds.toDouble(),
+        },
       );
 
       await appProvider.setAssessmentResult(result);
-    } on Exception catch (e) {
+    } on Exception catch (_) {
+      // 云API失败，自动降级到本地评估
       if (mounted) {
-        // 评估失败时，仍然保留播放按钮，只显示提示
-        String errorMsg = '发音评估暂时不可用';
-        if (e.toString().contains('401')) {
-          errorMsg = '评估服务未配置，请检查 API 密钥';
-        } else if (e.toString().contains('400')) {
-          errorMsg = '评估请求参数有误';
-        }
-
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('$errorMsg，但你仍然可以播放录音'),
-            backgroundColor: Colors.orange,
-            duration: const Duration(seconds: 5),
+          const SnackBar(
+            content: Text('网络评估不可用，已切换到本地评估模式'),
+            backgroundColor: Colors.blue,
+            duration: Duration(seconds: 3),
           ),
         );
-        // 重置到初始状态，但保留录音路径
-        appProvider.setLearningStatus(LearningStatus.initial);
+
+        // 使用本地评估服务
+        final localService = AssessmentServiceFactory.createService(ApiProvider.local);
+        try {
+          final localResult = await localService.assessPronunciation(
+            referenceText: referenceText,
+            audioFilePath: audioPath,
+            additionalParams: {
+              'recordingDuration': _recordingTime.inSeconds.toDouble(),
+            },
+          );
+          await appProvider.setAssessmentResult(localResult);
+        } finally {
+          await localService.dispose();
+        }
       }
     }
     // 注意：不在这里清理临时文件，因为用户还需要播放

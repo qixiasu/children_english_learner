@@ -1,8 +1,9 @@
 // lib/services/speech_assessment_service.dart
 import '../models/assessment_result.dart';
 import 'azure_assessment_service.dart';
+import 'local_assessment_service.dart';
 
-enum ApiProvider { azure, google, iflytek }
+enum ApiProvider { azure, google, iflytek, local }
 
 abstract class SpeechAssessmentService {
   Future<AssessmentResult> assessPronunciation({
@@ -27,6 +28,8 @@ class AssessmentServiceFactory {
       case ApiProvider.iflytek:
         // return IflytekAssessmentService();
         throw UnimplementedError('Iflytek assessment service not implemented yet');
+      case ApiProvider.local:
+        return LocalAssessmentService();
     }
   }
 }

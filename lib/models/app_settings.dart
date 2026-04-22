@@ -18,6 +18,9 @@ class AppSettings {
   /// 用户头像颜色种子值
   final int avatarColorSeed;
 
+  /// 发音评估服务类型
+  final String assessmentProvider;
+
   const AppSettings({
     this.autoPlayEnabled = true,
     this.playbackFeedbackEnabled = true,
@@ -25,6 +28,7 @@ class AppSettings {
     this.darkModeEnabled = false,
     this.userName = '小达人',
     this.avatarColorSeed = 0,
+    this.assessmentProvider = 'azure',
   });
 
   /// 复制并修改设置
@@ -35,6 +39,7 @@ class AppSettings {
     bool? darkModeEnabled,
     String? userName,
     int? avatarColorSeed,
+    String? assessmentProvider,
   }) {
     return AppSettings(
       autoPlayEnabled: autoPlayEnabled ?? this.autoPlayEnabled,
@@ -43,6 +48,7 @@ class AppSettings {
       darkModeEnabled: darkModeEnabled ?? this.darkModeEnabled,
       userName: userName ?? this.userName,
       avatarColorSeed: avatarColorSeed ?? this.avatarColorSeed,
+      assessmentProvider: assessmentProvider ?? this.assessmentProvider,
     );
   }
 
@@ -55,6 +61,7 @@ class AppSettings {
       'darkModeEnabled': darkModeEnabled,
       'userName': userName,
       'avatarColorSeed': avatarColorSeed,
+      'assessmentProvider': assessmentProvider,
     };
   }
 
@@ -67,6 +74,7 @@ class AppSettings {
       darkModeEnabled: json['darkModeEnabled'] as bool? ?? false,
       userName: json['userName'] as String? ?? '小达人',
       avatarColorSeed: json['avatarColorSeed'] as int? ?? 0,
+      assessmentProvider: json['assessmentProvider'] as String? ?? 'azure',
     );
   }
 
@@ -80,7 +88,8 @@ class AppSettings {
           volume == other.volume &&
           darkModeEnabled == other.darkModeEnabled &&
           userName == other.userName &&
-          avatarColorSeed == other.avatarColorSeed;
+          avatarColorSeed == other.avatarColorSeed &&
+          assessmentProvider == other.assessmentProvider;
 
   @override
   int get hashCode => Object.hash(
@@ -90,5 +99,6 @@ class AppSettings {
         darkModeEnabled,
         userName,
         avatarColorSeed,
+        assessmentProvider,
       );
 }

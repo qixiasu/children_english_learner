@@ -67,6 +67,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
           _buildVolumeSlider(settings, appProvider),
           const SizedBox(height: 16),
 
+          // 评估设置
+          _buildSectionTitle('发音评估'),
+          _buildAssessmentProviderTile(settings, appProvider),
+          const SizedBox(height: 16),
+
           // 外观设置
           _buildSectionTitle('外观设置'),
           _buildSwitchTile(
@@ -277,6 +282,51 @@ class _SettingsScreenState extends State<SettingsScreen> {
         ],
       ),
     );
+  }
+
+  Widget _buildAssessmentProviderTile(AppSettings settings, AppProvider appProvider) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 8),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: ListTile(
+        leading: const Icon(Icons.record_voice_over, color: Colors.green),
+        title: const Text(
+          '评估服务',
+          style: TextStyle(fontWeight: FontWeight.w500),
+        ),
+        subtitle: Text(
+          _getProviderDescription(settings.assessmentProvider),
+          style: TextStyle(fontSize: 13, color: Colors.grey.shade600),
+        ),
+        trailing: DropdownButton<String>(
+          value: settings.assessmentProvider,
+          underline: const SizedBox(),
+          onChanged: (value) {
+            if (value != null) {
+              appProvider.updateSettings(settings.copyWith(assessmentProvider: value));
+            }
+          },
+          items: const [
+            DropdownMenuItem(value: 'azure', child: Text('云端')),
+            DropdownMenuItem(value: 'local', child: Text('本地')),
+          ],
+        ),
+      ),
+    );
+  }
+
+  String _getProviderDescription(String provider) {
+    switch (provider) {
+      case 'azure':
+        return '网络评估，准确率高，需要联网';
+      case 'local':
+        return '本地评估，无需联网，鼓励式评分';
+      default:
+        return '云端评估';
+    }
   }
 
   void _showNameEditor(AppSettings settings, AppProvider appProvider) {
