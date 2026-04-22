@@ -111,6 +111,7 @@ class SentenceRepository {
 
   Future<Sentence> addCustomSentence({
     required String text,
+    String? translationZh,
     required String category,
     int difficulty = 2,
     List<String> keywords = const [],
@@ -138,6 +139,7 @@ class SentenceRepository {
     final sentence = Sentence(
       id: _uuid.v4(),
       text: text.trim(),
+      translationZh: translationZh,
       audioPath: audioPath ?? '',
       category: category.trim(),
       difficulty: difficulty,

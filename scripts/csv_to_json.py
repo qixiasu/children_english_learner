@@ -79,13 +79,17 @@ def csv_to_json(
     with open(csv_path, 'r', encoding='utf-8') as f:
         reader = csv.DictReader(f)
         for i, row in enumerate(reader, 1):
-            # 读取 CSV 列
-            sentence_id = row.get('id', '').strip()
-            text = row.get('text', '').strip()
-            category = row.get('category', '').strip()
-            difficulty_str = row.get('difficulty', str(DEFAULT_DIFFICULTY)).strip()
-            keywords = row.get('keywords', '').strip()
-            audio_filename = row.get('audio_filename', '').strip()
+            # 读取 CSV 列，安全处理 None 值
+            def safe_strip(value):
+                return value.strip() if value is not None else ''
+
+            sentence_id = safe_strip(row.get('id'))
+            text = safe_strip(row.get('text'))
+            translation_zh = safe_strip(row.get('translation_zh'))  # 中文翻译
+            category = safe_strip(row.get('category'))
+            difficulty_str = safe_strip(row.get('difficulty')) or str(DEFAULT_DIFFICULTY)
+            keywords = safe_strip(row.get('keywords'))
+            audio_filename = safe_strip(row.get('audio_filename'))
 
             # 跳过空行
             if not text:
@@ -127,6 +131,10 @@ def csv_to_json(
                 "keywords": keywords_list
             }
 
+            # 只有当翻译不为空时才添加到 JSON（向后兼容）
+            if translation_zh:
+                sentence["translation_zh"] = translation_zh
+
             sentences.append(sentence)
 
     # 构建最终 JSON
@@ -151,12 +159,13 @@ def main():
     if len(sys.argv) < 2:
         print(__doc__)
         print("\nCSV 格式要求（表头必须是这几列）:")
-        print("id,text,category,difficulty,keywords,audio_filename")
+        print("id,text,translation_zh,category,difficulty,keywords,audio_filename")
         print("\n示例:")
-        print("animal_001,The cat is sleeping.,animals,1,cat sleep animal,animal_001.mp3")
+        print("animal_001,The cat is sleeping.,小猫正在睡觉。,animals,1,cat sleep animal,animal_001.mp3")
         print("\n说明:")
         print(" - id: 可选，留空自动生成 {category}_{编号}")
         print(" - text: 必填，英文句子")
+        print(" - translation_zh: 可选，中文翻译")
         print(" - category: 必填，必须和分类ID一致")
         print(" - difficulty: 可选，默认 1 (1=简单, 2=中等, 3=难)")
         print(" - keywords: 可选，逗号分隔关键词")

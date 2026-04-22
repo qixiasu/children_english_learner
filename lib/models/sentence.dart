@@ -1,6 +1,7 @@
 class Sentence {
   final String id;
   final String text;
+  final String? translationZh; // 中文翻译（可选）
   final String audioPath; // 本地路径或网络URL
   final String category;
   final int difficulty; // 1-3星难度
@@ -10,6 +11,7 @@ class Sentence {
   const Sentence({
     required this.id,
     required this.text,
+    this.translationZh,
     required this.audioPath,
     required this.category,
     required this.difficulty,
@@ -21,6 +23,7 @@ class Sentence {
     return Sentence(
       id: json['id'] as String,
       text: json['text'] as String,
+      translationZh: json['translation_zh'] as String?,
       audioPath: json['audio_path'] as String,
       category: json['category'] as String,
       difficulty: json['difficulty'] as int,
@@ -35,6 +38,7 @@ class Sentence {
     return {
       'id': id,
       'text': text,
+      'translation_zh': translationZh,
       'audio_path': audioPath,
       'category': category,
       'difficulty': difficulty,

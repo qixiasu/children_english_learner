@@ -241,4 +241,25 @@ class AppProvider extends ChangeNotifier {
     _settings = newSettings;
     notifyListeners();
   }
+
+  /// 重新导入所有句子数据（用于更新翻译后）
+  /// 会清空数据库并从 assets/data/sentences.json 重新导入
+  Future<int> reimportAllSentences() async {
+    try {
+      _isLoading = true;
+      notifyListeners();
+
+      final count = await _repository.reimportAllFromAssets();
+
+      // 重新加载当前分类的句子
+      if (_selectedCategoryId != null) {
+        await loadSentencesByCategory(_selectedCategoryId!);
+      }
+
+      return count;
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
+  }
 }

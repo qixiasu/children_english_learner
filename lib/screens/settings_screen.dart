@@ -88,9 +88,69 @@ class _SettingsScreenState extends State<SettingsScreen> {
           // 关于
           _buildSectionTitle('关于'),
           const _AboutTile(),
+          const SizedBox(height: 24),
+
+          // 开发者选项
+          _buildSectionTitle('开发者选项'),
+          _buildReimportButton(appProvider),
         ],
       ),
     );
+  }
+
+  Widget _buildReimportButton(AppProvider appProvider) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: ListTile(
+        leading: const Icon(Icons.refresh, color: Colors.orange),
+        title: const Text(
+          '重新导入句子数据',
+          style: TextStyle(fontWeight: FontWeight.w500),
+        ),
+        subtitle: Text(
+          '更新翻译后使用此功能',
+          style: TextStyle(fontSize: 13, color: Colors.grey.shade600),
+        ),
+        onTap: () => _handleReimport(appProvider),
+      ),
+    );
+  }
+
+  Future<void> _handleReimport(AppProvider appProvider) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('确认重新导入'),
+        content: const Text('此操作会清空数据库并重新导入所有句子数据，学习进度不会丢失。是否继续？'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('取消'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('确定'),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed == true && mounted) {
+      final messenger = ScaffoldMessenger.of(context);
+      try {
+        final count = await appProvider.reimportAllSentences();
+        messenger.showSnackBar(
+          SnackBar(content: Text('成功导入 $count 个句子')),
+        );
+      } on Exception catch (e) {
+        messenger.showSnackBar(
+          SnackBar(content: Text('导入失败: $e')),
+        );
+      }
+    }
   }
 
   Widget _buildUserProfileCard(AppSettings settings, AppProvider appProvider) {

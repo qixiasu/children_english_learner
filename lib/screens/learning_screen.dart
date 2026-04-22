@@ -444,15 +444,31 @@ class _LearningScreenState extends State<LearningScreen>
               borderRadius: BorderRadius.circular(20),
               border: Border.all(color: AppTheme.primary.withValues(alpha: 0.2)),
             ),
-            child: Text(
-              sentence.text,
-              style: const TextStyle(
-                fontSize: 30,
-                fontWeight: FontWeight.bold,
-                height: 1.5,
-                color: AppTheme.primary,
-              ),
-              textAlign: TextAlign.center,
+            child: Column(
+              children: [
+                Text(
+                  sentence.text,
+                  style: const TextStyle(
+                    fontSize: 30,
+                    fontWeight: FontWeight.bold,
+                    height: 1.5,
+                    color: AppTheme.primary,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+                if (sentence.translationZh != null) ...[
+                  const SizedBox(height: 16),
+                  Text(
+                    sentence.translationZh!,
+                    style: TextStyle(
+                      fontSize: 20,
+                      color: Colors.grey[600],
+                      height: 1.4,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                ],
+              ],
             ),
           ),
           const SizedBox(height: 32),

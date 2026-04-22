@@ -16,6 +16,7 @@
 |---|:---:|---|---|
 | id | 可选 | 句子唯一ID，留空会自动生成 | `animal_001` |
 | text | ✅ 必填 | 英文句子 | `The cat is sleeping.` |
+| translation_zh | 可选 | 中文翻译 | `小猫正在睡觉。` |
 | category | ✅ 必填 | 分类ID，必须和分类一致 | `animals` |
 | difficulty | 可选 | 难度 `1=简单 2=中等 3=难`，默认 `1` | `1` |
 | keywords | 可选 | 关键词，用逗号分隔 | `cat, sleep, animal` |

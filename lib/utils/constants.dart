@@ -14,7 +14,7 @@ class AppConstants {
 
   // 数据库配置
   static const databaseName = 'english_learner.db';
-  static const databaseVersion = 1;
+  static const databaseVersion = 2;
 
   // 游戏化配置
   static const maxStarsPerSentence = 3;

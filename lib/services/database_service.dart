@@ -28,10 +28,18 @@ class DatabaseService {
       path,
       version: AppConstants.databaseVersion,
       onCreate: _onCreate,
+      onUpgrade: _onUpgrade,
       onOpen: (db) async {
         await db.execute('PRAGMA foreign_keys = ON');
       },
     );
+  }
+
+  Future<void> _onUpgrade(Database db, int oldVersion, int newVersion) async {
+    if (oldVersion < 2) {
+      // 版本 1 -> 2：添加 translation_zh 字段
+      await db.execute('ALTER TABLE sentences ADD COLUMN translation_zh TEXT');
+    }
   }
 
   Future<void> _onCreate(Database db, int version) async {
@@ -40,6 +48,7 @@ class DatabaseService {
       CREATE TABLE sentences (
         id TEXT PRIMARY KEY,
         text TEXT NOT NULL,
+        translation_zh TEXT,
         audio_path TEXT NOT NULL,
         category TEXT NOT NULL,
         difficulty INTEGER,
@@ -95,6 +104,7 @@ class DatabaseService {
       return maps.map((map) => Sentence(
         id: map['id'] as String,
         text: map['text'] as String,
+        translationZh: map['translation_zh'] as String?,
         audioPath: map['audio_path'] as String,
         category: map['category'] as String,
         difficulty: map['difficulty'] as int,
@@ -123,6 +133,7 @@ class DatabaseService {
       return maps.map((map) => Sentence(
         id: map['id'] as String,
         text: map['text'] as String,
+        translationZh: map['translation_zh'] as String?,
         audioPath: map['audio_path'] as String,
         category: map['category'] as String,
         difficulty: map['difficulty'] as int,
@@ -160,6 +171,7 @@ class DatabaseService {
           {
             'id': sentence.id,
             'text': sentence.text,
+            'translation_zh': sentence.translationZh,
             'audio_path': sentence.audioPath,
             'category': sentence.category,
             'difficulty': sentence.difficulty,
@@ -371,6 +383,7 @@ class DatabaseService {
       return maps.map((map) => Sentence(
         id: map['id'] as String,
         text: map['text'] as String,
+        translationZh: map['translation_zh'] as String?,
         audioPath: map['audio_path'] as String,
         category: map['category'] as String,
         difficulty: map['difficulty'] as int,
@@ -466,6 +479,7 @@ class DatabaseService {
       return maps.map((map) => Sentence(
         id: map['id'] as String,
         text: map['text'] as String,
+        translationZh: map['translation_zh'] as String?,
         audioPath: map['audio_path'] as String,
         category: map['category'] as String,
         difficulty: map['difficulty'] as int,
@@ -492,6 +506,7 @@ class DatabaseService {
       return maps.map((map) => Sentence(
         id: map['id'] as String,
         text: map['text'] as String,
+        translationZh: map['translation_zh'] as String?,
         audioPath: map['audio_path'] as String,
         category: map['category'] as String,
         difficulty: map['difficulty'] as int,
