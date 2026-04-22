@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:children_english_learner/models/assessment_result.dart';
+import 'package:children_english_learner/theme/app_theme.dart';
 
 /// 评估结果展示卡片
 ///
@@ -17,13 +18,13 @@ class AssessmentResultCard extends StatelessWidget {
   Color _getGradeColor(String grade) {
     switch (grade) {
       case 'A':
-        return Colors.green;
+        return AppTheme.green;
       case 'B':
-        return Colors.lightGreen;
+        return AppTheme.blue;
       case 'C':
-        return Colors.orange;
+        return AppTheme.orange;
       default:
-        return Colors.red;
+        return AppTheme.red;
     }
   }
 
@@ -43,10 +44,11 @@ class AssessmentResultCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      elevation: 8,
+      elevation: 6,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(20),
       ),
+      shadowColor: AppTheme.primary.withValues(alpha: 0.15),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -205,9 +207,9 @@ class AssessmentResultCard extends StatelessWidget {
   }
 
   Color _getScoreColor(double value) {
-    if (value >= 90) return Colors.green;
-    if (value >= 80) return Colors.lightGreen;
-    if (value >= 70) return Colors.orange;
-    return Colors.red;
+    if (value >= 90) return AppTheme.green;
+    if (value >= 80) return AppTheme.blue;
+    if (value >= 70) return AppTheme.orange;
+    return AppTheme.red;
   }
 }

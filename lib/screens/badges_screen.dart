@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:children_english_learner/providers/app_provider.dart';
 import 'package:children_english_learner/models/badge.dart' as badge_model;
+import 'package:children_english_learner/theme/app_theme.dart';
 
 class BadgesScreen extends StatefulWidget {
   const BadgesScreen({super.key});
@@ -37,15 +38,15 @@ class _BadgesScreenState extends State<BadgesScreen> {
   Color _getBadgeColor(badge_model.BadgeType type) {
     switch (type) {
       case badge_model.BadgeType.completion:
-        return Colors.green;
+        return AppTheme.green;
       case badge_model.BadgeType.accuracy:
-        return Colors.blue;
+        return AppTheme.blue;
       case badge_model.BadgeType.consistency:
-        return Colors.purple;
+        return AppTheme.purple;
       case badge_model.BadgeType.speed:
-        return Colors.orange;
+        return AppTheme.orange;
       case badge_model.BadgeType.persistence:
-        return Colors.red;
+        return AppTheme.red;
     }
   }
 
@@ -79,10 +80,9 @@ class _BadgesScreenState extends State<BadgesScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.green.shade50,
+      backgroundColor: AppTheme.background,
       appBar: AppBar(
         title: const Text('我的徽章'),
-        backgroundColor: Colors.green,
         elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
@@ -119,14 +119,8 @@ class _BadgesScreenState extends State<BadgesScreen> {
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.green.withValues(alpha: 0.1),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: AppTheme.cardShadows(badgeColor),
       ),
       child: Stack(
         children: [
@@ -135,8 +129,8 @@ class _BadgesScreenState extends State<BadgesScreen> {
             children: [
               // 徽章图标
               Container(
-                width: 70,
-                height: 70,
+                width: 76,
+                height: 76,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   gradient: isUnlocked
@@ -149,7 +143,7 @@ class _BadgesScreenState extends State<BadgesScreen> {
                 child: Icon(
                   _getBadgeIcon(badge.icon),
                   color: isUnlocked ? Colors.white : Colors.grey.shade500,
-                  size: 36,
+                  size: 38,
                 ),
               ),
               const SizedBox(height: 12),
@@ -158,13 +152,13 @@ class _BadgesScreenState extends State<BadgesScreen> {
               Text(
                 badge.name,
                 style: TextStyle(
-                  fontSize: 16,
+                  fontSize: 18,
                   fontWeight: FontWeight.bold,
-                  color: isUnlocked ? Colors.black87 : Colors.grey,
+                  color: isUnlocked ? badgeColor : Colors.grey,
                 ),
                 textAlign: TextAlign.center,
               ),
-              const SizedBox(height: 4),
+              const SizedBox(height: 6),
 
               // 徽章描述
               Padding(
@@ -172,8 +166,8 @@ class _BadgesScreenState extends State<BadgesScreen> {
                 child: Text(
                   badge.description,
                   style: TextStyle(
-                    fontSize: 12,
-                    color: isUnlocked ? Colors.grey.shade600 : Colors.grey.shade400,
+                    fontSize: 13,
+                    color: isUnlocked ? AppTheme.textSecondary : Colors.grey.shade400,
                   ),
                   textAlign: TextAlign.center,
                   maxLines: 2,
@@ -185,13 +179,26 @@ class _BadgesScreenState extends State<BadgesScreen> {
 
           // 已解锁标记
           if (isUnlocked)
-            const Positioned(
+            Positioned(
               top: 8,
               right: 8,
-              child: Icon(
-                Icons.check_circle,
-                color: Colors.green,
-                size: 24,
+              child: Container(
+                padding: const EdgeInsets.all(4),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  shape: BoxShape.circle,
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.1),
+                      blurRadius: 2,
+                    ),
+                  ],
+                ),
+                child: Icon(
+                  Icons.check_circle,
+                  color: badgeColor,
+                  size: 22,
+                ),
               ),
             ),
 
@@ -201,13 +208,13 @@ class _BadgesScreenState extends State<BadgesScreen> {
               child: Container(
                 decoration: BoxDecoration(
                   color: Colors.white.withValues(alpha: 0.7),
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(20),
                 ),
                 child: const Center(
                   child: Icon(
                     Icons.lock,
                     color: Colors.grey,
-                    size: 32,
+                    size: 36,
                   ),
                 ),
               ),

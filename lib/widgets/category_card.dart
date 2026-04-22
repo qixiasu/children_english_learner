@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:children_english_learner/theme/app_theme.dart';
 
 /// 分类卡片组件
 ///
@@ -34,14 +35,16 @@ class CategoryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cardColor = AppTheme.getCategoryColor(id);
+
     return Card(
       elevation: isSelected ? 12 : 6,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(20),
       ),
-      color: isSelected ? Colors.green.shade100 : Colors.green.shade50,
+      color: isSelected ? cardColor.withValues(alpha: 0.2) : cardColor.withValues(alpha: 0.08),
       child: InkWell(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(20),
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.all(16),
@@ -55,10 +58,10 @@ class CategoryCard extends StatelessWidget {
               const SizedBox(height: 12),
               Text(
                 name,
-                style: const TextStyle(
-                  fontSize: 18,
+                style: TextStyle(
+                  fontSize: 20,
                   fontWeight: FontWeight.bold,
-                  color: Colors.green,
+                  color: cardColor,
                 ),
                 textAlign: TextAlign.center,
                 maxLines: 2,
@@ -67,9 +70,9 @@ class CategoryCard extends StatelessWidget {
               const SizedBox(height: 8),
               Text(
                 description,
-                style: TextStyle(
-                  fontSize: 12,
-                  color: Colors.grey.shade700,
+                style: const TextStyle(
+                  fontSize: 13,
+                  color: AppTheme.textSecondary,
                 ),
                 textAlign: TextAlign.center,
                 maxLines: 2,

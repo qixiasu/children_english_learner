@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:children_english_learner/providers/app_provider.dart';
 import 'package:children_english_learner/models/badge.dart' as badge_model;
+import 'package:children_english_learner/theme/app_theme.dart';
 
 class ProgressScreen extends StatefulWidget {
   const ProgressScreen({super.key});
@@ -44,10 +45,9 @@ class _ProgressScreenState extends State<ProgressScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.green.shade50,
+      backgroundColor: AppTheme.background,
       appBar: AppBar(
         title: const Text('学习进度'),
-        backgroundColor: Colors.green,
         elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
@@ -122,35 +122,29 @@ class _ProgressScreenState extends State<ProgressScreen> {
 
                     // 鼓励语
                     Container(
-                      padding: const EdgeInsets.all(16),
+                      padding: const EdgeInsets.all(20),
                       decoration: BoxDecoration(
                         color: Colors.white,
-                        borderRadius: BorderRadius.circular(16),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.green.withValues(alpha: 0.1),
-                            blurRadius: 8,
-                            offset: const Offset(0, 2),
-                          ),
-                        ],
+                        borderRadius: BorderRadius.circular(20),
+                        boxShadow: AppTheme.cardShadows(),
                       ),
                       child: const Column(
                         children: [
-                          Icon(Icons.celebration, size: 40, color: Colors.green),
-                          SizedBox(height: 8),
+                          Icon(Icons.celebration, size: 48, color: AppTheme.orange),
+                          SizedBox(height: 12),
                           Text(
                             '学习是一段美好的旅程！',
                             style: TextStyle(
-                              fontSize: 16,
+                              fontSize: 18,
                               fontWeight: FontWeight.bold,
-                              color: Colors.green,
+                              color: AppTheme.textPrimary,
                             ),
                             textAlign: TextAlign.center,
                           ),
-                          SizedBox(height: 4),
+                          SizedBox(height: 8),
                           Text(
                             '每一次练习都让你离目标更近一步！',
-                            style: TextStyle(fontSize: 14, color: Colors.grey),
+                            style: TextStyle(fontSize: 15, color: AppTheme.textSecondary),
                             textAlign: TextAlign.center,
                           ),
                         ],
@@ -175,14 +169,8 @@ class _ProgressScreenState extends State<ProgressScreen> {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         gradient: gradient,
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(
-            color: iconColor.withValues(alpha: 0.3),
-            blurRadius: 8,
-            offset: const Offset(0, 4),
-          ),
-        ],
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: AppTheme.cardShadows(iconColor),
       ),
       child: Row(
         children: [
@@ -238,20 +226,21 @@ class _ProgressScreenState extends State<ProgressScreen> {
           padding: const EdgeInsets.all(24),
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(20),
+            boxShadow: AppTheme.cardShadows(),
           ),
           child: const Column(
             children: [
-              Icon(Icons.school, size: 48, color: Colors.grey),
+              Icon(Icons.school, size: 56, color: AppTheme.textSecondary),
               SizedBox(height: 12),
               Text(
                 '还没有学习记录',
-                style: TextStyle(fontSize: 16, color: Colors.grey),
+                style: TextStyle(fontSize: 18, color: AppTheme.textSecondary, fontWeight: FontWeight.bold),
               ),
-              SizedBox(height: 4),
+              SizedBox(height: 8),
               Text(
                 '开始学习来收集你的第一颗星星吧！',
-                style: TextStyle(fontSize: 14, color: Colors.grey),
+                style: TextStyle(fontSize: 15, color: AppTheme.textSecondary),
                 textAlign: TextAlign.center,
               ),
             ],
@@ -262,34 +251,30 @@ class _ProgressScreenState extends State<ProgressScreen> {
 
     return categories.map((category) {
       final stars = _categoryStars[category['id'] as String] ?? 0;
+      final categoryColor = AppTheme.getCategoryColor(category['id'] as String);
       return Container(
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(12),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.green.withValues(alpha: 0.05),
-              blurRadius: 4,
-              offset: const Offset(0, 2),
-            ),
-          ],
+          borderRadius: BorderRadius.circular(16),
+          boxShadow: AppTheme.cardShadows(categoryColor),
         ),
         child: Row(
           children: [
             Icon(
               category['icon'] as IconData,
-              color: Colors.green,
+              color: categoryColor,
               size: 28,
             ),
             const SizedBox(width: 12),
             Expanded(
               child: Text(
                 category['name'] as String,
-                style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w500,
+                style: TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.bold,
+                  color: categoryColor,
                 ),
               ),
             ),
@@ -299,8 +284,8 @@ class _ProgressScreenState extends State<ProgressScreen> {
                   padding: const EdgeInsets.only(left: 2),
                   child: Icon(
                     index < stars ? Icons.star : Icons.star_border,
-                    color: index < stars ? Colors.amber : Colors.grey.shade300,
-                    size: 20,
+                    color: index < stars ? AppTheme.yellow : Colors.grey.shade300,
+                    size: 22,
                   ),
                 );
               }),

@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:children_english_learner/providers/app_provider.dart';
 import 'package:children_english_learner/models/app_settings.dart';
+import 'package:children_english_learner/theme/app_theme.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -26,10 +27,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final settings = appProvider.settings;
 
     return Scaffold(
-      backgroundColor: Colors.green.shade50,
+      backgroundColor: AppTheme.background,
       appBar: AppBar(
         title: const Text('设置'),
-        backgroundColor: Colors.green,
         elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
@@ -95,7 +95,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   Widget _buildUserProfileCard(AppSettings settings, AppProvider appProvider) {
     final avatarColors = [
-      Colors.green,
+      AppTheme.primary,
       Colors.blue,
       Colors.purple,
       Colors.orange,
@@ -111,7 +111,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: Colors.green.withValues(alpha: 0.1),
+            color: AppTheme.primary.withValues(alpha: 0.1),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -145,11 +145,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   style: const TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
-                    color: Colors.green,
+                    color: AppTheme.primary,
                   ),
                 ),
                 const SizedBox(width: 4),
-                const Icon(Icons.edit, size: 18, color: Colors.green),
+                const Icon(Icons.edit, size: 18, color: AppTheme.primary),
               ],
             ),
           ),
@@ -184,10 +184,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
       padding: const EdgeInsets.only(bottom: 8, left: 4),
       child: Text(
         title,
-        style: TextStyle(
+        style: const TextStyle(
           fontSize: 16,
           fontWeight: FontWeight.bold,
-          color: Colors.green.shade700,
+          color: AppTheme.primaryDark,
         ),
       ),
     );
@@ -211,20 +211,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
           switchTheme: SwitchThemeData(
             thumbColor: WidgetStateProperty.resolveWith((states) {
               if (states.contains(WidgetState.selected)) {
-                return Colors.green;
+                return AppTheme.primary;
               }
               return null;
             }),
             trackColor: WidgetStateProperty.resolveWith((states) {
               if (states.contains(WidgetState.selected)) {
-                return Colors.green.withValues(alpha: 0.5);
+                return AppTheme.primary.withValues(alpha: 0.5);
               }
               return null;
             }),
           ),
         ),
         child: SwitchListTile(
-          secondary: Icon(icon, color: Colors.green),
+          secondary: Icon(icon, color: AppTheme.primary),
           title: Text(
             title,
             style: const TextStyle(fontWeight: FontWeight.w500),
@@ -250,7 +250,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         children: [
           Row(
             children: [
-              const Icon(Icons.volume_down, color: Colors.green),
+              const Icon(Icons.volume_down, color: AppTheme.primary),
               const SizedBox(width: 12),
               const Text(
                 '音量',
@@ -265,9 +265,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
           SliderTheme(
             data: SliderThemeData(
-              activeTrackColor: Colors.green,
-              thumbColor: Colors.green,
-              overlayColor: Colors.green.withValues(alpha: 0.2),
+              activeTrackColor: AppTheme.primary,
+              thumbColor: AppTheme.primary,
+              overlayColor: AppTheme.primary.withValues(alpha: 0.2),
             ),
             child: Slider(
               value: settings.volume,
@@ -292,7 +292,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         borderRadius: BorderRadius.circular(12),
       ),
       child: ListTile(
-        leading: const Icon(Icons.record_voice_over, color: Colors.green),
+        leading: const Icon(Icons.record_voice_over, color: AppTheme.primary),
         title: const Text(
           '评估服务',
           style: TextStyle(fontWeight: FontWeight.w500),
@@ -367,7 +367,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   void _showAvatarColorPicker(AppSettings settings, AppProvider appProvider) {
     final avatarColors = [
-      Colors.green,
+      AppTheme.primary,
       Colors.blue,
       Colors.purple,
       Colors.orange,

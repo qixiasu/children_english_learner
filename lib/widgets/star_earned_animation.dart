@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
+import 'package:children_english_learner/theme/app_theme.dart';
 
 class StarEarnedAnimation extends StatefulWidget {
   const StarEarnedAnimation({
@@ -387,11 +388,11 @@ class _StarEarnedAnimationState extends State<StarEarnedAnimation>
   Color _getTitleColor() {
     switch (widget.stars) {
       case 3:
-        return Colors.amber.shade700;
+        return AppTheme.yellow;
       case 2:
-        return Colors.green.shade700;
+        return AppTheme.green;
       case 1:
-        return Colors.blue.shade700;
+        return AppTheme.blue;
       default:
         return Colors.grey.shade700;
     }

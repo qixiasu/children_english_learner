@@ -14,6 +14,7 @@ import 'package:children_english_learner/widgets/recording_button.dart';
 import 'package:children_english_learner/widgets/assessment_result_card.dart';
 import 'package:children_english_learner/widgets/learning_progress_indicator.dart';
 import 'package:children_english_learner/widgets/star_earned_animation.dart';
+import 'package:children_english_learner/theme/app_theme.dart';
 
 /// 句子学习界面
 ///
@@ -374,8 +375,6 @@ class _LearningScreenState extends State<LearningScreen>
     return Scaffold(
       appBar: AppBar(
         title: const Text('句子练习'),
-        backgroundColor: Colors.green,
-        foregroundColor: Colors.white,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           tooltip: '返回分类选择',
@@ -441,17 +440,17 @@ class _LearningScreenState extends State<LearningScreen>
           Container(
             padding: const EdgeInsets.all(24),
             decoration: BoxDecoration(
-              color: Colors.green.shade50,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: Colors.green.shade200),
+              color: AppTheme.primary.withValues(alpha: 0.08),
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: AppTheme.primary.withValues(alpha: 0.2)),
             ),
             child: Text(
               sentence.text,
               style: const TextStyle(
-                fontSize: 28,
+                fontSize: 30,
                 fontWeight: FontWeight.bold,
                 height: 1.5,
-                color: Colors.green,
+                color: AppTheme.primary,
               ),
               textAlign: TextAlign.center,
             ),
@@ -480,14 +479,14 @@ class _LearningScreenState extends State<LearningScreen>
             Center(
               child: ElevatedButton.icon(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.blue,
+                  backgroundColor: AppTheme.blue,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(
                     horizontal: 32,
                     vertical: 12,
                   ),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(30),
+                    borderRadius: BorderRadius.circular(20),
                   ),
                 ),
                 onPressed: (learningStatus == LearningStatus.assessing || _isPlayingRecording)
@@ -530,8 +529,11 @@ class _LearningScreenState extends State<LearningScreen>
             if (appProvider.hasNext)
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.green,
+                  backgroundColor: AppTheme.primary,
                   padding: const EdgeInsets.symmetric(vertical: 16),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                  ),
                 ),
                 onPressed: _goToNext,
                 child: const Text(
