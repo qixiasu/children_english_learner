@@ -13,6 +13,7 @@ import 'package:children_english_learner/widgets/audio_play_button.dart';
 import 'package:children_english_learner/widgets/recording_button.dart';
 import 'package:children_english_learner/widgets/assessment_result_card.dart';
 import 'package:children_english_learner/widgets/learning_progress_indicator.dart';
+import 'package:children_english_learner/widgets/star_earned_animation.dart';
 
 /// 句子学习界面
 ///
@@ -36,6 +37,8 @@ class _LearningScreenState extends State<LearningScreen>
   Timer? _recordingTimer;
   String? _recordingError;
   String? _lastRecordingPath;
+  bool _showStarAnimation = false;
+  int _lastAnimationScore = 0;
 
   @override
   void initState() {
@@ -43,6 +46,26 @@ class _LearningScreenState extends State<LearningScreen>
     WidgetsBinding.instance.addObserver(this);
     _initServices();
     _loadSentencesAfterFrame();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final appProvider = Provider.of<AppProvider>(context);
+    final result = appProvider.lastAssessmentResult;
+
+    // 当评估结果从无变为有时，触发星星动画
+    if (result != null && result.overallScore.toInt() != _lastAnimationScore) {
+      _lastAnimationScore = result.overallScore.toInt();
+      // 延迟一小段时间，让评估结果先显示
+      Future.delayed(const Duration(milliseconds: 300), () {
+        if (mounted) {
+          setState(() {
+            _showStarAnimation = true;
+          });
+        }
+      });
+    }
   }
 
   Future<void> _initServices() async {
@@ -299,6 +322,8 @@ class _LearningScreenState extends State<LearningScreen>
       _recordingError = null;
       _recordingTime = Duration.zero;
       _lastRecordingPath = null;
+      _showStarAnimation = false;
+      _lastAnimationScore = 0;
     });
   }
 
@@ -311,6 +336,8 @@ class _LearningScreenState extends State<LearningScreen>
       _recordingError = null;
       _recordingTime = Duration.zero;
       _lastRecordingPath = null;
+      _showStarAnimation = false;
+      _lastAnimationScore = 0;
     });
   }
 
@@ -323,6 +350,8 @@ class _LearningScreenState extends State<LearningScreen>
       _recordingError = null;
       _recordingTime = Duration.zero;
       _lastRecordingPath = null;
+      _showStarAnimation = false;
+      _lastAnimationScore = 0;
     });
   }
 
@@ -367,12 +396,26 @@ class _LearningScreenState extends State<LearningScreen>
             ),
         ],
       ),
-      body: appProvider.isLoading
-          ? const Center(child: CircularProgressIndicator())
-          : sentence == null
-              ? const Center(child: Text('没有找到句子'))
-              : _buildContent(context, appProvider, sentence, learningStatus,
-                  assessmentResult),
+      body: Stack(
+        children: [
+          appProvider.isLoading
+              ? const Center(child: CircularProgressIndicator())
+              : sentence == null
+                  ? const Center(child: Text('没有找到句子'))
+                  : _buildContent(context, appProvider, sentence, learningStatus,
+                      assessmentResult),
+          // 星星获得动画
+          if (_showStarAnimation)
+            StarEarnedAnimation(
+              stars: appProvider.earnedStars,
+              onDismiss: () {
+                setState(() {
+                  _showStarAnimation = false;
+                });
+              },
+            ),
+        ],
+      ),
     );
   }
 
