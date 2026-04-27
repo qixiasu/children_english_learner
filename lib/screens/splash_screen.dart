@@ -32,7 +32,7 @@ class _SplashScreenState extends State<SplashScreen> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
-              '英语小达人',
+              '口语喵',
               style: TextStyle(
                 fontSize: 32,
                 fontWeight: FontWeight.bold,
