@@ -19,17 +19,17 @@ class HomeScreen extends StatelessWidget {
           IconButton(
             icon: const Icon(Icons.emoji_events),
             tooltip: '我的徽章',
-            onPressed: () => context.go(AppRoutes.badges),
+            onPressed: () => context.push(AppRoutes.badges),
           ),
           IconButton(
             icon: const Icon(Icons.bar_chart),
             tooltip: '学习进度',
-            onPressed: () => context.go(AppRoutes.progress),
+            onPressed: () => context.push(AppRoutes.progress),
           ),
           IconButton(
             icon: const Icon(Icons.settings),
             tooltip: '设置',
-            onPressed: () => context.go(AppRoutes.settings),
+            onPressed: () => context.push(AppRoutes.settings),
           ),
           const SizedBox(width: 8),
         ],
@@ -72,7 +72,7 @@ class HomeScreen extends StatelessWidget {
                 onTap: () {
                   appProvider.selectCategory(categoryId);
                   // 导航到学习页面，在学习页面加载数据
-                  context.go(AppRoutes.learning);
+                  context.push(AppRoutes.learning);
                 },
               );
             },
@@ -84,7 +84,7 @@ class HomeScreen extends StatelessWidget {
 
   Widget _buildFreePracticeCard(BuildContext context) {
     return GestureDetector(
-      onTap: () => context.go(AppRoutes.learningPlan),
+      onTap: () => context.push(AppRoutes.learningPlan),
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
