@@ -1,0 +1,11 @@
+# <type>(<scope>): <subject>
+# Types: feat | fix | refactor | docs | test | chore | perf | ci
+# Scope (optional): e.g. api, ui, db, auth, home, learning, progress
+# Subject: imperative mood, no period, max 50 chars
+#
+# [optional body] — explain why, not what
+#
+# Examples:
+#   feat(learning): add speech assessment result animation
+#   fix(home): handle empty category state
+#   refactor(services): extract database connection pool
