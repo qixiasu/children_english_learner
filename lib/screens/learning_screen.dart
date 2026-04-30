@@ -94,12 +94,13 @@ class _LearningScreenState extends State<LearningScreen>
   }
 
   void _loadSentencesAfterFrame() {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
       final appProvider = Provider.of<AppProvider>(context, listen: false);
       final selectedCategory = appProvider.selectedCategoryId;
-      if (selectedCategory != null) {
-        appProvider.loadSentencesByCategory(selectedCategory);
-      }
+      if (selectedCategory == null) return;
+
+      await appProvider.loadSentencesByCategory(selectedCategory);
+      await appProvider.restoreSessionPosition(selectedCategory);
     });
   }
 
@@ -109,6 +110,8 @@ class _LearningScreenState extends State<LearningScreen>
         state == AppLifecycleState.detached) {
       _stopPlayback();
       _stopRecordingIfActive();
+      final appProvider = Provider.of<AppProvider>(context, listen: false);
+      unawaited(appProvider.saveSession());
     }
   }
 
@@ -356,6 +359,11 @@ class _LearningScreenState extends State<LearningScreen>
     });
   }
 
+  void _navigateHomeAndClearSession() {
+    unawaited(AppProvider.clearSession());
+    context.go(AppRoutes.home);
+  }
+
   void _showCompletionCelebration(AppProvider appProvider) {
     showDialog(
       context: context,
@@ -364,7 +372,7 @@ class _LearningScreenState extends State<LearningScreen>
         totalSentences: appProvider.totalSentences,
         onReturnHome: () {
           Navigator.pop(context);
-          context.go(AppRoutes.home);
+          _navigateHomeAndClearSession();
         },
       ),
     );
@@ -392,7 +400,7 @@ class _LearningScreenState extends State<LearningScreen>
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           tooltip: '返回',
-          onPressed: () => context.go(AppRoutes.home),
+          onPressed: _navigateHomeAndClearSession,
         ),
         actions: [
           if (appProvider.hasPrevious)

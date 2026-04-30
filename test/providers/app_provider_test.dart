@@ -12,6 +12,8 @@ class MockSentenceRepository extends Mock implements SentenceRepository {}
 class MockGameService extends Mock implements GameService {}
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   late MockSentenceRepository mockRepository;
   late MockGameService mockGameService;
   late AppProvider appProvider;

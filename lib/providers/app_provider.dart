@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:children_english_learner/models/sentence.dart';
 import 'package:children_english_learner/models/assessment_result.dart';
 import 'package:children_english_learner/models/user_progress.dart';
@@ -44,6 +47,11 @@ class AppProvider extends ChangeNotifier {
 
   /// 当前用户ID（简化为默认用户）
   final String _userId = 'default_user';
+
+  // SharedPreferences keys for session persistence
+  static const _keySessionCategoryId = 'session_category_id';
+  static const _keySessionSentenceIdx = 'session_sentence_idx';
+  static const _keySessionIsRandom = 'session_is_random';
 
   /// 最近一次获得的星星数
   int _earnedStars = 0;
@@ -162,6 +170,7 @@ class AppProvider extends ChangeNotifier {
   /// 加载在后台进行，不需要等待
   void selectCategory(String categoryId) {
     if (_selectedCategoryId == categoryId) return;
+    unawaited(clearSession());
     // ignore: unawaited_futures
     loadSentencesByCategory(categoryId);
   }
@@ -173,6 +182,7 @@ class AppProvider extends ChangeNotifier {
     _learningStatus = LearningStatus.initial;
     _lastAssessmentResult = null;
     notifyListeners();
+    unawaited(saveSession());
   }
 
   /// 返回上一句
@@ -182,6 +192,7 @@ class AppProvider extends ChangeNotifier {
     _learningStatus = LearningStatus.initial;
     _lastAssessmentResult = null;
     notifyListeners();
+    unawaited(saveSession());
   }
 
   /// 更新学习状态
@@ -236,6 +247,54 @@ class AppProvider extends ChangeNotifier {
     } finally {
       _isSavingProgress = false;
       notifyListeners();
+    }
+  }
+
+  /// 保存当前学习位置到 SharedPreferences
+  Future<void> saveSession() async {
+    if (_selectedCategoryId == null) return;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(_keySessionCategoryId, _selectedCategoryId!);
+      await prefs.setInt(_keySessionSentenceIdx, _currentSentenceIndex);
+      await prefs.setBool(_keySessionIsRandom, _isRandomLearningMode);
+    } on Exception catch (e) {
+      if (kDebugMode) print('Error saving session: $e');
+    }
+  }
+
+  /// 清除已保存的学习会话
+  static Future<void> clearSession() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.remove(_keySessionCategoryId);
+      await prefs.remove(_keySessionSentenceIdx);
+      await prefs.remove(_keySessionIsRandom);
+    } on Exception catch (e) {
+      if (kDebugMode) print('Error clearing session: $e');
+    }
+  }
+
+  /// 从 SharedPreferences 恢复匹配的会话位置
+  Future<bool> restoreSessionPosition(String categoryId) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final savedCategory = prefs.getString(_keySessionCategoryId);
+      if (savedCategory != categoryId) return false;
+      final isRandom = prefs.getBool(_keySessionIsRandom) ?? false;
+      if (isRandom != _isRandomLearningMode) return false;
+      final savedIndex = prefs.getInt(_keySessionSentenceIdx) ?? 0;
+      if (savedIndex > 0 && savedIndex < _sentences.length) {
+        _currentSentenceIndex = savedIndex;
+        _learningStatus = LearningStatus.initial;
+        _lastAssessmentResult = null;
+        notifyListeners();
+        return true;
+      }
+      return false;
+    } on Exception catch (e) {
+      if (kDebugMode) print('Error restoring session: $e');
+      return false;
     }
   }
 
