@@ -25,6 +25,11 @@ class ChildrenEnglishLearnerApp extends StatelessWidget {
         themeMode: ThemeMode.light,
         routerConfig: AppRouter().router,
         debugShowCheckedModeBanner: false,
+        builder: (context, child) => SafeArea(
+          top: false,
+          bottom: true,
+          child: child!,
+        ),
       ),
     );
   }
