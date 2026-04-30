@@ -40,6 +40,7 @@ class _LearningScreenState extends State<LearningScreen>
   String? _lastRecordingPath;
   bool _showStarAnimation = false;
   int _lastAnimationScore = 0;
+  bool _showTranslation = true;
 
   @override
   void initState() {
@@ -94,12 +95,13 @@ class _LearningScreenState extends State<LearningScreen>
   }
 
   void _loadSentencesAfterFrame() {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
       final appProvider = Provider.of<AppProvider>(context, listen: false);
       final selectedCategory = appProvider.selectedCategoryId;
-      if (selectedCategory != null) {
-        appProvider.loadSentencesByCategory(selectedCategory);
-      }
+      if (selectedCategory == null) return;
+
+      await appProvider.loadSentencesByCategory(selectedCategory);
+      await appProvider.restoreSessionPosition(selectedCategory);
     });
   }
 
@@ -109,6 +111,8 @@ class _LearningScreenState extends State<LearningScreen>
         state == AppLifecycleState.detached) {
       _stopPlayback();
       _stopRecordingIfActive();
+      final appProvider = Provider.of<AppProvider>(context, listen: false);
+      unawaited(appProvider.saveSession());
     }
   }
 
@@ -356,7 +360,14 @@ class _LearningScreenState extends State<LearningScreen>
     });
   }
 
+  void _navigateHomeAndClearSession() {
+    final appProvider = Provider.of<AppProvider>(context, listen: false);
+    appProvider.clearSelection();
+    context.go(AppRoutes.home);
+  }
+
   void _showCompletionCelebration(AppProvider appProvider) {
+    final category = appProvider.selectedCategoryId;
     showDialog(
       context: context,
       barrierDismissible: false,
@@ -364,7 +375,10 @@ class _LearningScreenState extends State<LearningScreen>
         totalSentences: appProvider.totalSentences,
         onReturnHome: () {
           Navigator.pop(context);
-          context.go(AppRoutes.home);
+          if (category != null) {
+            unawaited(AppProvider.clearSession(category));
+          }
+          _navigateHomeAndClearSession();
         },
       ),
     );
@@ -392,9 +406,20 @@ class _LearningScreenState extends State<LearningScreen>
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           tooltip: '返回',
-          onPressed: () => context.go(AppRoutes.home),
+          onPressed: _navigateHomeAndClearSession,
         ),
         actions: [
+          IconButton(
+            icon: Icon(
+              _showTranslation ? Icons.visibility : Icons.visibility_off,
+            ),
+            tooltip: _showTranslation ? '隐藏翻译' : '显示翻译',
+            onPressed: () {
+              setState(() {
+                _showTranslation = !_showTranslation;
+              });
+            },
+          ),
           if (appProvider.hasPrevious)
             IconButton(
               icon: const Icon(Icons.skip_previous),
@@ -470,7 +495,7 @@ class _LearningScreenState extends State<LearningScreen>
                   ),
                   textAlign: TextAlign.center,
                 ),
-                if (sentence.translationZh != null) ...[
+                if (_showTranslation && sentence.translationZh != null) ...[
                   const SizedBox(height: 16),
                   Text(
                     sentence.translationZh!,
