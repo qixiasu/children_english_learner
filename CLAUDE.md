@@ -9,9 +9,28 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 ```bash
-# Run the app
+# === 手机开发（热重载） ===
+# 一键启动脚本（需先ADB连接手机）
+scripts\dev_run.bat
+
+# 手动启动到Android手机
+flutter run -d android --dart-define=AZURE_SPEECH_API_KEY=your_key
+
+# 热重载快捷键（flutter run 运行中）：
+#   r  = hot reload（秒级UI更新）
+#   R  = hot restart（5秒重启应用）
+#   q  = 退出
+
+# === ADB无线调试（告别USB线） ===
+# 1. 手机开启：开发者选项 → USB调试 + 无线调试
+# 2. USB连接一次后，切换到无线：
+adb tcpip 5555
+adb connect <手机IP>:5555
+# 3. 验证：
+adb devices
+
+# === 桌面开发 ===
 flutter run -d windows
-flutter run -d android
 
 # Run all tests
 flutter test

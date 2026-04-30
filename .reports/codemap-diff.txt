@@ -1,0 +1,39 @@
+# Codemap Analysis Report
+# Generated: 2026-05-01
+
+## Summary
+First-time codemap generation. No previous codemaps to diff against.
+
+## Files Generated
+| File | Lines | Tokens (est.) |
+|------|-------|---------------|
+| docs/CODEMAPS/architecture.md | 55 | ~600 |
+| docs/CODEMAPS/services.md | 70 | ~700 |
+| docs/CODEMAPS/frontend.md | 70 | ~800 |
+| docs/CODEMAPS/data.md | 72 | ~700 |
+| docs/CODEMAPS/dependencies.md | 52 | ~500 |
+
+## Source Files Scanned: 35
+- lib/: 25 Dart files
+- test/: 10 test files
+- scripts/: 3 utility files
+
+## Architecture Snapshot
+- **Pattern**: Single ChangeNotifier + Provider
+- **Routes**: 7 flat GoRouter routes
+- **Database**: SQLite v2, 3 tables, 1 migration
+- **Models**: 5 hand-written, no codegen
+- **Services**: 7 (Audio, Azure/Local Assessment, Database, Repository, Game, Factory)
+- **Screens**: 7 (Splash, Home, Learning, LearningPlan, Progress, Badges, Settings)
+- **Widgets**: 6 reusable
+- **External APIs**: Azure Cognitive Services (speech assessment)
+- **Tests**: 10 files (5 model, 4 service, 1 provider)
+
+## New Dependencies Detected Since Last Scan
+N/A — first scan
+
+## Architecture Changes
+N/A — baseline generation
+
+## Staleness Warnings
+None — all documentation is newly generated

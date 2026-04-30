@@ -1,0 +1,20 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "口语喵 (Android Debug)",
+            "request": "launch",
+            "type": "dart",
+            "deviceId": "android",
+            "toolArgs": [
+                "--dart-define=AZURE_SPEECH_API_KEY=<your_key_here>"
+            ]
+        },
+        {
+            "name": "口语喵 (Windows Debug)",
+            "request": "launch",
+            "type": "dart",
+            "deviceId": "windows"
+        }
+    ]
+}
