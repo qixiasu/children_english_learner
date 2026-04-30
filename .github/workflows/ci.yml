@@ -34,7 +34,7 @@ jobs:
       - run: flutter test --coverage
 
   build-android:
-    name: Build APK
+    name: Build Release APK
     runs-on: ubuntu-latest
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     steps:
@@ -43,4 +43,8 @@ jobs:
         with:
           flutter-version: '3.x'
       - run: flutter pub get
-      - run: flutter build apk --debug
+      - run: flutter build apk --release --obfuscate --split-debug-info=./debug-info
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-release-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
