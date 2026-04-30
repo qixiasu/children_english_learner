@@ -298,25 +298,48 @@ class DatabaseService {
     required int totalStars,
     required List<String> unlockedBadges,
     required int currentStreak,
+    String? settings,
   }) async {
     try {
       final db = await database;
       final now = DateTime.now().millisecondsSinceEpoch;
 
+      final data = {
+        'user_id': userId,
+        'total_stars': totalStars,
+        'unlocked_badges': json.encode(unlockedBadges),
+        'current_streak': currentStreak,
+        'last_practice_date': now,
+      };
+      if (settings != null) {
+        data['settings'] = settings;
+      }
+
       await db.insert(
         'game_data',
-        {
-          'user_id': userId,
-          'total_stars': totalStars,
-          'unlocked_badges': json.encode(unlockedBadges),
-          'current_streak': currentStreak,
-          'last_practice_date': now,
-        },
+        data,
         conflictAlgorithm: ConflictAlgorithm.replace,
       );
     } on Exception catch (e) {
       debugPrint('Error in updateGameData: $e');
       rethrow;
+    }
+  }
+
+  Future<String?> getSettings(String userId) async {
+    try {
+      final db = await database;
+      final result = await db.query(
+        'game_data',
+        columns: ['settings'],
+        where: 'user_id = ?',
+        whereArgs: [userId],
+      );
+      if (result.isEmpty) return null;
+      return result.first['settings'] as String?;
+    } on Exception catch (e) {
+      debugPrint('Error in getSettings: $e');
+      return null;
     }
   }
 

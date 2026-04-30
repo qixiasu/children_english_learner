@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -48,10 +49,8 @@ class AppProvider extends ChangeNotifier {
   /// 当前用户ID（简化为默认用户）
   final String _userId = 'default_user';
 
-  // SharedPreferences keys for session persistence
-  static const _keySessionCategoryId = 'session_category_id';
-  static const _keySessionSentenceIdx = 'session_sentence_idx';
-  static const _keySessionIsRandom = 'session_is_random';
+  // SharedPreferences key for per-category progress persistence
+  static const _keyCategoryProgress = 'category_progress';
 
   /// 最近一次获得的星星数
   int _earnedStars = 0;
@@ -170,7 +169,6 @@ class AppProvider extends ChangeNotifier {
   /// 加载在后台进行，不需要等待
   void selectCategory(String categoryId) {
     if (_selectedCategoryId == categoryId) return;
-    unawaited(clearSession());
     // ignore: unawaited_futures
     loadSentencesByCategory(categoryId);
   }
@@ -250,42 +248,52 @@ class AppProvider extends ChangeNotifier {
     }
   }
 
-  /// 保存当前学习位置到 SharedPreferences
+  /// 保存当前分类的学习进度到 SharedPreferences
   Future<void> saveSession() async {
     if (_selectedCategoryId == null) return;
     try {
       final prefs = await SharedPreferences.getInstance();
-      await prefs.setString(_keySessionCategoryId, _selectedCategoryId!);
-      await prefs.setInt(_keySessionSentenceIdx, _currentSentenceIndex);
-      await prefs.setBool(_keySessionIsRandom, _isRandomLearningMode);
+      final jsonStr = prefs.getString(_keyCategoryProgress);
+      final map = jsonStr != null
+          ? json.decode(jsonStr) as Map<String, dynamic>
+          : <String, dynamic>{};
+      map[_selectedCategoryId!] = _currentSentenceIndex;
+      await prefs.setString(_keyCategoryProgress, json.encode(map));
     } on Exception catch (e) {
       if (kDebugMode) print('Error saving session: $e');
     }
   }
 
-  /// 清除已保存的学习会话
-  static Future<void> clearSession() async {
+  /// 清除学习进度。不传参数清除全部，传 [categoryId] 只清除指定分类
+  static Future<void> clearSession([String? categoryId]) async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      await prefs.remove(_keySessionCategoryId);
-      await prefs.remove(_keySessionSentenceIdx);
-      await prefs.remove(_keySessionIsRandom);
+      if (categoryId == null) {
+        await prefs.remove(_keyCategoryProgress);
+        return;
+      }
+      final jsonStr = prefs.getString(_keyCategoryProgress);
+      if (jsonStr == null) return;
+      final map = json.decode(jsonStr) as Map<String, dynamic>;
+      map.remove(categoryId);
+      await prefs.setString(_keyCategoryProgress, json.encode(map));
     } on Exception catch (e) {
       if (kDebugMode) print('Error clearing session: $e');
     }
   }
 
-  /// 从 SharedPreferences 恢复匹配的会话位置
+  /// 从 SharedPreferences 恢复指定分类的学习进度
   Future<bool> restoreSessionPosition(String categoryId) async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      final savedCategory = prefs.getString(_keySessionCategoryId);
-      if (savedCategory != categoryId) return false;
-      final isRandom = prefs.getBool(_keySessionIsRandom) ?? false;
-      if (isRandom != _isRandomLearningMode) return false;
-      final savedIndex = prefs.getInt(_keySessionSentenceIdx) ?? 0;
-      if (savedIndex > 0 && savedIndex < _sentences.length) {
-        _currentSentenceIndex = savedIndex;
+      final jsonStr = prefs.getString(_keyCategoryProgress);
+      if (jsonStr == null) return false;
+      final map = json.decode(jsonStr) as Map<String, dynamic>;
+      final savedIndex = map[categoryId];
+      if (savedIndex == null) return false;
+      final index = savedIndex as int;
+      if (index > 0 && index < _sentences.length) {
+        _currentSentenceIndex = index;
         _learningStatus = LearningStatus.initial;
         _lastAssessmentResult = null;
         notifyListeners();
@@ -343,6 +351,28 @@ class AppProvider extends ChangeNotifier {
   void updateSettings(AppSettings newSettings) {
     _settings = newSettings;
     notifyListeners();
+    _persistSettings();
+  }
+
+  Future<void> _persistSettings() async {
+    try {
+      final jsonStr = json.encode(_settings.toJson());
+      await _gameService.saveSettings(_userId, jsonStr);
+    } on Exception catch (e) {
+      if (kDebugMode) print('Error persisting settings: $e');
+    }
+  }
+
+  Future<void> loadSettings() async {
+    try {
+      final jsonStr = await _gameService.getSettings(_userId);
+      if (jsonStr == null || jsonStr.isEmpty) return;
+      final map = json.decode(jsonStr) as Map<String, dynamic>;
+      _settings = AppSettings.fromJson(map);
+      notifyListeners();
+    } on Exception catch (e) {
+      if (kDebugMode) print('Error loading settings: $e');
+    }
   }
 
   /// 重新导入所有句子数据（用于更新翻译后）

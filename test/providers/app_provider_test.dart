@@ -76,6 +76,12 @@ void main() {
     when(() => mockGameService.getProgressStats(any())).thenAnswer(
       (_) async => {},
     );
+    // Mock saveSettings (fire-and-forget from updateSettings)
+    when(() => mockGameService.saveSettings(any(), any()))
+        .thenAnswer((_) async {});
+    // Mock getSettings (returns null = no saved settings)
+    when(() => mockGameService.getSettings(any()))
+        .thenAnswer((_) async => null);
 
     appProvider = AppProvider(mockRepository, mockGameService);
   });

@@ -360,11 +360,13 @@ class _LearningScreenState extends State<LearningScreen>
   }
 
   void _navigateHomeAndClearSession() {
-    unawaited(AppProvider.clearSession());
+    final appProvider = Provider.of<AppProvider>(context, listen: false);
+    appProvider.clearSelection();
     context.go(AppRoutes.home);
   }
 
   void _showCompletionCelebration(AppProvider appProvider) {
+    final category = appProvider.selectedCategoryId;
     showDialog(
       context: context,
       barrierDismissible: false,
@@ -372,6 +374,9 @@ class _LearningScreenState extends State<LearningScreen>
         totalSentences: appProvider.totalSentences,
         onReturnHome: () {
           Navigator.pop(context);
+          if (category != null) {
+            unawaited(AppProvider.clearSession(category));
+          }
           _navigateHomeAndClearSession();
         },
       ),

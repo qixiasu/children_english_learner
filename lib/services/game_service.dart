@@ -177,6 +177,23 @@ class GameService {
     }).toList();
   }
 
+  // 保存应用设置
+  Future<void> saveSettings(String userId, String settingsJson) async {
+    final progress = await getUserProgress(userId);
+    await _databaseService.updateGameData(
+      userId: userId,
+      totalStars: progress.totalStars,
+      unlockedBadges: progress.unlockedBadgeIds,
+      currentStreak: progress.currentStreak,
+      settings: settingsJson,
+    );
+  }
+
+  // 获取应用设置
+  Future<String?> getSettings(String userId) async {
+    return _databaseService.getSettings(userId);
+  }
+
   // 获取进度统计
   Future<Map<String, dynamic>> getProgressStats(String userId) async {
     final progress = await getUserProgress(userId);

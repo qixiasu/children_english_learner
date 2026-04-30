@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:children_english_learner/navigation/app_router.dart';
@@ -14,10 +16,14 @@ class ChildrenEnglishLearnerApp extends StatelessWidget {
   Widget build(BuildContext context) {
     final databaseService = DatabaseService();
     return ChangeNotifierProvider(
-      create: (context) => AppProvider(
-        SentenceRepository(databaseService),
-        GameService(databaseService),
-      ),
+      create: (context) {
+        final provider = AppProvider(
+          SentenceRepository(databaseService),
+          GameService(databaseService),
+        );
+        unawaited(provider.loadSettings());
+        return provider;
+      },
       child: MaterialApp.router(
         title: '口语喵',
         theme: AppTheme.lightTheme,
