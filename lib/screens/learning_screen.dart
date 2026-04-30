@@ -40,6 +40,7 @@ class _LearningScreenState extends State<LearningScreen>
   String? _lastRecordingPath;
   bool _showStarAnimation = false;
   int _lastAnimationScore = 0;
+  bool _showTranslation = true;
 
   @override
   void initState() {
@@ -408,6 +409,17 @@ class _LearningScreenState extends State<LearningScreen>
           onPressed: _navigateHomeAndClearSession,
         ),
         actions: [
+          IconButton(
+            icon: Icon(
+              _showTranslation ? Icons.visibility : Icons.visibility_off,
+            ),
+            tooltip: _showTranslation ? '隐藏翻译' : '显示翻译',
+            onPressed: () {
+              setState(() {
+                _showTranslation = !_showTranslation;
+              });
+            },
+          ),
           if (appProvider.hasPrevious)
             IconButton(
               icon: const Icon(Icons.skip_previous),
@@ -483,7 +495,7 @@ class _LearningScreenState extends State<LearningScreen>
                   ),
                   textAlign: TextAlign.center,
                 ),
-                if (sentence.translationZh != null) ...[
+                if (_showTranslation && sentence.translationZh != null) ...[
                   const SizedBox(height: 16),
                   Text(
                     sentence.translationZh!,
