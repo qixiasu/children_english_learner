@@ -138,7 +138,12 @@ class AssessmentResultCard extends StatelessWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(_getScoreName(entry.key)),
+                          Flexible(
+                            child: Text(
+                              _getScoreName(entry.key),
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
                           Text(entry.value.round().toString()),
                         ],
                       ),
@@ -174,7 +179,7 @@ class AssessmentResultCard extends StatelessWidget {
                       const Icon(Icons.lightbulb_outline,
                           color: Colors.orange, size: 20),
                       const SizedBox(width: 8),
-                      Expanded(
+                      Flexible(
                         child: Text(
                           tip.description,
                           style: const TextStyle(fontSize: 14),

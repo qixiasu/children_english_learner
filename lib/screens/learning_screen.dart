@@ -40,7 +40,7 @@ class _LearningScreenState extends State<LearningScreen>
   String? _lastRecordingPath;
   bool _showStarAnimation = false;
   int _lastAnimationScore = 0;
-  bool _showTranslation = true;
+  bool _showTranslation = false;
 
   @override
   void initState() {

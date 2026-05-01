@@ -151,14 +151,14 @@ class _StarEarnedAnimationState extends State<StarEarnedAnimation>
           child: Transform.rotate(
             angle: rotation,
             child: SizedBox(
-              width: 70,
-              height: 70,
-              child: isEarned
-                  ? Icon(
-                      Icons.star_rounded,
-                      color: Colors.amber,
-                      size: 70,
-                      shadows: [
+              width: 50,
+              height: 50,
+              child: Icon(
+                isEarned ? Icons.star_rounded : Icons.star_border_rounded,
+                color: isEarned ? Colors.amber : Colors.grey.shade300,
+                size: 50,
+                shadows: isEarned
+                    ? [
                         BoxShadow(
                           color: Colors.amber.withValues(alpha: 0.8),
                           blurRadius: 20,
@@ -169,13 +169,9 @@ class _StarEarnedAnimationState extends State<StarEarnedAnimation>
                           blurRadius: 40,
                           spreadRadius: 5,
                         ),
-                      ],
-                    )
-                  : Icon(
-                      Icons.star_border_rounded,
-                      color: Colors.grey.shade300,
-                      size: 70,
-                    ),
+                      ]
+                    : null,
+              ),
             ),
           ),
         );
