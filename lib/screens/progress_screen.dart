@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'package:children_english_learner/providers/app_provider.dart';
 import 'package:children_english_learner/models/badge.dart' as badge_model;
 import 'package:children_english_learner/theme/app_theme.dart';
+import 'package:children_english_learner/utils/constants.dart';
 
 class ProgressScreen extends StatefulWidget {
   const ProgressScreen({super.key});
@@ -211,15 +212,6 @@ class _ProgressScreenState extends State<ProgressScreen> {
   }
 
   List<Widget> _buildCategoryProgressCards() {
-    final categories = [
-      {'id': 'greetings', 'name': '问候语', 'icon': Icons.waving_hand},
-      {'id': 'numbers', 'name': '数字', 'icon': Icons.onetwothree},
-      {'id': 'colors', 'name': '颜色', 'icon': Icons.palette},
-      {'id': 'animals', 'name': '动物', 'icon': Icons.pets},
-      {'id': 'food', 'name': '食物', 'icon': Icons.restaurant},
-      {'id': 'daily', 'name': '日常', 'icon': Icons.today},
-    ];
-
     if (_categoryStars.isEmpty) {
       return [
         Container(
@@ -249,9 +241,10 @@ class _ProgressScreenState extends State<ProgressScreen> {
       ];
     }
 
-    return categories.map((category) {
-      final stars = _categoryStars[category['id'] as String] ?? 0;
-      final categoryColor = AppTheme.getCategoryColor(category['id'] as String);
+    return AppConstants.CATEGORIES.map((category) {
+      final categoryId = category['id'] as String;
+      final stars = _categoryStars[categoryId] ?? 0;
+      final categoryColor = AppTheme.getCategoryColor(categoryId);
       return Container(
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.all(16),
@@ -262,10 +255,9 @@ class _ProgressScreenState extends State<ProgressScreen> {
         ),
         child: Row(
           children: [
-            Icon(
-              category['icon'] as IconData,
-              color: categoryColor,
-              size: 28,
+            Text(
+              category['icon'] as String,
+              style: const TextStyle(fontSize: 28),
             ),
             const SizedBox(width: 12),
             Expanded(
