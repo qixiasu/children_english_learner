@@ -28,7 +28,7 @@ class AppSettings {
     this.darkModeEnabled = false,
     this.userName = '小达人',
     this.avatarColorSeed = 0,
-    this.assessmentProvider = 'azure',
+    this.assessmentProvider = 'local',
   });
 
   /// 复制并修改设置
@@ -74,7 +74,7 @@ class AppSettings {
       darkModeEnabled: json['darkModeEnabled'] as bool? ?? false,
       userName: json['userName'] as String? ?? '小达人',
       avatarColorSeed: json['avatarColorSeed'] as int? ?? 0,
-      assessmentProvider: json['assessmentProvider'] as String? ?? 'azure',
+      assessmentProvider: json['assessmentProvider'] as String? ?? 'local',
     );
   }
 
