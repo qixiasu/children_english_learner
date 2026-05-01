@@ -513,7 +513,7 @@ class _LearningScreenState extends State<LearningScreen>
           const SizedBox(height: 32),
           Center(
             child: AudioPlayButton(
-              onPressed: _playCurrentSentence,
+              onPressed: _isPlaying ? _stopPlayback : _playCurrentSentence,
               isPlaying: _isPlaying,
               isLoading: learningStatus == LearningStatus.assessing,
             ),

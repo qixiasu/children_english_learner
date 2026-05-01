@@ -14,11 +14,20 @@ class AppConstants {
 
   // 数据库配置
   static const databaseName = 'english_learner.db';
-  static const databaseVersion = 2;
+  static const databaseVersion = 3;
 
   // 游戏化配置
   static const maxStarsPerSentence = 3;
   static const starThresholds = [70.0, 80.0, 90.0]; // 1星, 2星, 3星阈值
+
+  // XP奖励配置
+  static const xpPerSentence = 10;
+  static const xpPerThreeStar = 5;
+  static const xpPerCategoryComplete = 20;
+  static const xpPerDailyStreak = 10;
+  static const xpPerWeekStreak = 50;
+  static const xpPerMonthStreak = 200;
+  static const xpPerBadgeUnlock = 15;
 
   // 分类定义
   static const CATEGORIES = [

@@ -91,7 +91,7 @@ void main() {
 
     test('defaultBadges list is correctly const', () {
       expect(defaultBadges, isNotEmpty);
-      expect(defaultBadges.length, equals(5));
+      expect(defaultBadges.length, equals(13));
       // Check that first badge has correct values
       expect(defaultBadges.first.id, equals('beginner'));
       expect(defaultBadges.first.type, equals(BadgeType.completion));

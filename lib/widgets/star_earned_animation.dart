@@ -29,7 +29,7 @@ class _StarEarnedAnimationState extends State<StarEarnedAnimation>
   void initState() {
     super.initState();
     _controller = AnimationController(
-      duration: const Duration(milliseconds: 3500),
+      duration: const Duration(milliseconds: 2500),
       vsync: this,
     );
 
@@ -81,16 +81,12 @@ class _StarEarnedAnimationState extends State<StarEarnedAnimation>
   // 生成彩色粒子
   List<Widget> _buildParticles() {
     final colors = [
-      Colors.pinkAccent,
-      Colors.yellowAccent,
-      Colors.cyanAccent,
-      Colors.greenAccent,
-      Colors.orangeAccent,
-      Colors.purpleAccent,
-      Colors.lightBlueAccent,
+      _getStarColor(widget.stars),
+      _getStarColor(widget.stars).withValues(alpha: 0.8),
+      Colors.white,
     ];
 
-    return List.generate(30, (index) {
+    return List.generate(50, (index) {
       final angle = _random.nextDouble() * pi * 2;
       final distance = 80.0 + _random.nextDouble() * 100;
       final delay = 0.3 + _random.nextDouble() * 0.4;
@@ -237,6 +233,19 @@ class _StarEarnedAnimationState extends State<StarEarnedAnimation>
         return Icons.thumb_up_rounded;
       default:
         return Icons.auto_awesome_rounded;
+    }
+  }
+
+  Color _getStarColor(int stars) {
+    switch (stars) {
+      case 3:
+        return Colors.amber;
+      case 2:
+        return Colors.grey.shade400;
+      case 1:
+        return Colors.orange.shade300;
+      default:
+        return Colors.grey;
     }
   }
 

@@ -1,6 +1,8 @@
 // lib/services/game_service.dart
 import '../models/user_progress.dart';
+import '../models/user_grade.dart';
 import '../models/badge.dart';
+import '../utils/constants.dart';
 import 'database_service.dart';
 
 class GameService {
@@ -11,6 +13,11 @@ class GameService {
   // 获取用户进度
   Future<UserProgress> getUserProgress(String userId) async {
     return _databaseService.getUserProgress(userId);
+  }
+
+  // 获取用户等级
+  Future<UserGrade> getUserGrade(String userId) async {
+    return _databaseService.getUserGrade(userId);
   }
 
   // 更新用户进度，添加练习记录
@@ -49,9 +56,16 @@ class GameService {
     await _databaseService.updateGameData(
       userId: userId,
       totalStars: newTotalStars,
-      unlockedBadges: progress.unlockedBadgeIds, // 暂不更新徽章
+      unlockedBadges: progress.unlockedBadgeIds,
       currentStreak: newStreak,
     );
+
+    // 添加XP
+    int xpEarned = AppConstants.xpPerSentence;
+    if (stars == 3) {
+      xpEarned += AppConstants.xpPerThreeStar;
+    }
+    await _databaseService.addXp(userId, xpEarned);
 
     // 检查并解锁新徽章
     final updatedProgress = await getUserProgress(userId);
@@ -93,7 +107,7 @@ class GameService {
     bool updated = false;
 
     for (final badge in defaultBadges) {
-      if (unlockedBadges.contains(badge.id)) continue; // 已解锁
+      if (unlockedBadges.contains(badge.id)) continue;
 
       if (_checkBadgeUnlockCondition(badge, progress)) {
         unlockedBadges.add(badge.id);
@@ -129,25 +143,37 @@ class GameService {
 
   // 完成类徽章（如完成句子数、收集星星数）
   bool _checkCompletionBadge(Badge badge, UserProgress progress) {
-    final practiceCount = progress.totalStars; // 使用星星数作为近似值
-    return practiceCount >= badge.unlockThreshold;
+    switch (badge.id) {
+      case 'beginner':
+        return progress.totalStars >= 1;
+      case 'star_collector':
+        return progress.totalStars >= 50;
+      case 'star_master':
+        return progress.totalStars >= 200;
+      case 'category_clear':
+        return progress.totalStars >= 1;
+      case 'explorer':
+        return progress.categoryStars.length >= 7;
+      case 'level_up_10':
+        return false;
+      default:
+        return progress.totalStars >= badge.unlockThreshold;
+    }
   }
 
   // 准确类徽章（如连续高分）
   bool _checkAccuracyBadge(Badge badge, UserProgress progress) {
-    // 这里需要从数据库获取最近的练习记录来检查连续高分
-    // 目前简化为使用总星星数
-    return progress.totalStars >= badge.unlockThreshold;
+    return false;
   }
 
   // 一致类徽章
   bool _checkConsistencyBadge(Badge badge, UserProgress progress) {
-    return false; // 待实现
+    return progress.currentStreak >= badge.unlockThreshold;
   }
 
   // 速度类徽章
   bool _checkSpeedBadge(Badge badge, UserProgress progress) {
-    return false; // 待实现
+    return false;
   }
 
   // 坚持类徽章（如连续学习天数）
@@ -162,7 +188,6 @@ class GameService {
 
     return defaultBadges.map((badge) {
       if (unlockedBadges.contains(badge.id)) {
-        // 如果徽章已解锁，返回带解锁时间的版本
         return Badge(
           id: badge.id,
           name: badge.name,
@@ -170,10 +195,10 @@ class GameService {
           description: badge.description,
           type: badge.type,
           unlockThreshold: badge.unlockThreshold,
-          unlockedAt: DateTime.now(), // 这里应该从数据库获取实际解锁时间
+          unlockedAt: DateTime.now(),
         );
       }
-      return badge; // 返回未解锁的徽章
+      return badge;
     }).toList();
   }
 

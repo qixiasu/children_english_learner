@@ -164,6 +164,18 @@ class SentenceRepository {
     return _databaseService.getSentenceById(sentenceId);
   }
 
+  /// 按分类获取句子数量
+  Future<int> getSentenceCountByCategory(String category) async {
+    await initialize();
+    return _databaseService.getSentenceCountByCategory(category);
+  }
+
+  /// 获取所有分类的句子数量
+  Future<Map<String, int>> getSentenceCountAllCategories() async {
+    await initialize();
+    return _databaseService.getSentenceCountAllCategories();
+  }
+
   Future<void> updateSentenceDifficulty(String sentenceId, int newDifficulty) async {
     await initialize();
     await _databaseService.updateSentenceDifficulty(sentenceId, newDifficulty);

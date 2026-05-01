@@ -5,6 +5,7 @@ import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart';
 import 'package:children_english_learner/models/sentence.dart';
 import 'package:children_english_learner/models/user_progress.dart';
+import 'package:children_english_learner/models/user_grade.dart';
 import 'package:children_english_learner/utils/constants.dart';
 
 class DatabaseService {
@@ -39,6 +40,19 @@ class DatabaseService {
     if (oldVersion < 2) {
       // 版本 1 -> 2：添加 translation_zh 字段
       await db.execute('ALTER TABLE sentences ADD COLUMN translation_zh TEXT');
+    }
+    if (oldVersion < 3) {
+      // 版本 2 -> 3：添加等级系统和钻石字段
+      await db.execute('''
+        CREATE TABLE IF NOT EXISTS user_grade (
+          user_id TEXT PRIMARY KEY,
+          current_xp INTEGER DEFAULT 0,
+          current_level INTEGER DEFAULT 1,
+          last_updated INTEGER,
+          total_xp_earned INTEGER DEFAULT 0
+        )
+      ''');
+      await db.execute('ALTER TABLE game_data ADD COLUMN diamonds INTEGER DEFAULT 0');
     }
   }
 
@@ -79,7 +93,19 @@ class DatabaseService {
         unlocked_badges TEXT,
         current_streak INTEGER DEFAULT 0,
         last_practice_date INTEGER,
-        settings TEXT
+        settings TEXT,
+        diamonds INTEGER DEFAULT 0
+      )
+    ''');
+
+    // 创建用户等级表
+    await db.execute('''
+      CREATE TABLE user_grade (
+        user_id TEXT PRIMARY KEY,
+        current_xp INTEGER DEFAULT 0,
+        current_level INTEGER DEFAULT 1,
+        last_updated INTEGER,
+        total_xp_earned INTEGER DEFAULT 0
       )
     ''');
 
@@ -88,6 +114,58 @@ class DatabaseService {
     await db.execute('CREATE INDEX idx_sentences_difficulty ON sentences(difficulty)');
     await db.execute('CREATE INDEX idx_user_progress_sentence ON user_progress(sentence_id)');
     await db.execute('CREATE INDEX idx_user_progress_user ON user_progress(user_id)');
+  }
+
+  // 用户等级操作
+  Future<UserGrade> getUserGrade(String userId) async {
+    try {
+      final db = await database;
+      final result = await db.query(
+        'user_grade',
+        where: 'user_id = ?',
+        whereArgs: [userId],
+      );
+
+      if (result.isEmpty) {
+        return UserGrade.empty(userId);
+      }
+
+      return UserGrade.fromJson(result.first);
+    } on Exception catch (e) {
+      debugPrint('Error in getUserGrade: $e');
+      return UserGrade.empty(userId);
+    }
+  }
+
+  Future<void> updateUserGrade(UserGrade grade) async {
+    try {
+      final db = await database;
+      await db.insert(
+        'user_grade',
+        grade.toJson(),
+        conflictAlgorithm: ConflictAlgorithm.replace,
+      );
+    } on Exception catch (e) {
+      debugPrint('Error in updateUserGrade: $e');
+      rethrow;
+    }
+  }
+
+  Future<UserGrade> addXp(String userId, int xpAmount) async {
+    final currentGrade = await getUserGrade(userId);
+    final newTotalXp = currentGrade.totalXpEarned + xpAmount;
+    final newCurrentXp = currentGrade.currentXp + xpAmount;
+    final newGradeInfo = UserGrade.getGradeInfo(newTotalXp);
+
+    final newGrade = currentGrade.copyWith(
+      currentXp: newCurrentXp,
+      currentLevel: newGradeInfo.level,
+      lastUpdated: DateTime.now(),
+      totalXpEarned: newTotalXp,
+    );
+
+    await updateUserGrade(newGrade);
+    return newGrade;
   }
 
   // 句子相关操作
@@ -390,6 +468,40 @@ class DatabaseService {
       return result.first['count'] as int;
     } on Exception catch (e) {
       debugPrint('Error in countSentences: $e');
+      rethrow;
+    }
+  }
+
+  /// 按分类获取句子数量
+  Future<int> getSentenceCountByCategory(String category) async {
+    try {
+      final db = await database;
+      final result = await db.rawQuery(
+        'SELECT COUNT(*) as count FROM sentences WHERE category = ?',
+        [category],
+      );
+      return result.first['count'] as int;
+    } on Exception catch (e) {
+      debugPrint('Error in getSentenceCountByCategory: $e');
+      rethrow;
+    }
+  }
+
+  /// 获取所有分类的句子数量
+  Future<Map<String, int>> getSentenceCountAllCategories() async {
+    try {
+      final db = await database;
+      final result = await db.rawQuery(
+        'SELECT category, COUNT(*) as count FROM sentences GROUP BY category',
+      );
+      return Map.fromEntries(
+        result.map((row) => MapEntry(
+          row['category'] as String,
+          row['count'] as int,
+        )),
+      );
+    } on Exception catch (e) {
+      debugPrint('Error in getSentenceCountAllCategories: $e');
       rethrow;
     }
   }

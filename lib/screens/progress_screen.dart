@@ -13,13 +13,15 @@ class ProgressScreen extends StatefulWidget {
   State<ProgressScreen> createState() => _ProgressScreenState();
 }
 
-class _ProgressScreenState extends State<ProgressScreen> {
+class _ProgressScreenState extends State<ProgressScreen>
+    with SingleTickerProviderStateMixin {
   bool _isLoading = true;
   int _totalStars = 0;
   int _currentStreak = 0;
   int _unlockedBadges = 0;
   int _totalBadges = 0;
   Map<String, int> _categoryStars = {};
+  Map<String, int> _categorySentenceCounts = {};
 
   @override
   void initState() {
@@ -30,6 +32,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
   Future<void> _loadProgress() async {
     final appProvider = Provider.of<AppProvider>(context, listen: false);
     final stats = await appProvider.getProgressStats();
+    final sentenceCounts = await appProvider.repository.getSentenceCountAllCategories();
 
     if (mounted) {
       setState(() {
@@ -38,6 +41,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
         _unlockedBadges = stats['unlockedBadges'] as int? ?? 0;
         _totalBadges = stats['totalBadges'] as int? ?? badge_model.defaultBadges.length;
         _categoryStars = stats['categoryProgress'] as Map<String, int>? ?? {};
+        _categorySentenceCounts = sentenceCounts;
         _isLoading = false;
       });
     }
@@ -244,7 +248,13 @@ class _ProgressScreenState extends State<ProgressScreen> {
     return AppConstants.CATEGORIES.map((category) {
       final categoryId = category['id'] as String;
       final stars = _categoryStars[categoryId] ?? 0;
+      final sentenceCount = _categorySentenceCounts[categoryId] ?? 0;
+      final maxStars = sentenceCount * 3;
+      final stage = stars > 0 ? (stars - 1) ~/ 3 + 1 : 0;
+      final starsInStage = stars > 0 ? (stars - 1) % 3 + 1 : 0;
+      final progress = maxStars > 0 ? stars / maxStars : 0.0;
       final categoryColor = AppTheme.getCategoryColor(categoryId);
+
       return Container(
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.all(16),
@@ -253,34 +263,89 @@ class _ProgressScreenState extends State<ProgressScreen> {
           borderRadius: BorderRadius.circular(16),
           boxShadow: AppTheme.cardShadows(categoryColor),
         ),
-        child: Row(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              category['icon'] as String,
-              style: const TextStyle(fontSize: 28),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Text(
-                category['name'] as String,
-                style: TextStyle(
-                  fontSize: 17,
-                  fontWeight: FontWeight.bold,
-                  color: categoryColor,
+            Row(
+              children: [
+                Text(
+                  category['icon'] as String,
+                  style: const TextStyle(fontSize: 28),
                 ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    category['name'] as String,
+                    style: TextStyle(
+                      fontSize: 17,
+                      fontWeight: FontWeight.bold,
+                      color: categoryColor,
+                    ),
+                  ),
+                ),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Row(
+                      children: List.generate(3, (index) {
+                        final isFilled = index < starsInStage;
+                        return Icon(
+                          isFilled ? Icons.star : Icons.star_border,
+                          color: isFilled ? AppTheme.yellow : Colors.grey.shade300,
+                          size: 18,
+                        );
+                      }),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      'Lv.$stage',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.bold,
+                        color: categoryColor,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: TweenAnimationBuilder<double>(
+                duration: const Duration(milliseconds: 800),
+                curve: Curves.easeOutCubic,
+                tween: Tween<double>(begin: 0, end: progress.clamp(0.0, 1.0)),
+                builder: (context, value, child) {
+                  return LinearProgressIndicator(
+                    value: value,
+                    minHeight: 10,
+                    backgroundColor: Colors.grey.shade200,
+                    valueColor: AlwaysStoppedAnimation<Color>(categoryColor),
+                  );
+                },
               ),
             ),
+            const SizedBox(height: 8),
             Row(
-              children: List.generate(3, (index) {
-                return Padding(
-                  padding: const EdgeInsets.only(left: 2),
-                  child: Icon(
-                    index < stars ? Icons.star : Icons.star_border,
-                    color: index < stars ? AppTheme.yellow : Colors.grey.shade300,
-                    size: 22,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  '${(progress * 100).toStringAsFixed(0)}%',
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: categoryColor,
+                    fontWeight: FontWeight.w500,
                   ),
-                );
-              }),
+                ),
+                Text(
+                  '$stars / $maxStars 颗星星',
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: Colors.grey.shade600,
+                  ),
+                ),
+              ],
             ),
           ],
         ),

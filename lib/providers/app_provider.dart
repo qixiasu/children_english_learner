@@ -35,6 +35,9 @@ class AppProvider extends ChangeNotifier {
   final SentenceRepository _repository;
   final GameService _gameService;
 
+  /// 公开的Repository引用（用于访问数据库方法）
+  SentenceRepository get repository => _repository;
+
   bool _isLoading = false;
   String? _selectedCategoryId;
   List<Sentence> _sentences = [];
