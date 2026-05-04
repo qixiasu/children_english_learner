@@ -41,18 +41,22 @@ class DatabaseService {
       // 版本 1 -> 2：添加 translation_zh 字段
       await db.execute('ALTER TABLE sentences ADD COLUMN translation_zh TEXT');
     }
-    if (oldVersion < 3) {
-      // 版本 2 -> 3：添加等级系统和钻石字段
+    if (oldVersion < 4) {
+      // 版本 3 -> 4：添加宠物表
       await db.execute('''
-        CREATE TABLE IF NOT EXISTS user_grade (
-          user_id TEXT PRIMARY KEY,
-          current_xp INTEGER DEFAULT 0,
-          current_level INTEGER DEFAULT 1,
-          last_updated INTEGER,
-          total_xp_earned INTEGER DEFAULT 0
+        CREATE TABLE IF NOT EXISTS user_pets (
+          id TEXT PRIMARY KEY,
+          user_id TEXT NOT NULL,
+          pet_type TEXT NOT NULL,
+          name TEXT NOT NULL,
+          emoji TEXT NOT NULL,
+          is_unlocked INTEGER DEFAULT 0,
+          unlocked_at INTEGER,
+          is_active INTEGER DEFAULT 0,
+          created_at INTEGER,
+          UNIQUE(user_id, pet_type)
         )
       ''');
-      await db.execute('ALTER TABLE game_data ADD COLUMN diamonds INTEGER DEFAULT 0');
     }
   }
 
@@ -106,6 +110,22 @@ class DatabaseService {
         current_level INTEGER DEFAULT 1,
         last_updated INTEGER,
         total_xp_earned INTEGER DEFAULT 0
+      )
+    ''');
+
+    // 创建宠物表
+    await db.execute('''
+      CREATE TABLE user_pets (
+        id TEXT PRIMARY KEY,
+        user_id TEXT NOT NULL,
+        pet_type TEXT NOT NULL,
+        name TEXT NOT NULL,
+        emoji TEXT NOT NULL,
+        is_unlocked INTEGER DEFAULT 0,
+        unlocked_at INTEGER,
+        is_active INTEGER DEFAULT 0,
+        created_at INTEGER,
+        UNIQUE(user_id, pet_type)
       )
     ''');
 
@@ -703,6 +723,117 @@ class DatabaseService {
     } on Exception catch (e) {
       debugPrint('Error in getRandomSentences: $e');
       rethrow;
+    }
+  }
+
+  // ========== 宠物相关操作 ==========
+
+  /// 获取用户的所有宠物
+  Future<List<Map<String, dynamic>>> getUserPets(String userId) async {
+    try {
+      final db = await database;
+      return await db.query(
+        'user_pets',
+        where: 'user_id = ?',
+        whereArgs: [userId],
+      );
+    } on Exception catch (e) {
+      debugPrint('Error in getUserPets: $e');
+      rethrow;
+    }
+  }
+
+  /// 保存或更新宠物
+  Future<void> savePet({
+    required String userId,
+    required String petId,
+    required String petType,
+    required String name,
+    required String emoji,
+    required bool isUnlocked,
+    DateTime? unlockedAt,
+    required bool isActive,
+  }) async {
+    try {
+      final db = await database;
+      await db.insert(
+        'user_pets',
+        {
+          'id': petId,
+          'user_id': userId,
+          'pet_type': petType,
+          'name': name,
+          'emoji': emoji,
+          'is_unlocked': isUnlocked ? 1 : 0,
+          'unlocked_at': unlockedAt?.millisecondsSinceEpoch,
+          'is_active': isActive ? 1 : 0,
+          'created_at': DateTime.now().millisecondsSinceEpoch,
+        },
+        conflictAlgorithm: ConflictAlgorithm.replace,
+      );
+    } on Exception catch (e) {
+      debugPrint('Error in savePet: $e');
+      rethrow;
+    }
+  }
+
+  /// 设置活跃宠物
+  Future<void> setActivePet(String userId, String petId) async {
+    try {
+      final db = await database;
+      // 先取消所有宠物的活跃状态
+      await db.update(
+        'user_pets',
+        {'is_active': 0},
+        where: 'user_id = ?',
+        whereArgs: [userId],
+      );
+      // 设置指定宠物为活跃
+      await db.update(
+        'user_pets',
+        {'is_active': 1},
+        where: 'id = ? AND user_id = ?',
+        whereArgs: [petId, userId],
+      );
+    } on Exception catch (e) {
+      debugPrint('Error in setActivePet: $e');
+      rethrow;
+    }
+  }
+
+  /// 解锁宠物
+  Future<void> unlockPet(String userId, String petType) async {
+    try {
+      final db = await database;
+      await db.update(
+        'user_pets',
+        {
+          'is_unlocked': 1,
+          'unlocked_at': DateTime.now().millisecondsSinceEpoch,
+        },
+        where: 'user_id = ? AND pet_type = ?',
+        whereArgs: [userId, petType],
+      );
+    } on Exception catch (e) {
+      debugPrint('Error in unlockPet: $e');
+      rethrow;
+    }
+  }
+
+  /// 获取活跃宠物
+  Future<Map<String, dynamic>?> getActivePet(String userId) async {
+    try {
+      final db = await database;
+      final result = await db.query(
+        'user_pets',
+        where: 'user_id = ? AND is_active = 1',
+        whereArgs: [userId],
+        limit: 1,
+      );
+      return result.isEmpty ? null : result.first;
+    } on Exception catch (e) {
+      debugPrint('Error in getActivePet: $e');
+      return null;
     }
   }
 }

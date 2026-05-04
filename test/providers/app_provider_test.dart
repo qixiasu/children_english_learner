@@ -5,17 +5,20 @@ import 'package:children_english_learner/models/app_settings.dart';
 import 'package:children_english_learner/providers/app_provider.dart';
 import 'package:children_english_learner/services/sentence_repository.dart';
 import 'package:children_english_learner/services/game_service.dart';
+import 'package:children_english_learner/services/pet_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
 class MockSentenceRepository extends Mock implements SentenceRepository {}
 class MockGameService extends Mock implements GameService {}
+class MockPetService extends Mock implements PetService {}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   late MockSentenceRepository mockRepository;
   late MockGameService mockGameService;
+  late MockPetService mockPetService;
   late AppProvider appProvider;
 
   // Test data
@@ -59,6 +62,7 @@ void main() {
   setUp(() {
     mockRepository = MockSentenceRepository();
     mockGameService = MockGameService();
+    mockPetService = MockPetService();
 
     // Mock getUserProgress 返回空进度
     when(() => mockGameService.getUserProgress(any())).thenAnswer(
@@ -83,7 +87,7 @@ void main() {
     when(() => mockGameService.getSettings(any()))
         .thenAnswer((_) async => null);
 
-    appProvider = AppProvider(mockRepository, mockGameService);
+    appProvider = AppProvider(mockRepository, mockGameService, mockPetService);
   });
 
   group('AppProvider - Initial State', () {

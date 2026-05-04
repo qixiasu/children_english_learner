@@ -7,6 +7,7 @@ import 'package:children_english_learner/providers/app_provider.dart';
 import 'package:children_english_learner/services/sentence_repository.dart';
 import 'package:children_english_learner/services/database_service.dart';
 import 'package:children_english_learner/services/game_service.dart';
+import 'package:children_english_learner/services/pet_service.dart';
 import 'package:children_english_learner/theme/app_theme.dart';
 
 class ChildrenEnglishLearnerApp extends StatelessWidget {
@@ -20,8 +21,10 @@ class ChildrenEnglishLearnerApp extends StatelessWidget {
         final provider = AppProvider(
           SentenceRepository(databaseService),
           GameService(databaseService),
+          PetService(databaseService, 'default_user'),
         );
         unawaited(provider.loadSettings());
+        unawaited(provider.initializePets());
         return provider;
       },
       child: MaterialApp.router(

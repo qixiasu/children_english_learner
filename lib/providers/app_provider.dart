@@ -7,8 +7,10 @@ import 'package:children_english_learner/models/sentence.dart';
 import 'package:children_english_learner/models/assessment_result.dart';
 import 'package:children_english_learner/models/user_progress.dart';
 import 'package:children_english_learner/models/app_settings.dart';
+import 'package:children_english_learner/models/pet.dart';
 import 'package:children_english_learner/services/sentence_repository.dart';
 import 'package:children_english_learner/services/game_service.dart';
+import 'package:children_english_learner/services/pet_service.dart';
 
 /// 学习流程状态枚举
 enum LearningStatus {
@@ -30,10 +32,11 @@ enum LearningStatus {
 
 /// 应用全局状态Provider
 class AppProvider extends ChangeNotifier {
-  AppProvider(this._repository, this._gameService);
+  AppProvider(this._repository, this._gameService, this._petService);
 
   final SentenceRepository _repository;
   final GameService _gameService;
+  final PetService _petService;
 
   /// 公开的Repository引用（用于访问数据库方法）
   SentenceRepository get repository => _repository;
@@ -111,6 +114,16 @@ class AppProvider extends ChangeNotifier {
 
   /// 计划学习的句子数量
   int? get plannedSentenceCount => _plannedSentenceCount;
+
+  /// 宠物状态
+  Pet? _activePet;
+  Pet? get activePet => _activePet;
+
+  List<Pet> _allPets = [];
+  List<Pet> get allPets => List.unmodifiable(_allPets);
+
+  Map<String, dynamic>? _nextUnlockProgress;
+  Map<String, dynamic>? get nextUnlockProgress => _nextUnlockProgress;
 
   /// 是否完成所有句子学习
   bool get isAllSentencesCompleted =>
@@ -402,5 +415,54 @@ class AppProvider extends ChangeNotifier {
   /// 获取所有分类列表
   Future<List<String>> getAllCategories() async {
     return _repository.getAllCategories();
+  }
+
+  /// 初始化宠物数据
+  Future<void> initializePets() async {
+    await _petService.initializePets();
+    await loadPets();
+  }
+
+  /// 加载宠物数据
+  Future<void> loadPets() async {
+    _allPets = await _petService.getUserPets();
+    _activePet = await _petService.getActivePet();
+
+    // 获取下一解锁进度
+    if (_userProgress != null) {
+      _nextUnlockProgress = await _petService.getNextUnlockProgress(
+        totalStars: _userProgress!.totalStars,
+        currentStreak: _userProgress!.currentStreak,
+        level: 1, // 待从grade获取
+        categoryStars: _userProgress!.categoryStars,
+      );
+    }
+
+    notifyListeners();
+  }
+
+  /// 设置活跃宠物
+  Future<void> setActivePet(Pet pet) async {
+    if (!pet.isUnlocked) return;
+    await _petService.setActivePet(pet.id);
+    await loadPets();
+  }
+
+  /// 检查并解锁可获得的宠物
+  Future<List<Pet>> checkAndUnlockPets() async {
+    if (_userProgress == null) return [];
+
+    final unlockedPets = await _petService.checkAndUnlockPets(
+      totalStars: _userProgress!.totalStars,
+      currentStreak: _userProgress!.currentStreak,
+      level: 1,
+      categoryStars: _userProgress!.categoryStars,
+    );
+
+    if (unlockedPets.isNotEmpty) {
+      await loadPets();
+    }
+
+    return unlockedPets;
   }
 }
