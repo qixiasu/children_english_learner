@@ -37,7 +37,8 @@ void main() {
         wordCount: 5,
         durationSeconds: 2.0,
       );
-      expect(result, equals(50.0)); // 5/2 = 2.5 WPS
+      // 5/2 = 2.5 WPS, 2.5/2*100 = 125 → clamped to 100.0
+      expect(result, equals(100.0));
     });
 
     test('计算最终综合分数', () {

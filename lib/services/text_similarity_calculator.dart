@@ -31,15 +31,15 @@ class TextSimilarityCalculator {
     return (matchCount / referenceWords.length) * 100;
   }
 
-  /// 计算 Fluency（基于语速，标准：5 WPS）
+  /// 计算 Fluency（基于语速，标准：2 WPS）
   double calculateFluency({
     required int wordCount,
     required double durationSeconds,
   }) {
     if (durationSeconds <= 0) return 0.0;
     final wps = wordCount / durationSeconds;
-    // 标准化到 0-100，假设 5 WPS 为 100 分基准
-    return (wps / 5.0 * 100).clamp(0.0, 100.0);
+    // 标准化到 0-100，假设 2 WPS 为 100 分基准
+    return (wps / 2.0 * 100).clamp(0.0, 100.0);
   }
 
   /// 计算最终综合分数
