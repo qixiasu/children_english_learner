@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'package:children_english_learner/navigation/app_router.dart';
 import 'package:children_english_learner/providers/app_provider.dart';
 import 'package:children_english_learner/widgets/category_card.dart';
+import 'package:children_english_learner/widgets/pet_display.dart';
 import 'package:children_english_learner/utils/constants.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -34,18 +35,23 @@ class HomeScreen extends StatelessWidget {
           const SizedBox(width: 8),
         ],
       ),
-      body: _buildCategoryGrid(context),
+      body: _buildBody(context),
     );
   }
 
-  Widget _buildCategoryGrid(BuildContext context) {
+  Widget _buildBody(BuildContext context) {
     final appProvider = Provider.of<AppProvider>(context);
 
     return Column(
       children: [
-        // 自由练习入口
+        // 宠物状态显示
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+          child: _buildPetSection(context, appProvider),
+        ),
+        // 自由练习入口
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
           child: _buildFreePracticeCard(context),
         ),
         // 分类网格
@@ -71,7 +77,6 @@ class HomeScreen extends StatelessWidget {
                 isSelected: isSelected,
                 onTap: () {
                   appProvider.selectCategory(categoryId);
-                  // 导航到学习页面，在学习页面加载数据
                   context.push(AppRoutes.learning);
                 },
               );
@@ -79,6 +84,38 @@ class HomeScreen extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+
+  Widget _buildPetSection(BuildContext context, AppProvider appProvider) {
+    return GestureDetector(
+      onTap: () => context.push(AppRoutes.pets),
+      child: Row(
+        children: [
+          PetDisplay(
+            activePet: appProvider.activePet,
+            allPets: appProvider.allPets,
+            nextUnlockProgress: appProvider.nextUnlockProgress,
+          ),
+          const SizedBox(width: 8),
+          const Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  '点击选择宠物',
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.green,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const Icon(Icons.chevron_right, color: Colors.grey),
+        ],
+      ),
     );
   }
 
@@ -153,5 +190,4 @@ class HomeScreen extends StatelessWidget {
       ),
     );
   }
-
 }

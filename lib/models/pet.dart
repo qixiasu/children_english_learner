@@ -93,7 +93,7 @@ class Pet {
     }
   }
 
-  static Pet get defaultPet => Pet(
+  static Pet get defaultPet => const Pet(
     id: 'pet_cat',
     type: PetType.cat,
     name: '小喵',

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:children_english_learner/providers/app_provider.dart';
+import 'package:children_english_learner/navigation/app_router.dart';
 import 'package:children_english_learner/models/badge.dart' as badge_model;
 import 'package:children_english_learner/theme/app_theme.dart';
 import 'package:children_english_learner/utils/constants.dart';
@@ -107,6 +108,11 @@ class _ProgressScreenState extends State<ProgressScreen>
                         colors: [Colors.purple.shade400, Colors.deepPurple.shade400],
                       ),
                     ),
+                    const SizedBox(height: 16),
+
+                    // 我的宠物卡片
+                    _buildPetCard(context),
+
                     const SizedBox(height: 24),
 
                     // 分类进度标题
@@ -212,6 +218,80 @@ class _ProgressScreenState extends State<ProgressScreen>
           ),
         ],
       ),
+    );
+  }
+
+  Widget _buildPetCard(BuildContext context) {
+    return Consumer<AppProvider>(
+      builder: (context, appProvider, _) {
+        final activePet = appProvider.activePet;
+        final allPets = appProvider.allPets;
+        final unlockedPets = allPets.where((p) => p.isUnlocked).length;
+
+        return GestureDetector(
+          onTap: () => context.push(AppRoutes.pets),
+          child: Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: [Colors.orange.shade400, Colors.deepOrange.shade400],
+              ),
+              borderRadius: BorderRadius.circular(20),
+              boxShadow: AppTheme.cardShadows(Colors.orange),
+            ),
+            child: Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.2),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Text(
+                    activePet?.emoji ?? '🐱',
+                    style: const TextStyle(fontSize: 32),
+                  ),
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        '我的宠物',
+                        style: TextStyle(
+                          color: Colors.white70,
+                          fontSize: 14,
+                        ),
+                      ),
+                      Text(
+                        activePet?.name ?? '未选择',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      Text(
+                        '$unlockedPets / ${allPets.length} 已解锁',
+                        style: const TextStyle(
+                          color: Colors.white70,
+                          fontSize: 12,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const Icon(
+                  Icons.chevron_right,
+                  color: Colors.white,
+                  size: 28,
+                ),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 

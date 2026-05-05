@@ -555,6 +555,8 @@ class DatabaseService {
   Future<void> deleteAllSentences() async {
     try {
       final db = await database;
+      // 必须先删除 user_progress 中的关联记录，否则外键约束会失败
+      await db.delete('user_progress');
       await db.delete('sentences');
     } on Exception catch (e) {
       debugPrint('Error in deleteAllSentences: $e');

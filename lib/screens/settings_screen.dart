@@ -70,6 +70,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
           // 评估设置
           _buildSectionTitle('发音评估'),
           _buildAssessmentProviderTile(settings, appProvider),
+          _buildAssessmentStandardTile(settings, appProvider),
+          _buildLanguageTile(settings, appProvider),
+          const SizedBox(height: 16),
+
+          // 提醒设置
+          _buildSectionTitle('学习提醒'),
+          _buildDailyReminderTile(settings, appProvider),
           const SizedBox(height: 16),
 
           // 外观设置
@@ -386,6 +393,157 @@ class _SettingsScreenState extends State<SettingsScreen> {
         return '本地评估，无需联网，鼓励式评分';
       default:
         return '云端评估';
+    }
+  }
+
+  Widget _buildAssessmentStandardTile(AppSettings settings, AppProvider appProvider) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 8),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: ListTile(
+        leading: const Icon(Icons.speed, color: AppTheme.primary),
+        title: const Text(
+          '评分标准',
+          style: TextStyle(fontWeight: FontWeight.w500),
+        ),
+        subtitle: Text(
+          _getStandardDescription(settings.assessmentStandard),
+          style: TextStyle(fontSize: 13, color: Colors.grey.shade600),
+        ),
+        trailing: DropdownButton<String>(
+          value: settings.assessmentStandard,
+          underline: const SizedBox(),
+          onChanged: (value) {
+            if (value != null) {
+              appProvider.updateSettings(settings.copyWith(assessmentStandard: value));
+            }
+          },
+          items: const [
+            DropdownMenuItem(value: 'strict', child: Text('严格')),
+            DropdownMenuItem(value: 'standard', child: Text('标准')),
+            DropdownMenuItem(value: 'lenient', child: Text('宽松')),
+          ],
+        ),
+      ),
+    );
+  }
+
+  String _getStandardDescription(String standard) {
+    switch (standard) {
+      case 'strict':
+        return '高分要求，发音必须非常准确';
+      case 'standard':
+        return '平衡模式，合理的要求';
+      case 'lenient':
+        return '鼓励模式，更容易获得高分';
+      default:
+        return '标准评分';
+    }
+  }
+
+  Widget _buildLanguageTile(AppSettings settings, AppProvider appProvider) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 8),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: ListTile(
+        leading: const Icon(Icons.language, color: AppTheme.primary),
+        title: const Text(
+          '语言设置',
+          style: TextStyle(fontWeight: FontWeight.w500),
+        ),
+        subtitle: Text(
+          _getLanguageDescription(settings.language),
+          style: TextStyle(fontSize: 13, color: Colors.grey.shade600),
+        ),
+        trailing: DropdownButton<String>(
+          value: settings.language,
+          underline: const SizedBox(),
+          onChanged: (value) {
+            if (value != null) {
+              appProvider.updateSettings(settings.copyWith(language: value));
+            }
+          },
+          items: const [
+            DropdownMenuItem(value: 'en', child: Text('英语')),
+            DropdownMenuItem(value: 'zh', child: Text('中文')),
+            DropdownMenuItem(value: 'bilingual', child: Text('双语')),
+          ],
+        ),
+      ),
+    );
+  }
+
+  String _getLanguageDescription(String language) {
+    switch (language) {
+      case 'en':
+        return '全程使用英语';
+      case 'zh':
+        return '全程使用中文';
+      case 'bilingual':
+        return '英语句子配中文翻译';
+      default:
+        return '双语模式';
+    }
+  }
+
+  Widget _buildDailyReminderTile(AppSettings settings, AppProvider appProvider) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Column(
+        children: [
+          SwitchListTile(
+            secondary: const Icon(Icons.notifications, color: AppTheme.primary),
+            title: const Text(
+              '每日学习提醒',
+              style: TextStyle(fontWeight: FontWeight.w500),
+            ),
+            subtitle: Text(
+              settings.dailyReminderEnabled
+                  ? '每天 ${settings.reminderHour.toString().padLeft(2, '0')}:${settings.reminderMinute.toString().padLeft(2, '0')} 提醒'
+                  : '未开启',
+              style: TextStyle(fontSize: 13, color: Colors.grey.shade600),
+            ),
+            value: settings.dailyReminderEnabled,
+            onChanged: (value) {
+              appProvider.updateSettings(settings.copyWith(dailyReminderEnabled: value));
+            },
+          ),
+          if (settings.dailyReminderEnabled)
+            ListTile(
+              leading: const SizedBox(width: 24),
+              title: const Text('提醒时间'),
+              trailing: TextButton(
+                onPressed: () => _selectReminderTime(settings, appProvider),
+                child: Text(
+                  '${settings.reminderHour.toString().padLeft(2, '0')}:${settings.reminderMinute.toString().padLeft(2, '0')}',
+                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _selectReminderTime(AppSettings settings, AppProvider appProvider) async {
+    final time = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay(hour: settings.reminderHour, minute: settings.reminderMinute),
+    );
+    if (time != null) {
+      appProvider.updateSettings(settings.copyWith(
+        reminderHour: time.hour,
+        reminderMinute: time.minute,
+      ));
     }
   }
 

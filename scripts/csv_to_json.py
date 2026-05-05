@@ -4,12 +4,14 @@ CSV 批量转换为 sentences.json 脚本
 使用方法:
 1. 在 Excel/Google Sheets 中按照模板填写句子
 2. 导出为 CSV 格式
-3. 运行: python scripts/csv_to_json.py your_sentences.csv
+3. 运行: python scripts/csv_to_json.py your_sentences.csv [--audio-source DIR]
 4. 输出会覆盖 assets/data/sentences.json
+5. 如果指定 --audio-source，则自动整理音频文件到 assets/audio/{category}/
 """
 
 import csv
 import json
+import shutil
 import sys
 from pathlib import Path
 from typing import Any
@@ -155,7 +157,70 @@ def csv_to_json(
     return output
 
 
+def parse_audio_csv_mapping(csv_path: str) -> dict[str, str]:
+    """解析 CSV，建立 audio_filename -> category 的映射"""
+    mapping: dict[str, str] = {}
+
+    with open(csv_path, 'r', encoding='utf-8') as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            audio_filename = row.get('audio_filename', '').strip()
+            category = row.get('category', '').strip()
+            if audio_filename and category:
+                mapping[audio_filename] = category
+
+    return mapping
+
+
+def organize_audio_files(
+    csv_path: str,
+    audio_source_dir: str,
+) -> dict[str, int]:
+    """按照 CSV 中的 category 整理音频文件到 assets/audio/{category}/ 目录
+
+    Returns:
+        包含操作结果的字典: {copied: int, skipped: int, failed: int}
+    """
+    audio_source = Path(audio_source_dir)
+    audio_dest_base = Path("assets/audio")
+
+    # 解析 CSV 获取 audio_filename -> category 映射
+    mapping = parse_audio_csv_mapping(csv_path)
+
+    if not mapping:
+        print("WARNING: CSV 中未找到音频文件映射")
+        return {"copied": 0, "skipped": 0, "failed": 0}
+
+    results = {"copied": 0, "skipped": 0, "failed": 0}
+
+    for audio_filename, category in mapping.items():
+        source_file = audio_source / audio_filename
+        dest_dir = audio_dest_base / category
+        dest_file = dest_dir / audio_filename
+
+        # 检查源文件是否存在
+        if not source_file.exists():
+            print(f"  SKIP: 源文件不存在 {source_file}")
+            results["skipped"] += 1
+            continue
+
+        # 创建目标目录
+        dest_dir.mkdir(parents=True, exist_ok=True)
+
+        # 复制文件（覆盖已存在的文件）
+        try:
+            shutil.copy2(source_file, dest_file)
+            print(f"  COPIED: {audio_filename} -> {category}/")
+            results["copied"] += 1
+        except Exception as e:
+            print(f"  FAILED: {audio_filename} -> {e}")
+            results["failed"] += 1
+
+    return results
+
+
 def main():
+    # 简单参数解析
     if len(sys.argv) < 2:
         print(__doc__)
         print("\nCSV 格式要求（表头必须是这几列）:")
@@ -170,16 +235,55 @@ def main():
         print(" - difficulty: 可选，默认 1 (1=简单, 2=中等, 3=难)")
         print(" - keywords: 可选，逗号分隔关键词")
         print(" - audio_filename: 可选，留空会用 id.mp3")
+        print("\n选项:")
+        print(" --audio-source DIR    指定源音频目录，自动整理音频文件到分类目录")
         sys.exit(1)
 
-    csv_path = sys.argv[1]
+    csv_path = None
+    audio_source_dir = None
+
+    # 解析参数
+    args = sys.argv[1:]
+    i = 0
+    while i < len(args):
+        if args[i] == "--audio-source" and i + 1 < len(args):
+            audio_source_dir = args[i + 1]
+            i += 2
+        elif not args[i].startswith("--") and csv_path is None:
+            csv_path = args[i]
+            i += 1
+        else:
+            print(f"ERROR: 未知参数 {args[i]}")
+            sys.exit(1)
+
+    if not csv_path:
+        print("ERROR: 请指定 CSV 文件路径")
+        sys.exit(1)
+
     output_path = "assets/data/sentences.json"
 
     if not Path(csv_path).exists():
         print(f"ERROR: 文件不存在 {csv_path}")
         sys.exit(1)
 
+    # 生成 JSON
     csv_to_json(csv_path, output_path)
+
+    # 如果指定了音频源目录，则整理音频文件
+    if audio_source_dir:
+        print("\n开始整理音频文件...")
+        print(f"   源目录: {audio_source_dir}")
+
+        if not Path(audio_source_dir).exists():
+            print(f"ERROR: 音频源目录不存在 {audio_source_dir}")
+            sys.exit(1)
+
+        results = organize_audio_files(csv_path, audio_source_dir)
+
+        print("\n音频整理完成!")
+        print(f"   复制: {results['copied']} 个")
+        print(f"   跳过: {results['skipped']} 个")
+        print(f"   失败: {results['failed']} 个")
 
 if __name__ == "__main__":
     main()

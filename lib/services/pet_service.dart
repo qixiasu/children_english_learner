@@ -119,7 +119,14 @@ class PetService {
     required int level,
     required Map<String, int> categoryStars,
   }) async {
+    // 先获取已解锁的宠物列表，避免重复检查数据库
+    final unlockedPets = await getUserPets();
+    final unlockedTypes = unlockedPets.where((p) => p.isUnlocked).map((p) => p.type).toSet();
+
     for (final condition in petUnlockConditions) {
+      // 跳过已解锁的宠物
+      if (unlockedTypes.contains(condition.petType)) continue;
+
       if (!condition.checkUnlock(totalStars, currentStreak, level, categoryStars)) {
         // 计算进度
         String progressText;

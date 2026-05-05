@@ -8,70 +8,59 @@
 
 ## 待完成 Phase
 
-### Phase 4: 游戏化系统 - 剩余任务
-
-**状态**: 部分完成（徽章、星星、进度条、宠物模型已完成）
-
-- [ ] 宠物选择页面 - 从 ProgressScreen 或独立页面访问宠物选择
-- [ ] HomeScreen 宠物状态显示 - 在首页显示当前活跃宠物和解锁进度
-- [ ] 解锁宠物庆祝动画 - 新宠物解锁时的通知/动画
-- [ ] 宠物切换功能 - 让用户能在已解锁宠物中选择活跃宠物
-
-**关联文件**:
-- `lib/widgets/pet_display.dart` - 已创建 PetDisplay 和 PetSelectionGrid
-- `lib/providers/app_provider.dart` - 已集成 petService
-- 需要创建: `lib/screens/pet_selection_screen.dart` 或在 HomeScreen 添加宠物入口
-
----
-
 ### Phase 5: 设置和用户管理
 
-**状态**: 未开始
+**状态**: ✅ 已完成
 
-- [ ] 设置页面
-  - 音效开关 (开/关)
-  - 评分标准选择 (严格/标准/宽松)
-  - 语言设置 (英语/双语)
-  - 深色模式切换
+- [x] 设置页面
+  - [x] 音效开关 (开/关)
+  - [x] 评分标准选择 (严格/标准/宽松)
+  - [x] 语言设置 (英语/双语/自动)
+  - [x] 深色模式切换
+  - [x] 评估服务选择 (云端/本地)
+  - [x] 每日学习提醒时间设置
+  - [x] 用户头像颜色选择
+  - [x] 昵称修改
 
-- [ ] 用户Profile页面
-  - 头像和昵称
-  - 学习历史统计
-  - 总学习时长
-  - 连续学习天数记录
+- [x] 用户Profile页面
+  - [x] 头像和昵称
+  - [x] 学习历史统计
+  - [x] 总星星数
+  - [x] 连续学习天数记录
+  - [x] 分类进度详情
+  - [x] 徽章预览
 
-- [ ] 每日学习提醒
-  - 推送通知时间设置
-  - 提醒文案自定义
+- [x] 每日学习提醒
+  - [x] 推送通知时间设置
+  - [x] 提醒开关
 
 **关联文件**:
-- `lib/screens/settings_screen.dart` - 待创建
-- `lib/screens/profile_screen.dart` - 待创建
-- `lib/models/app_settings.dart` - 已存在，可扩展
+- `lib/screens/settings_screen.dart` - ✅ 已更新
+- `lib/screens/profile_screen.dart` - ✅ 已创建
 
 ---
 
 ### Phase 6: 测试和优化
 
-**状态**: 未开始
+**状态**: 进行中
 
 **测试**:
-- [ ] 单元测试覆盖率提升至 80%
-- [ ] AppProvider 测试完善
-- [ ] PetService 测试
+- [x] 单元测试覆盖率已有基础（10个测试文件）
+- [x] PetService 测试 (新建 test/services/pet_service_test.dart)
+- [x] Widget 测试 (新建 test/widgets/pet_display_test.dart)
+- [ ] AppProvider 测试完善（已有基础测试）
 - [ ] DatabaseService 测试
-- [ ] Widget 测试 (关键UI组件)
 - [ ] 集成测试 (学习流程)
 
 **性能优化**:
-- [ ] 大数据列表懒加载
+- [x] 大数据列表懒加载 (ListView.builder/GridView.builder已使用)
 - [ ] 图片/资源预加载
 - [ ] 数据库查询优化
 
 **错误处理**:
-- [ ] 错误边界组件
-- [ ] 网络异常恢复
-- [ ] 离线模式支持
+- [x] 错误边界组件 (ErrorBoundary, ErrorPage)
+- [x] 网络异常恢复 (云API失败自动降级到本地评估)
+- [x] 离线模式支持（LocalAssessmentService已实现）
 
 ---
 
@@ -94,7 +83,7 @@
 - 学习进度指示器
 - 评估结果展示
 
-### ✅ Phase 4 (部分): 游戏化系统
+### ✅ Phase 4: 游戏化系统
 - [x] 徽章系统 (Badge)
 - [x] 星星评级 (3星制)
 - [x] 动态进度条 (无限滚动模式)
@@ -102,10 +91,45 @@
 - [x] 宠物模型 (6种宠物)
 - [x] 宠物数据库表
 - [x] PetService 服务层
-- [ ] 宠物UI集成 (待完成)
+- [x] 宠物UI集成 (PetDisplay, PetSelectionGrid, PetSelectionScreen)
+- [x] 解锁庆祝动画
+- [x] 宠物切换功能
+
+### ✅ Phase 5: 设置和用户管理
+- [x] 设置页面
+  - [x] 音效开关 (开/关)
+  - [x] 评分标准选择 (严格/标准/宽松)
+  - [x] 语言设置 (英语/双语/自动)
+  - [x] 深色模式切换
+  - [x] 评估服务选择 (云端/本地)
+  - [x] 每日学习提醒时间设置
+  - [x] 用户头像颜色选择
+  - [x] 昵称修改
+
+- [x] 用户Profile页面
+  - [x] 头像和昵称
+  - [x] 学习历史统计
+  - [x] 总星星数
+  - [x] 连续学习天数记录
+  - [x] 分类进度详情
+  - [x] 徽章预览
+
+- [x] 每日学习提醒
+  - [x] 推送通知时间设置
+  - [x] 提醒开关
+
+### ✅ Phase 6: 测试和优化 (部分完成)
+- [x] PetService 测试
+- [x] Widget 测试 (pet_display)
+- [x] 错误边界组件 (ErrorBoundary, ErrorPage)
+- [x] 网络异常恢复 (云API失败自动降级)
+- [x] 离线模式支持
+
+**关联文件**:
+- `lib/screens/settings_screen.dart` - ✅ 已更新
+- `lib/screens/profile_screen.dart` - ✅ 已创建
 
 ---
-
 ## 技术栈
 
 - **Framework**: Flutter
@@ -142,9 +166,12 @@ lib/
 │   ├── learning_screen.dart
 │   ├── progress_screen.dart
 │   ├── badges_screen.dart
+│   ├── pet_selection_screen.dart  # ✅ 新建
 │   └── settings_screen.dart   # 待创建
 ├── widgets/           # UI组件
 │   ├── pet_display.dart       # ✅ 已完成
+│   ├── pet_unlock_celebration.dart  # ✅ 新建
+│   ├── error_boundary.dart    # ✅ 新建
 │   └── ...
 └── navigation/
     └── app_router.dart
@@ -154,11 +181,13 @@ lib/
 
 ## 下一步行动建议
 
-1. **立即**: 完成宠物UI集成（Phase 4 剩余）
-   - 创建宠物选择页面或入口
-   - 在 HomeScreen 添加宠物状态显示
+1. **立即**: 完成设置页面（Phase 5）
+   - 音效开关
+   - 评分标准选择
+   - 语言设置
+   - 深色模式切换
 
-2. **短期**: 完成设置和用户管理（Phase 5）
+2. **短期**: 用户Profile页面（Phase 5）
 
 3. **中期**: 完善测试覆盖（Phase 6）
 

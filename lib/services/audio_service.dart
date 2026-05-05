@@ -52,12 +52,13 @@ class AudioService {
   }
 
   // 播放句子音频
-  Future<void> playSentence(String audioPath) async {
+  Future<void> playSentence(String audioPath, {double volume = 1.0}) async {
     final completer = Completer<void>();
     StreamSubscription<PlayerState>? subscription;
 
     try {
       await _player.stop();
+      await _player.setVolume(volume);
       // Check if it's an asset path or a file path
       if (audioPath.startsWith('assets/')) {
         // It's a local asset
@@ -114,12 +115,13 @@ class AudioService {
     }
   }
 
-  Future<void> playSentenceFromUrl(String audioUrl) async {
+  Future<void> playSentenceFromUrl(String audioUrl, {double volume = 1.0}) async {
     final completer = Completer<void>();
     StreamSubscription<PlayerState>? subscription;
 
     try {
       await _player.stop();
+      await _player.setVolume(volume);
       await _player.setUrl(audioUrl);
 
       // 在播放之前就开始监听状态变化，避免错过 completed 事件

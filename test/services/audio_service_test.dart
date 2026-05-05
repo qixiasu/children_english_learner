@@ -50,6 +50,45 @@ void main() {
     },
   );
 
+  // Mock just_audio plugin method channels
+  const audioChannel = MethodChannel('com.ryanheise.just_audio');
+  TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
+    audioChannel,
+    (MethodCall methodCall) async {
+      switch (methodCall.method) {
+        case 'create':
+          return null;
+        case 'dispose':
+          return null;
+        case 'stop':
+          return null;
+        case 'play':
+          return null;
+        case 'pause':
+          return null;
+        case 'setVolume':
+          return null;
+        case 'setAsset':
+          return null;
+        case 'setUrl':
+          return null;
+        case 'setAudioSource':
+          return null;
+        default:
+          return null;
+      }
+    },
+  );
+
+  // Mock audio_player method channel (alternative name)
+  const audioPlayerChannel = MethodChannel('com.ryanheise.audio_player');
+  TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
+    audioPlayerChannel,
+    (MethodCall methodCall) async {
+      return null;
+    },
+  );
+
   group('AudioService', () {
     late AudioService audioService;
 
@@ -62,8 +101,30 @@ void main() {
     });
 
     test('should initialize correctly', () async {
-      // Verify initialization completes without throwing
       expect(audioService, isNotNull);
+      expect(audioService.isRecording, isFalse);
+    });
+
+    test('isRecording returns false initially', () {
+      expect(audioService.isRecording, isFalse);
+    });
+
+    test('stopPlayback completes without error', () async {
+      await expectLater(audioService.stopPlayback(), completes);
+    });
+
+    test('convertToApiFormat returns source path unchanged', () async {
+      const testPath = 'test/audio.wav';
+      final result = await audioService.convertToApiFormat(testPath);
+      expect(result, equals(testPath));
+    });
+
+    test('cleanupTempFiles handles empty list', () async {
+      await expectLater(audioService.cleanupTempFiles(), completes);
+    });
+
+    test('dispose completes without error', () async {
+      await expectLater(audioService.dispose(), completes);
     });
   });
 
