@@ -40,11 +40,11 @@ class XpProgressBar extends StatelessWidget {
                 children: [
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                    decoration: BoxDecoration(
+                    decoration: const BoxDecoration(
                       gradient: LinearGradient(
                         colors: [AppTheme.purple, AppTheme.blue],
                       ),
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.all(Radius.circular(12)),
                     ),
                     child: Text(
                       gradeInfo.name,
@@ -58,7 +58,7 @@ class XpProgressBar extends StatelessWidget {
                   const SizedBox(width: 8),
                   Text(
                     'Lv.${grade.currentLevel}',
-                    style: TextStyle(
+                    style: const TextStyle(
                       color: AppTheme.purple,
                       fontSize: 14,
                       fontWeight: FontWeight.bold,

@@ -21,6 +21,21 @@ class AppSettings {
   /// 发音评估服务类型
   final String assessmentProvider;
 
+  /// 评分标准 (strict/standard/lenient)
+  final String assessmentStandard;
+
+  /// 语言设置 (en/zh/bilingual)
+  final String language;
+
+  /// 是否启用每日提醒
+  final bool dailyReminderEnabled;
+
+  /// 每日提醒时间
+  final int reminderHour;
+
+  /// 每日提醒分钟
+  final int reminderMinute;
+
   const AppSettings({
     this.autoPlayEnabled = true,
     this.playbackFeedbackEnabled = true,
@@ -29,6 +44,11 @@ class AppSettings {
     this.userName = '小达人',
     this.avatarColorSeed = 0,
     this.assessmentProvider = 'local',
+    this.assessmentStandard = 'standard',
+    this.language = 'bilingual',
+    this.dailyReminderEnabled = false,
+    this.reminderHour = 9,
+    this.reminderMinute = 0,
   });
 
   /// 复制并修改设置
@@ -40,6 +60,11 @@ class AppSettings {
     String? userName,
     int? avatarColorSeed,
     String? assessmentProvider,
+    String? assessmentStandard,
+    String? language,
+    bool? dailyReminderEnabled,
+    int? reminderHour,
+    int? reminderMinute,
   }) {
     return AppSettings(
       autoPlayEnabled: autoPlayEnabled ?? this.autoPlayEnabled,
@@ -49,6 +74,11 @@ class AppSettings {
       userName: userName ?? this.userName,
       avatarColorSeed: avatarColorSeed ?? this.avatarColorSeed,
       assessmentProvider: assessmentProvider ?? this.assessmentProvider,
+      assessmentStandard: assessmentStandard ?? this.assessmentStandard,
+      language: language ?? this.language,
+      dailyReminderEnabled: dailyReminderEnabled ?? this.dailyReminderEnabled,
+      reminderHour: reminderHour ?? this.reminderHour,
+      reminderMinute: reminderMinute ?? this.reminderMinute,
     );
   }
 
@@ -62,6 +92,11 @@ class AppSettings {
       'userName': userName,
       'avatarColorSeed': avatarColorSeed,
       'assessmentProvider': assessmentProvider,
+      'assessmentStandard': assessmentStandard,
+      'language': language,
+      'dailyReminderEnabled': dailyReminderEnabled,
+      'reminderHour': reminderHour,
+      'reminderMinute': reminderMinute,
     };
   }
 
@@ -75,6 +110,11 @@ class AppSettings {
       userName: json['userName'] as String? ?? '小达人',
       avatarColorSeed: json['avatarColorSeed'] as int? ?? 0,
       assessmentProvider: json['assessmentProvider'] as String? ?? 'local',
+      assessmentStandard: json['assessmentStandard'] as String? ?? 'standard',
+      language: json['language'] as String? ?? 'bilingual',
+      dailyReminderEnabled: json['dailyReminderEnabled'] as bool? ?? false,
+      reminderHour: json['reminderHour'] as int? ?? 9,
+      reminderMinute: json['reminderMinute'] as int? ?? 0,
     );
   }
 
@@ -89,7 +129,12 @@ class AppSettings {
           darkModeEnabled == other.darkModeEnabled &&
           userName == other.userName &&
           avatarColorSeed == other.avatarColorSeed &&
-          assessmentProvider == other.assessmentProvider;
+          assessmentProvider == other.assessmentProvider &&
+          assessmentStandard == other.assessmentStandard &&
+          language == other.language &&
+          dailyReminderEnabled == other.dailyReminderEnabled &&
+          reminderHour == other.reminderHour &&
+          reminderMinute == other.reminderMinute;
 
   @override
   int get hashCode => Object.hash(
@@ -100,5 +145,10 @@ class AppSettings {
         userName,
         avatarColorSeed,
         assessmentProvider,
+        assessmentStandard,
+        language,
+        dailyReminderEnabled,
+        reminderHour,
+        reminderMinute,
       );
 }

@@ -8,6 +8,7 @@ import 'package:children_english_learner/models/assessment_result.dart';
 import 'package:children_english_learner/models/user_progress.dart';
 import 'package:children_english_learner/models/app_settings.dart';
 import 'package:children_english_learner/models/pet.dart';
+import 'package:children_english_learner/models/user_grade.dart';
 import 'package:children_english_learner/services/sentence_repository.dart';
 import 'package:children_english_learner/services/game_service.dart';
 import 'package:children_english_learner/services/pet_service.dart';
@@ -124,6 +125,14 @@ class AppProvider extends ChangeNotifier {
 
   Map<String, dynamic>? _nextUnlockProgress;
   Map<String, dynamic>? get nextUnlockProgress => _nextUnlockProgress;
+
+  /// 用户等级数据
+  UserGrade? _userGrade;
+  UserGrade? get userGrade => _userGrade;
+
+  /// 新解锁的宠物列表（用于显示庆祝动画）
+  List<Pet> _justUnlockedPets = [];
+  List<Pet> get justUnlockedPets => List.unmodifiable(_justUnlockedPets);
 
   /// 是否完成所有句子学习
   bool get isAllSentencesCompleted =>
@@ -322,10 +331,11 @@ class AppProvider extends ChangeNotifier {
     }
   }
 
-  /// 加载用户进度
+  /// 加载用户进度和等级
   Future<void> loadUserProgress() async {
     try {
       _userProgress = await _gameService.getUserProgress(_userId);
+      _userGrade = await _gameService.getUserGrade(_userId);
       notifyListeners();
     } on Exception catch (e) {
       if (kDebugMode) {
@@ -428,12 +438,15 @@ class AppProvider extends ChangeNotifier {
     _allPets = await _petService.getUserPets();
     _activePet = await _petService.getActivePet();
 
+    // 获取当前等级
+    final level = _userGrade?.gradeInfo.level ?? 1;
+
     // 获取下一解锁进度
     if (_userProgress != null) {
       _nextUnlockProgress = await _petService.getNextUnlockProgress(
         totalStars: _userProgress!.totalStars,
         currentStreak: _userProgress!.currentStreak,
-        level: 1, // 待从grade获取
+        level: level,
         categoryStars: _userProgress!.categoryStars,
       );
     }
@@ -448,18 +461,27 @@ class AppProvider extends ChangeNotifier {
     await loadPets();
   }
 
+  /// 清除新解锁宠物列表（庆祝动画显示后调用）
+  void clearJustUnlockedPets() {
+    _justUnlockedPets = [];
+    notifyListeners();
+  }
+
   /// 检查并解锁可获得的宠物
   Future<List<Pet>> checkAndUnlockPets() async {
     if (_userProgress == null) return [];
 
+    final level = _userGrade?.gradeInfo.level ?? 1;
+
     final unlockedPets = await _petService.checkAndUnlockPets(
       totalStars: _userProgress!.totalStars,
       currentStreak: _userProgress!.currentStreak,
-      level: 1,
+      level: level,
       categoryStars: _userProgress!.categoryStars,
     );
 
     if (unlockedPets.isNotEmpty) {
+      _justUnlockedPets = unlockedPets;
       await loadPets();
     }
 

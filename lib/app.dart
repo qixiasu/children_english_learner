@@ -9,6 +9,7 @@ import 'package:children_english_learner/services/database_service.dart';
 import 'package:children_english_learner/services/game_service.dart';
 import 'package:children_english_learner/services/pet_service.dart';
 import 'package:children_english_learner/theme/app_theme.dart';
+import 'package:children_english_learner/widgets/error_boundary.dart';
 
 class ChildrenEnglishLearnerApp extends StatelessWidget {
   const ChildrenEnglishLearnerApp({super.key});
@@ -16,6 +17,7 @@ class ChildrenEnglishLearnerApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final databaseService = DatabaseService();
+
     return ChangeNotifierProvider(
       create: (context) {
         final provider = AppProvider(
@@ -37,7 +39,10 @@ class ChildrenEnglishLearnerApp extends StatelessWidget {
         builder: (context, child) => SafeArea(
           top: false,
           bottom: true,
-          child: child!,
+          child: ErrorBoundary(
+            fallbackMessage: '应用发生了一点问题，请尝试重启',
+            child: child ?? const SizedBox.shrink(),
+          ),
         ),
       ),
     );

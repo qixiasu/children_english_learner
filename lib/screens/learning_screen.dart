@@ -767,7 +767,7 @@ class _LearningCompletedDialogState extends State<_LearningCompletedDialog>
                       children: [
                         Column(
                           children: [
-                            Icon(Icons.menu_book, color: AppTheme.primary),
+                            const Icon(Icons.menu_book, color: AppTheme.primary),
                             const SizedBox(height: 4),
                             Text(
                               '${widget.totalSentences}',
