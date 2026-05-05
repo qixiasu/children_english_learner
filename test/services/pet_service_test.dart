@@ -63,17 +63,49 @@ void main() {
             isActive: false,
           )).called(1);
 
-      // Total calls: 1 (cat) + 5 (other pets) = 6
       verify(() => mockDatabaseService.savePet(
-            userId: any(named: 'userId'),
-            petId: any(named: 'petId'),
-            petType: any(named: 'petType'),
-            name: any(named: 'name'),
-            emoji: any(named: 'emoji'),
-            isUnlocked: any(named: 'isUnlocked'),
+            userId: 'test_user',
+            petId: 'pet_rabbit',
+            petType: 'rabbit',
+            name: '小兔',
+            emoji: '🐰',
+            isUnlocked: false,
             unlockedAt: any(named: 'unlockedAt'),
-            isActive: any(named: 'isActive'),
-          )).called(6);
+            isActive: false,
+          )).called(1);
+
+      verify(() => mockDatabaseService.savePet(
+            userId: 'test_user',
+            petId: 'pet_eagle',
+            petType: 'eagle',
+            name: '小鹰',
+            emoji: '🦅',
+            isUnlocked: false,
+            unlockedAt: any(named: 'unlockedAt'),
+            isActive: false,
+          )).called(1);
+
+      verify(() => mockDatabaseService.savePet(
+            userId: 'test_user',
+            petId: 'pet_unicorn',
+            petType: 'unicorn',
+            name: '独角兽',
+            emoji: '🦄',
+            isUnlocked: false,
+            unlockedAt: any(named: 'unlockedAt'),
+            isActive: false,
+          )).called(1);
+
+      verify(() => mockDatabaseService.savePet(
+            userId: 'test_user',
+            petId: 'pet_dragon',
+            petType: 'dragon',
+            name: '神龙',
+            emoji: '🐉',
+            isUnlocked: false,
+            unlockedAt: any(named: 'unlockedAt'),
+            isActive: false,
+          )).called(1);
     });
   });
 
@@ -326,10 +358,11 @@ void main() {
     });
 
     test('returns progress for rabbit when streak is 7 days', () async {
-      // Arrange
+      // Arrange - dog is already unlocked so rabbit becomes the next target
       when(() => mockDatabaseService.getUserPets('test_user'))
           .thenAnswer((_) async => [
             {'id': 'pet_cat', 'type': 'cat', 'name': '小喵', 'emoji': '🐱', 'is_unlocked': true, 'is_active': true},
+            {'id': 'pet_dog', 'type': 'dog', 'name': '小汪', 'emoji': '🐶', 'is_unlocked': true, 'is_active': false},
             {'id': 'pet_rabbit', 'type': 'rabbit', 'name': '小兔', 'emoji': '🐰', 'is_unlocked': false, 'is_active': false},
           ]);
 
