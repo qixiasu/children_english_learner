@@ -42,5 +42,47 @@ void main() {
       final path = await manager.getModelPath();
       expect(path, contains('whisper'));
     });
+
+    test('loadModel 后 isModelLoaded 变为 true', () async {
+      await manager.loadModel();
+      expect(manager.isModelLoaded, isTrue);
+    });
+
+    test('loadModel 后 modelPath 被缓存', () async {
+      final path1 = await manager.getModelPath();
+      await manager.loadModel();
+      expect(manager.modelPath, equals(path1));
+    });
+
+    test('unloadModel 清除 isModelLoaded 和 modelPath', () async {
+      await manager.loadModel();
+      expect(manager.isModelLoaded, isTrue);
+
+      await manager.unloadModel();
+
+      expect(manager.isModelLoaded, isFalse);
+      expect(manager.modelPath, isNull);
+    });
+
+    test('setModelSize 切换大小时重置加载状态', () async {
+      await manager.loadModel();
+      expect(manager.isModelLoaded, isTrue);
+
+      manager.setModelSize(WhisperModelSize.base);
+
+      expect(manager.isModelLoaded, isFalse);
+      expect(manager.currentModel, equals(WhisperModelSize.base));
+    });
+
+    test('setModelSize 切换到相同大小应是无操作', () async {
+      await manager.loadModel();
+      final originalPath = manager.modelPath;
+
+      manager.setModelSize(WhisperModelSize.tiny); // already tiny
+
+      // Should NOT reset state since it's the same size
+      expect(manager.isModelLoaded, isTrue);
+      expect(manager.modelPath, equals(originalPath));
+    });
   });
 }
