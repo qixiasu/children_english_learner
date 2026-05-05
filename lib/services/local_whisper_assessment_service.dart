@@ -5,6 +5,13 @@ import 'package:children_english_learner/services/whisper_model_manager.dart';
 import 'package:children_english_learner/services/text_similarity_calculator.dart';
 
 class LocalWhisperAssessmentService implements SpeechAssessmentService {
+  // Fallback score constants (used when Whisper recognition fails)
+  static const double _kFallbackOverallScore = 70.0;
+  static const double _kFallbackAccuracy = 68.0;
+  static const double _kFallbackPronunciation = 70.0;
+  static const double _kFallbackCompleteness = 72.0;
+  static const double _kFallbackFluency = 70.0;
+
   final WhisperModelManager _modelManager;
   final TextSimilarityCalculator _calculator;
   final Random _random = Random();
@@ -62,6 +69,7 @@ class LocalWhisperAssessmentService implements SpeechAssessmentService {
       return _buildResult(overallScore, referenceText, accuracy, completeness, fluency);
 
     } catch (e) {
+      // 静默回退到鼓励式评分 — 儿童应用以鼓励为主，评分失败不算错误
       return _buildFallbackResult();
     }
   }
@@ -94,8 +102,8 @@ class LocalWhisperAssessmentService implements SpeechAssessmentService {
 
   AssessmentResult _buildFallbackResult() {
     return AssessmentResult(
-      overallScore: 70.0,
-      pronunciationGrade: 'C',
+      overallScore: _kFallbackOverallScore,
+      pronunciationGrade: _scoreToGrade(_kFallbackOverallScore),
       tips: [
         const PronunciationTip(
           description: '继续加油，多练习会更好！',
@@ -103,10 +111,10 @@ class LocalWhisperAssessmentService implements SpeechAssessmentService {
         ),
       ],
       detailedScores: {
-        'accuracy': 68.0,
-        'pronunciation': 70.0,
-        'completeness': 72.0,
-        'fluency': 70.0,
+        'accuracy': _kFallbackAccuracy,
+        'pronunciation': _kFallbackPronunciation,
+        'completeness': _kFallbackCompleteness,
+        'fluency': _kFallbackFluency,
       },
     );
   }
