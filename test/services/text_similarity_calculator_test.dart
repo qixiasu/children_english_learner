@@ -24,6 +24,21 @@ void main() {
       expect(result, equals(0.0));
     });
 
+    test('calculateAccuracy 处理空字符串', () {
+      final result = calculator.calculateAccuracy('', 'hello world');
+      expect(result, equals(0.0));
+    });
+
+    test('calculateFluency 处理零时长', () {
+      final result = calculator.calculateFluency(wordCount: 5, durationSeconds: 0);
+      expect(result, equals(0.0));
+    });
+
+    test('calculateAccuracy 大小写不敏感', () {
+      final result = calculator.calculateAccuracy('Hello WORLD', 'hello world');
+      expect(result, equals(100.0));
+    });
+
     test('计算 Completeness（识别到的参考词比例）', () {
       final result = calculator.calculateCompleteness(
         recognizedWords: ['hello', 'world'],

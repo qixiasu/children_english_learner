@@ -1,4 +1,9 @@
 class TextSimilarityCalculator {
+  static const double _fluencyStandardWps = 2.0;
+  static const double _accuracyWeight = 0.4;
+  static const double _completenessWeight = 0.3;
+  static const double _fluencyWeight = 0.3;
+
   /// 计算单词级别 Accuracy（匹配百分比）
   double calculateAccuracy(String recognized, String reference) {
     final recognizedWords = _tokenize(recognized);
@@ -39,7 +44,7 @@ class TextSimilarityCalculator {
     if (durationSeconds <= 0) return 0.0;
     final wps = wordCount / durationSeconds;
     // 标准化到 0-100，假设 2 WPS 为 100 分基准
-    return (wps / 2.0 * 100).clamp(0.0, 100.0);
+    return (wps / _fluencyStandardWps * 100).clamp(0.0, 100.0);
   }
 
   /// 计算最终综合分数
@@ -48,7 +53,7 @@ class TextSimilarityCalculator {
     required double completeness,
     required double fluency,
   }) {
-    return (0.4 * accuracy + 0.3 * completeness + 0.3 * fluency);
+    return (_accuracyWeight * accuracy + _completenessWeight * completeness + _fluencyWeight * fluency);
   }
 
   List<String> _tokenize(String text) {
