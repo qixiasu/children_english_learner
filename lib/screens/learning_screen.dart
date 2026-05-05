@@ -152,9 +152,11 @@ class _LearningScreenState extends State<LearningScreen>
 
     try {
       if (sentence.audioPath.startsWith('http')) {
-        await _audioService.playSentenceFromUrl(sentence.audioPath);
+        await _audioService.playSentenceFromUrl(sentence.audioPath,
+            volume: appProvider.settings.volume);
       } else {
-        await _audioService.playSentence(sentence.audioPath);
+        await _audioService.playSentence(sentence.audioPath,
+            volume: appProvider.settings.volume);
       }
     } on Exception catch (e) {
       if (mounted) {
@@ -253,8 +255,11 @@ class _LearningScreenState extends State<LearningScreen>
       _isPlayingRecording = true;
     });
 
+    final appProvider = Provider.of<AppProvider>(context, listen: false);
+
     try {
-      await _audioService.playSentence(_lastRecordingPath!);
+      await _audioService.playSentence(_lastRecordingPath!,
+          volume: appProvider.settings.volume);
     } on Exception catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
