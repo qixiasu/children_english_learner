@@ -34,11 +34,12 @@ void main() {
     });
 
     test('ApiProvider enum values are correct', () {
-      expect(ApiProvider.values.length, 4);
+      expect(ApiProvider.values.length, 5);
       expect(ApiProvider.azure.name, 'azure');
       expect(ApiProvider.google.name, 'google');
       expect(ApiProvider.iflytek.name, 'iflytek');
       expect(ApiProvider.local.name, 'local');
+      expect(ApiProvider.localWhisper.name, 'localWhisper');
     });
 
     test('service implements SpeechAssessmentService interface', () {
