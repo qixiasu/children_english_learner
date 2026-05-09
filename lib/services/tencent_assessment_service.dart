@@ -215,8 +215,8 @@ _resultCompleter = Completer<Map<String, dynamic>>();
         detailedScores: {
           'accuracy': accuracy,
           'pronunciation': accuracy,
-          'completeness': completeness,
-          'fluency': fluency >= 0 ? fluency : 0,
+          'completeness': completeness >= 0 ? (completeness * 100) : 0,
+          'fluency': fluency >= 0 ? (fluency * 100) : 0,
         },
       );
     }
@@ -228,8 +228,8 @@ _resultCompleter = Completer<Map<String, dynamic>>();
       detailedScores: {
         'accuracy': accuracy,
         'pronunciation': accuracy,
-        'completeness': completeness,
-        'fluency': fluency >= 0 ? fluency : 0,
+        'completeness': completeness >= 0 ? (completeness * 100) : 0,
+        'fluency': fluency >= 0 ? (fluency * 100) : 0,
       },
     );
   }
