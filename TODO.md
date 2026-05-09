@@ -1,10 +1,36 @@
 # 项目待办清单 - 口语喵 (Children English Learner)
 
-> 最后更新: 2026-05-05
+> 最后更新: 2026-05-07
 
 ## 项目概述
 
 已完成基础架构、句子学习流程、游戏化系统（徽章、星星、进度条、宠物）。
+
+## 腾讯云 SOE 语音评测集成 ✅ 新增
+
+**状态**: 开发完成，真机测试中
+
+**问题修复 (2026-05-09)**:
+- ⚠️ 问题: 评测结果始终为0，提示"没有检测到发音"
+- 原因: `TAIDataSource(true)` 启用内置录音，但实际流程是先录音再评测
+- 修复: 改为 `TAIDataSource(false)` + 手动传输音频数据
+
+**集成内容**:
+- [x] 腾讯云 SOE SDK (v2.0.9) 添加到 `android/app/libs/`
+- [x] `TencentSoePlugin.kt` 原生插件
+- [x] `TencentAssessmentService.dart` Flutter 服务
+- [x] 设置页面添加腾讯云选项
+
+**使用方式**:
+```bash
+flutter run -d android \
+  --dart-define=TENCENT_APP_ID=xxx \
+  --dart-define=TENCENT_SECRET_ID=xxx \
+  --dart-define=TENCENT_SECRET_KEY=xxx \
+  --dart-define=TENCENT_TOKEN=xxx
+```
+
+---
 
 ## 待完成 Phase
 
