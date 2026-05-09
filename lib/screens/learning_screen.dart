@@ -85,6 +85,8 @@ class _LearningScreenState extends State<LearningScreen>
         return ApiProvider.azure;
       case 'local':
         return ApiProvider.local;
+      case 'tencent':
+        return ApiProvider.tencent;
       case 'google':
         return ApiProvider.google;
       case 'iflytek':
