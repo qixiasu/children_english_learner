@@ -4,12 +4,16 @@ class PronunciationTip {
   final String description;
   final TipType type;
   final String? targetPhoneme;
+  final String? targetWord;
+  final double? wordScore;
   final String? example;
 
   const PronunciationTip({
     required this.description,
     required this.type,
     this.targetPhoneme,
+    this.targetWord,
+    this.wordScore,
     this.example,
   });
 }

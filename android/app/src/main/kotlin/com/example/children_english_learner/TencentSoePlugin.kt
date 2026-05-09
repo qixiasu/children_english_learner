@@ -18,6 +18,8 @@ import io.flutter.plugin.common.MethodChannel
 import io.flutter.plugin.common.MethodChannel.MethodCallHandler
 import io.flutter.plugin.common.MethodChannel.Result
 import io.flutter.embedding.engine.FlutterEngine
+import org.json.JSONObject
+import org.json.JSONArray
 import java.util.TreeMap
 
 class TencentSoePlugin(flutterEngine: FlutterEngine) : MethodCallHandler {
@@ -208,12 +210,15 @@ class TencentSoePlugin(flutterEngine: FlutterEngine) : MethodCallHandler {
             }
 
             override fun onFinish(msg: String?) {
+                Log.d(TAG, "onFinish received: $msg")
                 msg?.let {
+                    val parsed = parseSoeResult(it)
+                    Log.d(TAG, "parsed result: $parsed")
                     handler.post {
                         eventSink?.success(
                             mapOf(
                                 "event" to "onFinish",
-                                "data" to parseSoeResult(it)
+                                "data" to parsed
                             )
                         )
                     }
@@ -335,36 +340,92 @@ class TencentSoePlugin(flutterEngine: FlutterEngine) : MethodCallHandler {
             val map = mutableMapOf<String, Any?>()
             map["rawJson"] = jsonStr
 
-            // 腾讯云返回格式: {"result":{"SuggestedScore":0,"PronAccuracy":0,...}}
-            // 提取 SuggestedScore (最终评分, 0-100)
-            val suggestedScoreRegex = """"SuggestedScore"\s*:\s*([\d.]+)""".toRegex()
-            suggestedScoreRegex.find(jsonStr)?.let {
-                map["score"] = it.groupValues[1].toDoubleOrNull()
+            val json = JSONObject(jsonStr)
+
+            // 提取 result 对象
+            if (!json.has("result")) {
+                Log.w(TAG, "No result field in JSON")
+                return map
+            }
+            val result = json.getJSONObject("result")
+
+            Log.d(TAG, "parseSoeResult: result has Words? ${result.has("Words")}")
+
+            // 提取SuggestedScore (最终评分)
+            if (result.has("SuggestedScore")) {
+                map["score"] = result.getDouble("SuggestedScore")
             }
 
-            // 提取 PronAccuracy (发音准确度, 0-100)
-            val accuracyRegex = """"PronAccuracy"\s*:\s*([\d.]+)""".toRegex()
-            accuracyRegex.find(jsonStr)?.let {
-                map["accuracy"] = it.groupValues[1].toDoubleOrNull()
+            // 提取 PronAccuracy (发音准确度)
+            if (result.has("PronAccuracy")) {
+                map["accuracy"] = result.getDouble("PronAccuracy")
             }
 
             // 提取 PronFluency (流利度, 可能为-1表示无效)
-            val fluencyRegex = """"PronFluency"\s*:\s*([\d.-]+)""".toRegex()
-            fluencyRegex.find(jsonStr)?.let {
-                val fluency = it.groupValues[1].toDoubleOrNull()
-                if (fluency != null && fluency >= 0) {
+            if (result.has("PronFluency")) {
+                val fluency = result.getDouble("PronFluency")
+                if (fluency >= 0) {
                     map["fluency"] = fluency
                 }
             }
 
-            // 提取 PronCompletion (完整度, 0-100)
-            val completionRegex = """"PronCompletion"\s*:\s*([\d.]+)""".toRegex()
-            completionRegex.find(jsonStr)?.let {
-                map["completeness"] = it.groupValues[1].toDoubleOrNull()
+            // 提取 PronCompletion (完整度)
+            if (result.has("PronCompletion")) {
+                map["completeness"] = result.getDouble("PronCompletion")
+            }
+
+            // 提取 Words 数组 (每个单词的得分)
+            if (result.has("Words")) {
+                val wordsArray = result.getJSONArray("Words")
+                val wordsList = mutableListOf<Map<String, Any>>()
+                for (i in 0 until wordsArray.length()) {
+                    val wordObj = wordsArray.getJSONObject(i)
+                    val word = wordObj.getString("Word")
+                    val accuracy = if (wordObj.has("PronAccuracy")) {
+                        wordObj.getDouble("PronAccuracy")
+                    } else 0.0
+                    wordsList.add(mapOf(
+                        "word" to word,
+                        "accuracy" to accuracy
+                    ))
+                }
+                if (wordsList.isNotEmpty()) {
+                    map["words"] = wordsList
+                }
+                Log.d(TAG, "parseSoeResult: wordsList size = ${wordsList.size}")
+            } else {
+                Log.d(TAG, "parseSoeResult: result keys = ${result.keys().asSequence().toList()}")
+            }
+
+            // 提取音素级信息（从每个单词的 PhoneInfos）
+            if (result.has("Words")) {
+                val wordsArray = result.getJSONArray("Words")
+                val phoneList = mutableListOf<Map<String, Any>>()
+                for (i in 0 until wordsArray.length()) {
+                    val wordObj = wordsArray.getJSONObject(i)
+                    if (wordObj.has("PhoneInfos")) {
+                        val phonesArray = wordObj.getJSONArray("PhoneInfos")
+                        for (j in 0 until phonesArray.length()) {
+                            val phoneObj = phonesArray.getJSONObject(j)
+                            val phone = phoneObj.getString("Phone")
+                            val accuracy = if (phoneObj.has("PronAccuracy")) {
+                                phoneObj.getDouble("PronAccuracy")
+                            } else 0.0
+                            phoneList.add(mapOf(
+                                "phone" to phone,
+                                "accuracy" to accuracy
+                            ))
+                        }
+                    }
+                }
+                if (phoneList.isNotEmpty()) {
+                    map["phones"] = phoneList
+                }
             }
 
             map
         } catch (e: Exception) {
+            Log.e(TAG, "parseSoeResult error: $e")
             mapOf("rawJson" to jsonStr)
         }
     }

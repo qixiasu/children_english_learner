@@ -8,10 +8,10 @@ import 'package:children_english_learner/services/speech_assessment_service.dart
 class TencentAssessmentService implements SpeechAssessmentService {
   static const _methodChannel = MethodChannel('com_tencent_soe_evaluation');
   static const _eventChannel = EventChannel('com_tencent_soe_evaluation/events');
+  static final _voiceIdRegex = RegExp(r'"voice_id"\s*:\s*"([^"]+)"');
 
   StreamSubscription<dynamic>? _eventSubscription;
   Completer<Map<String, dynamic>>? _resultCompleter;
-  final List<String> _volumeHistory = [];
   int _currentEvalId = 0; // 用于过滤过期评测的事件
   String? _currentVoiceId; // 当前评测的 voice_id，用于 onFinish 验证
 
@@ -41,7 +41,6 @@ class TencentAssessmentService implements SpeechAssessmentService {
     } catch (_) {}
 
 _resultCompleter = Completer<Map<String, dynamic>>();
-    _volumeHistory.clear();
     _currentVoiceId = null; // 重置 voice_id
     final evalId = ++_currentEvalId; // 新的评测 ID，用于过滤过期事件
 
@@ -105,24 +104,20 @@ _resultCompleter = Completer<Map<String, dynamic>>();
     final eventType = event['event'] as String?;
     switch (eventType) {
       case 'onMessage':
+        // 只记录 voice_id，不要完成 future（让它等 onFinish 的完整数据）
         final data = event['data'];
         if (data is String && data.contains('SuggestedScore')) {
-          // 从消息中提取 voice_id 并记录
-          final voiceIdMatch = RegExp(r'"voice_id"\s*:\s*"([^"]+)"').firstMatch(data);
+          final voiceIdMatch = _voiceIdRegex.firstMatch(data);
           if (voiceIdMatch != null && _currentVoiceId == null) {
             _currentVoiceId = voiceIdMatch.group(1);
           }
-          final parsed = _parseJsonMessage(data);
-          if (parsed != null && _resultCompleter != null && !_resultCompleter!.isCompleted) {
-            _resultCompleter!.complete(parsed);
-          }
+          debugPrint('TAI onMessage: voice_id=$_currentVoiceId (partial result, waiting for onFinish)');
         }
         break;
       case 'onVad':
         break;
       case 'onVolume':
-        final volumeDb = (event['volumeDb'] as num?)?.toDouble() ?? 0;
-        _volumeHistory.add(volumeDb.toString());
+        // 音量回调，可用于未来可视化
         break;
       case 'onFinish':
         final data = event['data'] as Map<dynamic, dynamic>?;
@@ -139,38 +134,6 @@ _resultCompleter = Completer<Map<String, dynamic>>();
         }
         break;
     }
-  }
-
-  Map<String, dynamic>? _parseJsonMessage(String message) {
-    try {
-      // 尝试从消息中提取包含 result 的 JSON
-      // 格式: {"code":0,"message":"xxx_1","voice_id":"xxx","result":{...}}
-      final regex = RegExp(r'"result"\s*:\s*(\{[^}]+\})');
-      final match = regex.firstMatch(message);
-      if (match != null) {
-        final resultStr = match.group(1)!;
-        // 提取 SuggestedScore
-        final scoreRegex = RegExp('"SuggestedScore"\\s*:\\s*([\\d.]+)');
-        final scoreMatch = scoreRegex.firstMatch(resultStr);
-        final accuracyRegex = RegExp('"PronAccuracy"\\s*:\\s*([\\d.]+)');
-        final accuracyMatch = accuracyRegex.firstMatch(resultStr);
-        final fluencyRegex = RegExp('"PronFluency"\\s*:\\s*([\\d.-]+)');
-        final fluencyMatch = fluencyRegex.firstMatch(resultStr);
-        final completionRegex = RegExp('"PronCompletion"\\s*:\\s*([\\d.]+)');
-        final completionMatch = completionRegex.firstMatch(resultStr);
-
-        return {
-          'score': scoreMatch != null ? double.tryParse(scoreMatch.group(1)!) : null,
-          'accuracy': accuracyMatch != null ? double.tryParse(accuracyMatch.group(1)!) : null,
-          'fluency': fluencyMatch != null ? double.tryParse(fluencyMatch.group(1)!) : null,
-          'completeness': completionMatch != null ? double.tryParse(completionMatch.group(1)!) : null,
-          'rawJson': message,
-        };
-      }
-    } catch (e) {
-      debugPrint('Failed to parse message: $e');
-    }
-    return null;
   }
 
   void _handleError(dynamic error, int evalId) {
@@ -221,10 +184,16 @@ _resultCompleter = Completer<Map<String, dynamic>>();
       );
     }
 
+    // 提取单词级数据
+    final wordsRaw = result['words'] as List<dynamic>?;
+    final words = wordsRaw?.map((w) => Map<String, dynamic>.from(w as Map)).toList();
+
+    debugPrint('TAI: words=$words, score=$score, accuracy=$accuracy, fluency=$fluency');
+
     return AssessmentResult(
       overallScore: score,
       pronunciationGrade: _scoreToGrade(score),
-      tips: _generateTips(score),
+      tips: _generateTips(score, words: words, fluency: fluency),
       detailedScores: {
         'accuracy': accuracy,
         'pronunciation': accuracy,
@@ -248,25 +217,113 @@ _resultCompleter = Completer<Map<String, dynamic>>();
     return 'D';
   }
 
-  List<PronunciationTip> _generateTips(double score) {
+  List<PronunciationTip> _generateTips(double score, {List<Map<String, dynamic>>? words, double? fluency}) {
     final tips = <PronunciationTip>[];
-    if (score >= 85) {
-      tips.add(const PronunciationTip(
-        description: '太棒了！发音很准确！',
-        type: TipType.pronunciation,
-      ));
-    } else if (score >= 70) {
-      tips.add(const PronunciationTip(
-        description: '不错，继续加油！',
-        type: TipType.pronunciation,
-      ));
+
+    // 如果有单词级数据
+    if (words != null && words.isNotEmpty) {
+      // 找到得分最低的单词
+      double lowestScore = 100;
+      String? lowestWord;
+      for (final word in words) {
+        final accuracy = (word['accuracy'] as double?) ?? 0;
+        final wordStr = word['word'] as String? ?? '';
+        if (accuracy < lowestScore && wordStr.isNotEmpty) {
+          lowestScore = accuracy;
+          lowestWord = wordStr;
+        }
+      }
+
+      // 根据整体分数给出不同反馈
+      if (score >= 90 && lowestScore >= 90) {
+        // 高分：给出积极反馈
+        tips.add(PronunciationTip(
+          description: '太棒了！所有单词发音都很准确！',
+          type: TipType.pronunciation,
+        ));
+        if (words.length > 1) {
+          final wordNames = words.map<String>((w) => w['word'] as String).join(', ');
+          tips.add(PronunciationTip(
+            description: '已掌握: $wordNames',
+            type: TipType.pronunciation,
+          ));
+        }
+      } else if (score >= 80 && lowestScore >= 80) {
+        // 良好：肯定并指出小问题
+        tips.add(PronunciationTip(
+          description: '整体不错！${lowestWord != null ? '单词 "$lowestWord" 可以再练习一下' : '继续加油！'}',
+          type: TipType.pronunciation,
+          targetWord: lowestWord,
+          wordScore: lowestScore,
+        ));
+      } else if (lowestWord != null) {
+        // 有明显问题：指出具体单词
+        tips.add(PronunciationTip(
+          description: '注意单词 "$lowestWord" 的发音，得分 ${lowestScore.toStringAsFixed(0)}',
+          type: TipType.pronunciation,
+          targetWord: lowestWord,
+          wordScore: lowestScore,
+          example: _getWordPronunciationTip(lowestWord),
+        ));
+      }
+
+      // 检查流利度问题
+      if (fluency != null && fluency < 0.8) {
+        tips.add(const PronunciationTip(
+          description: '注意语速，保持流畅，避免停顿',
+          type: TipType.fluency,
+        ));
+      }
     } else {
-      tips.add(const PronunciationTip(
-        description: '再来一次，注意每个单词的发音',
-        type: TipType.pronunciation,
-      ));
+      // 没有单词级数据，使用通用建议
+      if (score >= 85) {
+        tips.add(const PronunciationTip(
+          description: '太棒了！发音很准确！',
+          type: TipType.pronunciation,
+        ));
+      } else if (score >= 70) {
+        tips.add(const PronunciationTip(
+          description: '不错，继续加油！',
+          type: TipType.pronunciation,
+        ));
+      } else {
+        tips.add(const PronunciationTip(
+          description: '再来一次，注意每个单词的发音',
+          type: TipType.pronunciation,
+        ));
+      }
     }
+
     return tips;
+  }
+
+  String? _getWordPronunciationTip(String word) {
+    // 根据常见英语单词提供具体发音提示
+    final tips = <String, String>{
+      'th': '舌尖放在上下齿之间，轻触气流',
+      'the': '咬住舌尖，轻轻发出 /θ/ 音',
+      's': '牙齿靠近但不接触，发出 /s/ 音',
+      'z': '牙齿靠近，发出 /z/ 音（有声）',
+      'r': '舌尖卷起，不要碰到上颚',
+      'l': '舌尖抵住上齿龈',
+      'v': '下唇轻轻接触上齿',
+      'w': '双唇圆并撅起',
+      'sh': '舌尖靠近但不接触硬腭',
+      'ch': '气流阻塞后释放',
+      'j': '气流阻塞后释放，发 /dʒ/ 音',
+      'ng': '舌后部抵住软腭',
+      'ai': '下巴下降，嘴张大',
+      'ee': '嘴角向后，嘴微开',
+      'oo': '双唇撅起呈圆形',
+    };
+
+    final lowerWord = word.toLowerCase();
+    for (final entry in tips.entries) {
+      if (lowerWord.contains(entry.key)) {
+        return entry.value;
+      }
+    }
+    return null;
   }
 
   AssessmentResult _buildErrorResult(String message) {
