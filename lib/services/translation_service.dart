@@ -173,4 +173,9 @@ class TranslationService {
 
   /// Returns the number of cached entries.
   int get cacheSize => _cache.length;
+
+  /// Disposes of the TranslationService resources.
+  void dispose() {
+    _dio.close();
+  }
 }

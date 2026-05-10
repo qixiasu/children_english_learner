@@ -7,8 +7,11 @@ import 'package:children_english_learner/navigation/app_router.dart';
 import 'package:children_english_learner/providers/app_provider.dart';
 import 'package:children_english_learner/services/audio_service.dart';
 import 'package:children_english_learner/services/speech_assessment_service.dart';
+import 'package:children_english_learner/services/tts_service.dart';
+import 'package:children_english_learner/services/translation_service.dart';
 import 'package:children_english_learner/models/assessment_result.dart';
 import 'package:children_english_learner/models/sentence.dart';
+import 'package:children_english_learner/utils/constants.dart';
 import 'package:children_english_learner/widgets/audio_play_button.dart';
 import 'package:children_english_learner/widgets/recording_button.dart';
 import 'package:children_english_learner/widgets/assessment_result_card.dart';
@@ -30,6 +33,8 @@ class _LearningScreenState extends State<LearningScreen>
     with WidgetsBindingObserver {
   late AudioService _audioService;
   late SpeechAssessmentService _assessmentService;
+  late TtsService _ttsService;
+  late TranslationService _translationService;
 
   bool _isPlaying = false;
   bool _isRecording = false;
@@ -77,6 +82,12 @@ class _LearningScreenState extends State<LearningScreen>
     final provider = _parseApiProvider(appProvider.settings.assessmentProvider);
     _assessmentService = AssessmentServiceFactory.createService(provider);
     await _audioService.initialization;
+    // TTS 和翻译服务
+    _ttsService = TtsService();
+    _translationService = TranslationService(
+      secretId: AppConstants.tencentSecretId,
+      secretKey: AppConstants.tencentSecretKey,
+    );
   }
 
   ApiProvider _parseApiProvider(String provider) {
@@ -151,12 +162,28 @@ class _LearningScreenState extends State<LearningScreen>
     });
 
     try {
-      if (sentence.audioPath.startsWith('http')) {
-        await _audioService.playSentenceFromUrl(sentence.audioPath,
-            volume: appProvider.settings.volume);
-      } else {
+      // 检查是否有本地音频
+      final hasLocalAudio = sentence.audioPath.isNotEmpty &&
+          !sentence.audioPath.startsWith('http');
+
+      if (hasLocalAudio) {
         await _audioService.playSentence(sentence.audioPath,
             volume: appProvider.settings.volume);
+      } else {
+        // 使用 TTS 播放
+        await _ttsService.speak(sentence.text);
+
+        // 请求翻译
+        try {
+          final translation = await _translationService.translate(sentence.text);
+          if (mounted) {
+            setState(() {
+              _showTranslation = true;
+            });
+          }
+        } catch (e) {
+          debugPrint('翻译失败: $e');
+        }
       }
     } on Exception catch (e) {
       if (mounted) {
@@ -395,6 +422,8 @@ class _LearningScreenState extends State<LearningScreen>
     _recordingTimer?.cancel();
     _audioService.dispose();
     _assessmentService.dispose();
+    _ttsService.dispose();
+    _translationService.dispose();
     super.dispose();
   }
 
