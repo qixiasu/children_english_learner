@@ -377,7 +377,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
             }
           },
           items: const [
-            DropdownMenuItem(value: 'azure', child: Text('Azure')),
             DropdownMenuItem(value: 'tencent', child: Text('腾讯云')),
             DropdownMenuItem(value: 'local', child: Text('本地')),
           ],
@@ -388,8 +387,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   String _getProviderDescription(String provider) {
     switch (provider) {
-      case 'azure':
-        return '网络评估，准确率高，需要联网';
       case 'tencent':
         return '腾讯云智聆，儿童发音优化，支持弱网';
       case 'local':

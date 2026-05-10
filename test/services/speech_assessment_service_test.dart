@@ -1,7 +1,6 @@
 // test/services/speech_assessment_service_test.dart
 import 'package:flutter_test/flutter_test.dart';
 import 'package:children_english_learner/services/speech_assessment_service.dart';
-import 'package:children_english_learner/services/azure_assessment_service.dart';
 import 'package:children_english_learner/services/local_assessment_service.dart';
 import 'package:children_english_learner/services/tencent_assessment_service.dart';
 
@@ -9,11 +8,6 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   group('SpeechAssessmentService Interface', () {
-    test('AzureAssessmentService implements SpeechAssessmentService', () {
-      final service = AzureAssessmentService();
-      expect(service, isA<SpeechAssessmentService>());
-    });
-
     test('LocalAssessmentService implements SpeechAssessmentService', () {
       final service = LocalAssessmentService();
       expect(service, isA<SpeechAssessmentService>());
@@ -26,7 +20,6 @@ void main() {
 
     test('all services can be disposed without error', () async {
       final services = [
-        AzureAssessmentService(),
         LocalAssessmentService(),
         TencentAssessmentService(),
       ];
@@ -38,11 +31,6 @@ void main() {
   });
 
   group('AssessmentServiceFactory', () {
-    test('creates AzureAssessmentService for ApiProvider.azure', () {
-      final service = AssessmentServiceFactory.createService(ApiProvider.azure);
-      expect(service, isA<AzureAssessmentService>());
-    });
-
     test('creates LocalAssessmentService for ApiProvider.local', () {
       final service = AssessmentServiceFactory.createService(ApiProvider.local);
       expect(service, isA<LocalAssessmentService>());
@@ -87,15 +75,14 @@ void main() {
 
   group('ApiProvider enum', () {
     test('has all expected values', () {
-      expect(ApiProvider.values, contains(ApiProvider.azure));
       expect(ApiProvider.values, contains(ApiProvider.google));
       expect(ApiProvider.values, contains(ApiProvider.iflytek));
       expect(ApiProvider.values, contains(ApiProvider.local));
       expect(ApiProvider.values, contains(ApiProvider.tencent));
     });
 
-    test('has exactly 5 providers', () {
-      expect(ApiProvider.values.length, 5);
+    test('has exactly 4 providers', () {
+      expect(ApiProvider.values.length, 4);
     });
   });
 }
