@@ -46,6 +46,7 @@ class _LearningScreenState extends State<LearningScreen>
   bool _showStarAnimation = false;
   int _lastAnimationScore = 0;
   bool _showTranslation = false;
+  String? _currentTranslation;
 
   @override
   void initState() {
@@ -178,6 +179,7 @@ class _LearningScreenState extends State<LearningScreen>
           final translation = await _translationService.translate(sentence.text);
           if (mounted) {
             setState(() {
+              _currentTranslation = translation;
               _showTranslation = true;
             });
           }
@@ -375,6 +377,8 @@ class _LearningScreenState extends State<LearningScreen>
       _lastRecordingPath = null;
       _showStarAnimation = false;
       _lastAnimationScore = 0;
+      _currentTranslation = null;
+      _showTranslation = false;
     });
   }
 
@@ -389,6 +393,8 @@ class _LearningScreenState extends State<LearningScreen>
       _lastRecordingPath = null;
       _showStarAnimation = false;
       _lastAnimationScore = 0;
+      _currentTranslation = null;
+      _showTranslation = false;
     });
   }
 
@@ -529,10 +535,10 @@ class _LearningScreenState extends State<LearningScreen>
                   ),
                   textAlign: TextAlign.center,
                 ),
-                if (_showTranslation && sentence.translationZh != null) ...[
+                if (_showTranslation && _currentTranslation != null) ...[
                   const SizedBox(height: 16),
                   Text(
-                    sentence.translationZh!,
+                    _currentTranslation!,
                     style: TextStyle(
                       fontSize: 20,
                       color: Colors.grey[600],
