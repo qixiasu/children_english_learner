@@ -12,8 +12,6 @@ import 'package:children_english_learner/models/user_grade.dart';
 import 'package:children_english_learner/services/sentence_repository.dart';
 import 'package:children_english_learner/services/game_service.dart';
 import 'package:children_english_learner/services/pet_service.dart';
-import 'package:children_english_learner/services/speech_assessment_service.dart';
-import 'package:children_english_learner/services/local_whisper_assessment_service.dart';
 
 /// 学习流程状态枚举
 enum LearningStatus {
@@ -40,11 +38,6 @@ class AppProvider extends ChangeNotifier {
   final SentenceRepository _repository;
   final GameService _gameService;
   final PetService _petService;
-  final LocalWhisperAssessmentService _whisperService =
-      LocalWhisperAssessmentService();
-
-  /// 公开的Whisper语音评估服务引用
-  SpeechAssessmentService get whisperService => _whisperService;
 
   /// 公开的Repository引用（用于访问数据库方法）
   SentenceRepository get repository => _repository;

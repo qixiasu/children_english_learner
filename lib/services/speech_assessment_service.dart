@@ -1,10 +1,8 @@
-// lib/services/speech_assessment_service.dart
-import '../models/assessment_result.dart';
-import 'azure_assessment_service.dart';
-import 'local_assessment_service.dart';
-import 'local_whisper_assessment_service.dart';
+import 'package:children_english_learner/models/assessment_result.dart';
+import 'package:children_english_learner/services/local_assessment_service.dart';
+import 'package:children_english_learner/services/tencent_assessment_service.dart';
 
-enum ApiProvider { azure, google, iflytek, local, localWhisper }
+enum ApiProvider { google, iflytek, local, tencent }
 
 abstract class SpeechAssessmentService {
   Future<AssessmentResult> assessPronunciation({
@@ -21,18 +19,14 @@ abstract class SpeechAssessmentService {
 class AssessmentServiceFactory {
   static SpeechAssessmentService createService(ApiProvider provider) {
     switch (provider) {
-      case ApiProvider.azure:
-        return AzureAssessmentService();
       case ApiProvider.google:
-        // return GoogleAssessmentService();
         throw UnimplementedError('Google assessment service not implemented yet');
       case ApiProvider.iflytek:
-        // return IflytekAssessmentService();
         throw UnimplementedError('Iflytek assessment service not implemented yet');
       case ApiProvider.local:
         return LocalAssessmentService();
-      case ApiProvider.localWhisper:
-        return LocalWhisperAssessmentService();
+      case ApiProvider.tencent:
+        return TencentAssessmentService();
     }
   }
 }

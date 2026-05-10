@@ -81,16 +81,16 @@ class _LearningScreenState extends State<LearningScreen>
 
   ApiProvider _parseApiProvider(String provider) {
     switch (provider) {
-      case 'azure':
-        return ApiProvider.azure;
       case 'local':
         return ApiProvider.local;
+      case 'tencent':
+        return ApiProvider.tencent;
       case 'google':
         return ApiProvider.google;
       case 'iflytek':
         return ApiProvider.iflytek;
       default:
-        return ApiProvider.azure;
+        return ApiProvider.tencent;
     }
   }
 

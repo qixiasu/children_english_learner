@@ -1,11 +1,10 @@
-// ignore_for_file: constant_identifier_names
-
 class AppConstants {
-  // API配置 - 使用编译时常量从环境变量读取，例如：--dart-define=AZURE_SPEECH_API_KEY=your_key
-  static const azureSpeechApiKey = String.fromEnvironment('AZURE_SPEECH_API_KEY', defaultValue: '');
-  static const azureSpeechRegion = 'eastus';
-  static const azurePronunciationAssessmentUrl =
-      'https://$azureSpeechRegion.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=en-US';
+  // 腾讯云 SOE 评测配置
+  // 使用: --dart-define=TENCENT_APP_ID=xxx --dart-define=TENCENT_SECRET_ID=xxx --dart-define=TENCENT_SECRET_KEY=xxx --dart-define=TENCENT_TOKEN=xxx
+  static const int tencentAppId = int.fromEnvironment('TENCENT_APP_ID', defaultValue: 0);
+  static const String tencentSecretId = String.fromEnvironment('TENCENT_SECRET_ID', defaultValue: '');
+  static const String tencentSecretKey = String.fromEnvironment('TENCENT_SECRET_KEY', defaultValue: '');
+  static const String tencentToken = String.fromEnvironment('TENCENT_TOKEN', defaultValue: '');
 
   // 音频配置
   static const defaultRecordingDuration = 5; // 默认录音时长（秒）

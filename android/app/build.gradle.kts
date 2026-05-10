@@ -10,6 +10,10 @@ android {
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
+    buildFeatures {
+        buildConfig = true
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -28,6 +32,13 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+
+        // 腾讯云 SOE 评测密钥（请替换为你的实际密钥，或通过 --dart-define 传入）
+        // 在 Flutter 端使用: --dart-define=TENCENT_APP_ID=xxx
+        this.buildConfigField("int", "TENCENT_APP_ID", "0")
+        this.buildConfigField("String", "TENCENT_SECRET_ID", "\"\"")
+        this.buildConfigField("String", "TENCENT_SECRET_KEY", "\"\"")
+        this.buildConfigField("String", "TENCENT_TOKEN", "\"\"")
     }
 
     buildTypes {
@@ -35,10 +46,20 @@ android {
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.
             signingConfig = signingConfigs.getByName("debug")
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
 }
 
 flutter {
     source = "../.."
+}
+
+dependencies {
+    // 腾讯云 SOE 语音评测 SDK
+    implementation(fileTree("libs") { include("*.aar") })
+    // OkHttp (腾讯 SDK 内部依赖)
+    implementation("com.squareup.okhttp3:okhttp:4.2.2")
 }

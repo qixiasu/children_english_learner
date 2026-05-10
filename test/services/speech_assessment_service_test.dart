@@ -1,49 +1,88 @@
 // test/services/speech_assessment_service_test.dart
 import 'package:flutter_test/flutter_test.dart';
 import 'package:children_english_learner/services/speech_assessment_service.dart';
-import 'package:children_english_learner/services/azure_assessment_service.dart';
+import 'package:children_english_learner/services/local_assessment_service.dart';
+import 'package:children_english_learner/services/tencent_assessment_service.dart';
 
 void main() {
-  group('SpeechAssessmentService', () {
-    test('AssessmentServiceFactory creates Azure service', () {
-      final service = AssessmentServiceFactory.createService(ApiProvider.azure);
-      expect(service, isA<AzureAssessmentService>());
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  group('SpeechAssessmentService Interface', () {
+    test('LocalAssessmentService implements SpeechAssessmentService', () {
+      final service = LocalAssessmentService();
+      expect(service, isA<SpeechAssessmentService>());
     });
 
-    test('AssessmentServiceFactory throws for unimplemented providers', () {
-      expect(() => AssessmentServiceFactory.createService(ApiProvider.google),
-          throwsA(isA<UnimplementedError>()));
-      expect(() => AssessmentServiceFactory.createService(ApiProvider.iflytek),
-          throwsA(isA<UnimplementedError>()));
+    test('TencentAssessmentService implements SpeechAssessmentService', () {
+      final service = TencentAssessmentService();
+      expect(service, isA<SpeechAssessmentService>());
+    });
+
+    test('all services can be disposed without error', () async {
+      final services = [
+        LocalAssessmentService(),
+        TencentAssessmentService(),
+      ];
+
+      for (final service in services) {
+        await expectLater(service.dispose(), completes);
+      }
     });
   });
 
-  group('AzureAssessmentService', () {
-    late AzureAssessmentService service;
-
-    setUp(() {
-      service = AzureAssessmentService();
+  group('AssessmentServiceFactory', () {
+    test('creates LocalAssessmentService for ApiProvider.local', () {
+      final service = AssessmentServiceFactory.createService(ApiProvider.local);
+      expect(service, isA<LocalAssessmentService>());
     });
 
-    tearDown(() async {
-      await service.dispose();
+    test('creates TencentAssessmentService for ApiProvider.tencent', () {
+      final service = AssessmentServiceFactory.createService(ApiProvider.tencent);
+      expect(service, isA<TencentAssessmentService>());
     });
 
-    test('should create service with correct configuration', () {
-      expect(service, isNotNull);
+    test('throws UnimplementedError for ApiProvider.google', () {
+      expect(
+        () => AssessmentServiceFactory.createService(ApiProvider.google),
+        throwsA(isA<UnimplementedError>()),
+      );
     });
 
-    test('ApiProvider enum values are correct', () {
-      expect(ApiProvider.values.length, 5);
-      expect(ApiProvider.azure.name, 'azure');
-      expect(ApiProvider.google.name, 'google');
-      expect(ApiProvider.iflytek.name, 'iflytek');
-      expect(ApiProvider.local.name, 'local');
-      expect(ApiProvider.localWhisper.name, 'localWhisper');
+    test('throws UnimplementedError for ApiProvider.iflytek', () {
+      expect(
+        () => AssessmentServiceFactory.createService(ApiProvider.iflytek),
+        throwsA(isA<UnimplementedError>()),
+      );
     });
 
-    test('service implements SpeechAssessmentService interface', () {
-      expect(service, isA<SpeechAssessmentService>());
+    test('all created services return Future from assessPronunciation', () async {
+      final providers = [
+        ApiProvider.local,
+        ApiProvider.tencent,
+      ];
+
+      for (final provider in providers) {
+        final service = AssessmentServiceFactory.createService(provider);
+        final future = service.assessPronunciation(
+          referenceText: 'test',
+          audioFilePath: '/dev/null',
+        );
+        expect(future, isA<Future>());
+        await service.dispose();
+      }
+    });
+  });
+
+  group('ApiProvider enum', () {
+    test('has all expected values', () {
+      expect(ApiProvider.values, contains(ApiProvider.google));
+      expect(ApiProvider.values, contains(ApiProvider.iflytek));
+      expect(ApiProvider.values, contains(ApiProvider.local));
+      expect(ApiProvider.values, contains(ApiProvider.tencent));
+    });
+
+    test('has exactly 4 providers', () {
+      expect(ApiProvider.values.length, 4);
     });
   });
 }
