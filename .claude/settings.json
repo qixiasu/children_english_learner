@@ -1,0 +1,18 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "command": "dart format \"$FILE_PATH\"",
+        "description": "Auto-format Dart files after edit"
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Write",
+        "command": "node -e \"const f=process.argv[1];if(f&&(f.includes('.env')||f==='.env')){console.error('[Hook] BLOCKED: .env files should not be committed');console.error('[Hook] API keys are passed via --dart-define, see CLAUDE.md');process.exit(2)}\"",
+        "description": "Block .env file edits to prevent secret leaks"
+      }
+    ]
+  }
+}
