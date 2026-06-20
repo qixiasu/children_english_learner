@@ -57,6 +57,10 @@ dependencies:
   intl: ^0.18.0
   uuid: ^4.0.0
   permission_handler: ^11.0.0
+  # TTS
+  flutter_tts: ^4.0.2
+  # 加密
+  crypto: ^3.0.3
 
 dev_dependencies:
   flutter_test:

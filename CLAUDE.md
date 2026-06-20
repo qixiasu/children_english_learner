@@ -70,9 +70,11 @@ lib/
 │   ├── database_service.dart    # SQLite singleton (sqflite + FFI for desktop)
 │   ├── sentence_repository.dart  # Repository wrapping DatabaseService, auto-seeds from JSON
 │   ├── audio_service.dart       # Audio playback (just_audio) and recording
-│   ├── speech_assessment_service.dart  # Abstract interface + factory (Azure or local)
-│   ├── azure_assessment_service.dart   # Azure Speech API assessment
-│   └── local_assessment_service.dart   # Offline fallback assessment
+│   ├── speech_assessment_service.dart  # Abstract interface + factory
+│   ├── tencent_assessment_service.dart   # Tencent Cloud speech assessment
+│   ├── local_assessment_service.dart   # Offline fallback assessment
+│   ├── tts_service.dart        # TTS via flutter_tts (online synthesis)
+│   └── translation_service.dart  # Tencent Cloud translation API
 ├── screens/                     # 7 screen widgets (splash, home, learning, learning-plan, progress, badges, settings)
 ├── widgets/                     # Reusable UI components
 ├── navigation/
@@ -90,8 +92,9 @@ lib/
 - **Database**: SQLite via `sqflite` with `sqflite_common_ffi` for desktop. Singleton `DatabaseService` with schema migration. Tables: `sentences`, `user_progress`, `game_data`.
 - **Data seeding**: `SentenceRepository.initialize()` auto-imports from `assets/data/sentences.json` when database is empty.
 - **No code generation**: All models hand-write `fromJson`/`toJson`. No `freezed`, no `json_serializable`, no `build_runner`.
-- **Speech assessment**: Abstract interface + factory pattern. Falls back to encouraging local assessment when Azure fails.
+- **Speech assessment**: Abstract interface + factory pattern. Uses Tencent Cloud SOE API for pronunciation assessment.
 - **Navigation**: GoRouter with 7 routes, no nested navigation.
+- **TTS & Translation**: `TtsService` uses flutter_tts for online TTS. `TranslationService` calls Tencent Cloud TMT API for real-time English→Chinese translation. Both cached in memory only.
 
 ## Routes
 
@@ -117,10 +120,12 @@ This generates `assets/data/sentences.json`. See [scripts/README.md](scripts/REA
 
 ## API Keys
 
-Azure Speech API keys are passed via `--dart-define` at build time (not committed):
+Speech assessment and translation keys are passed via `--dart-define` at build time (not committed):
 ```
---dart-define=AZURE_SPEECH_KEY=xxx --dart-define=AZURE_SPEECH_REGION=eastasia
+--dart-define=TENCENT_APP_ID=xxx --dart-define=TENCENT_SECRET_ID=xxx --dart-define=TENCENT_SECRET_KEY=xxx --dart-define=TENCENT_TOKEN=xxx
 ```
+
+The app supports both local assessment (offline, no API key needed) and Tencent Cloud assessment (online, requires credentials above).
 
 ## Testing
 
