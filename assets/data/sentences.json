@@ -47,7 +47,6 @@
     {
       "id": "animals_001",
       "text": "tigers live in the home.",
-      "audio_path": "assets/audio/animals/qhs_e110ee79-55be-430c-8b00-0d8bfae80868.mp3",
       "category": "animals",
       "difficulty": 3,
       "keywords": [
@@ -58,7 +57,6 @@
     {
       "id": "animals_002",
       "text": "elephants live in the forest.",
-      "audio_path": "assets/audio/animals/qhs_15aae887-6f63-4de5-b2fe-351069362ff8.mp3",
       "category": "animals",
       "difficulty": 3,
       "keywords": [
@@ -69,7 +67,6 @@
     {
       "id": "animals_003",
       "text": "Why does the lion have sharp teeth?",
-      "audio_path": "assets/audio/animals/qhs_11dbe33f-7f2f-4bd0-bddf-049444fbc87e.mp3",
       "category": "animals",
       "difficulty": 3,
       "keywords": [
@@ -80,7 +77,6 @@
     {
       "id": "animals_004",
       "text": "Is that a fast dog?",
-      "audio_path": "assets/audio/animals/qhs_2cca7b6f-9f23-405c-a5f2-eae5be4c4e42.mp3",
       "category": "animals",
       "difficulty": 1,
       "keywords": [
@@ -91,7 +87,6 @@
     {
       "id": "animals_005",
       "text": "Look! The bird is singing over there.",
-      "audio_path": "assets/audio/animals/qhs_4619bc87-ecf5-4e13-992e-7335fb0f8c4e.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -102,7 +97,6 @@
     {
       "id": "animals_006",
       "text": "Look! The rabbit is running over there.",
-      "audio_path": "assets/audio/animals/qhs_1b1360da-3022-4fb8-b6b2-bd46fa17cbae.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -113,7 +107,6 @@
     {
       "id": "animals_007",
       "text": "Why does the dog have sharp teeth?",
-      "audio_path": "assets/audio/animals/qhs_800852e5-9ac9-44cf-86c0-9b29d2b363f2.mp3",
       "category": "animals",
       "difficulty": 3,
       "keywords": [
@@ -124,7 +117,6 @@
     {
       "id": "animals_008",
       "text": "Why does the elephant have sharp teeth?",
-      "audio_path": "assets/audio/animals/qhs_e99ac471-606b-4521-a978-2841b03b4c69.mp3",
       "category": "animals",
       "difficulty": 3,
       "keywords": [
@@ -135,7 +127,6 @@
     {
       "id": "animals_009",
       "text": "Is that a slow bird?",
-      "audio_path": "assets/audio/animals/qhs_a84a84a3-bb6e-4caf-9f98-03c31c0b756b.mp3",
       "category": "animals",
       "difficulty": 1,
       "keywords": [
@@ -146,7 +137,6 @@
     {
       "id": "animals_010",
       "text": "The bird has a short tail.",
-      "audio_path": "assets/audio/animals/qhs_60fb20c2-6c96-46bd-abb0-596a584502ca.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -157,7 +147,6 @@
     {
       "id": "animals_011",
       "text": "Look! The lion is running over there.",
-      "audio_path": "assets/audio/animals/qhs_7f9d123e-8cb3-494e-b589-d4497d208358.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -168,7 +157,6 @@
     {
       "id": "animals_012",
       "text": "I can see a cat.",
-      "audio_path": "assets/audio/animals/qhs_eee44c65-1574-4a59-acf6-5f7c8f7bc81b.mp3",
       "category": "animals",
       "difficulty": 1,
       "keywords": [
@@ -179,7 +167,6 @@
     {
       "id": "animals_013",
       "text": "The rabbit has a short tail.",
-      "audio_path": "assets/audio/animals/qhs_044d71ce-e9b0-4570-8a76-c57e27367711.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -190,7 +177,6 @@
     {
       "id": "animals_014",
       "text": "The slow bird is climbing.",
-      "audio_path": "assets/audio/animals/qhs_70f916c4-3816-4271-af0a-62b4984ec8a0.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -201,7 +187,6 @@
     {
       "id": "animals_015",
       "text": "cats like to eat fish.",
-      "audio_path": "assets/audio/animals/qhs_a080ca54-75a7-4931-a889-c21a341e52ac.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -212,7 +197,6 @@
     {
       "id": "animals_016",
       "text": "Is that a funny giraffe?",
-      "audio_path": "assets/audio/animals/qhs_7bc948b8-cc40-483f-af9e-a0ea0c676875.mp3",
       "category": "animals",
       "difficulty": 1,
       "keywords": [
@@ -223,7 +207,6 @@
     {
       "id": "animals_017",
       "text": "giraffes live in the forest.",
-      "audio_path": "assets/audio/animals/qhs_b5ee6c2d-7bcd-4d4f-b8ca-26e37f4c55e0.mp3",
       "category": "animals",
       "difficulty": 3,
       "keywords": [
@@ -234,7 +217,6 @@
     {
       "id": "animals_018",
       "text": "Look! The giraffe is jumping over there.",
-      "audio_path": "assets/audio/animals/qhs_df8b5c03-f240-413d-af05-5bc8b7265909.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -245,7 +227,6 @@
     {
       "id": "animals_019",
       "text": "I can see a tiger.",
-      "audio_path": "assets/audio/animals/qhs_d3abbed6-faa2-4708-a946-f787526781c8.mp3",
       "category": "animals",
       "difficulty": 1,
       "keywords": [
@@ -256,7 +237,6 @@
     {
       "id": "animals_020",
       "text": "elephants like to eat cake.",
-      "audio_path": "assets/audio/animals/qhs_907ab044-2edb-4e74-9603-db16f179d910.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -267,7 +247,6 @@
     {
       "id": "animals_021",
       "text": "I can see a panda.",
-      "audio_path": "assets/audio/animals/qhs_4e7dab30-8bf2-4178-95a6-5c3588440608.mp3",
       "category": "animals",
       "difficulty": 1,
       "keywords": [
@@ -278,7 +257,6 @@
     {
       "id": "animals_022",
       "text": "The slow monkey is running.",
-      "audio_path": "assets/audio/animals/qhs_ff2f6ef0-3812-445e-9a2d-05a8bfe9c951.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -289,7 +267,6 @@
     {
       "id": "animals_023",
       "text": "The strong elephant is climbing.",
-      "audio_path": "assets/audio/animals/qhs_8dbc4b05-355a-45cc-ab8c-7a181ecfac83.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -300,7 +277,6 @@
     {
       "id": "animals_024",
       "text": "Look! The lion is eating over there.",
-      "audio_path": "assets/audio/animals/qhs_271fd0d8-8ede-4d47-9af0-ec7a8c3bb90a.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -311,7 +287,6 @@
     {
       "id": "animals_025",
       "text": "Look! The bird is jumping over there.",
-      "audio_path": "assets/audio/animals/qhs_47669eae-474a-4792-ae30-127482b7b21f.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -322,7 +297,6 @@
     {
       "id": "animals_026",
       "text": "Look! The tiger is running over there.",
-      "audio_path": "assets/audio/animals/qhs_e7226c42-4e7d-4200-bcbd-2dcc3247d801.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -333,7 +307,6 @@
     {
       "id": "animals_027",
       "text": "pandas live in the forest.",
-      "audio_path": "assets/audio/animals/qhs_8e073636-7a67-48f8-87c2-94ca5057cd9e.mp3",
       "category": "animals",
       "difficulty": 3,
       "keywords": [
@@ -344,7 +317,6 @@
     {
       "id": "animals_028",
       "text": "Why does the cat have short tail?",
-      "audio_path": "assets/audio/animals/qhs_caf73cd5-666a-4e6b-8ca8-86f0f71476e4.mp3",
       "category": "animals",
       "difficulty": 3,
       "keywords": [
@@ -355,7 +327,6 @@
     {
       "id": "animals_029",
       "text": "Why does the dog have big ears?",
-      "audio_path": "assets/audio/animals/qhs_19ee9773-095f-4dc2-8ae1-33197ad47ca0.mp3",
       "category": "animals",
       "difficulty": 3,
       "keywords": [
@@ -366,7 +337,6 @@
     {
       "id": "animals_030",
       "text": "The big giraffe is eating.",
-      "audio_path": "assets/audio/animals/qhs_51214bbe-cd87-4892-9177-7d4651cbd4c5.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -377,7 +347,6 @@
     {
       "id": "animals_031",
       "text": "Is that a small giraffe?",
-      "audio_path": "assets/audio/animals/qhs_df8e0a5b-c807-4c00-a081-38deb8171a00.mp3",
       "category": "animals",
       "difficulty": 1,
       "keywords": [
@@ -388,7 +357,6 @@
     {
       "id": "animals_032",
       "text": "The happy monkey is singing.",
-      "audio_path": "assets/audio/animals/qhs_76b19035-0efd-40e2-ae8a-44dda169c569.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -399,7 +367,6 @@
     {
       "id": "animals_033",
       "text": "Why does the dog have short tail?",
-      "audio_path": "assets/audio/animals/qhs_a3f9ec06-9e27-48fc-a633-0679dbe196f6.mp3",
       "category": "animals",
       "difficulty": 3,
       "keywords": [
@@ -410,7 +377,6 @@
     {
       "id": "animals_034",
       "text": "giraffes live in the home.",
-      "audio_path": "assets/audio/animals/qhs_c8b60436-3b15-4444-ba31-524269889747.mp3",
       "category": "animals",
       "difficulty": 3,
       "keywords": [
@@ -421,7 +387,6 @@
     {
       "id": "animals_035",
       "text": "The slow elephant is climbing.",
-      "audio_path": "assets/audio/animals/qhs_45a1b2af-2d7f-4a74-8725-e08bdfb6af6b.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -432,7 +397,6 @@
     {
       "id": "animals_036",
       "text": "Is that a fast rabbit?",
-      "audio_path": "assets/audio/animals/qhs_5678d730-11d7-4260-ace0-e9f0932dd80c.mp3",
       "category": "animals",
       "difficulty": 1,
       "keywords": [
@@ -443,7 +407,6 @@
     {
       "id": "animals_037",
       "text": "The giraffe has a sharp teeth.",
-      "audio_path": "assets/audio/animals/qhs_1b44e4ef-bbe1-424b-8892-f73f8d2ff436.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -454,7 +417,6 @@
     {
       "id": "animals_038",
       "text": "The happy elephant is sleeping.",
-      "audio_path": "assets/audio/animals/qhs_6878b47c-c767-4a7a-a0fa-759d80e62cbf.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -465,7 +427,6 @@
     {
       "id": "animals_039",
       "text": "Look! The dog is eating over there.",
-      "audio_path": "assets/audio/animals/qhs_447e8b72-b056-4584-993f-5351e6ec109b.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -476,7 +437,6 @@
     {
       "id": "animals_040",
       "text": "The elephant has a big ears.",
-      "audio_path": "assets/audio/animals/qhs_f75bfea2-9f33-4eb2-b7f3-0d7edba45123.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -487,7 +447,6 @@
     {
       "id": "animals_041",
       "text": "Look! The tiger is eating over there.",
-      "audio_path": "assets/audio/animals/qhs_7e95c1d6-fff6-4130-9e41-ae0ba172eaed.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -498,7 +457,6 @@
     {
       "id": "animals_042",
       "text": "dogs like to eat bread.",
-      "audio_path": "assets/audio/animals/qhs_bff4145f-6219-455b-b715-fc652575f74a.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -509,7 +467,6 @@
     {
       "id": "animals_043",
       "text": "The cat has a short tail.",
-      "audio_path": "assets/audio/animals/qhs_1dc8f38f-eb78-46d5-88db-dde916a9a914.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -520,7 +477,6 @@
     {
       "id": "animals_044",
       "text": "The big monkey is sleeping.",
-      "audio_path": "assets/audio/animals/qhs_8651ed40-4722-4607-ac0f-ca0a4ac52dbe.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -531,7 +487,6 @@
     {
       "id": "animals_045",
       "text": "Why does the elephant have short tail?",
-      "audio_path": "assets/audio/animals/qhs_ed284b08-45af-4e92-bcf9-c8a2427271c1.mp3",
       "category": "animals",
       "difficulty": 3,
       "keywords": [
@@ -542,7 +497,6 @@
     {
       "id": "animals_046",
       "text": "Look! The elephant is running over there.",
-      "audio_path": "assets/audio/animals/qhs_5f780b3b-db4e-449a-ac63-c89b302caecb.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -553,7 +507,6 @@
     {
       "id": "animals_047",
       "text": "lions like to eat milk.",
-      "audio_path": "assets/audio/animals/qhs_264e0da4-3add-4eab-a35a-5397af6058c0.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -564,7 +517,6 @@
     {
       "id": "animals_048",
       "text": "elephants like to eat rice.",
-      "audio_path": "assets/audio/animals/qhs_d112b4f8-5a35-4995-ac14-c863dc422896.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -575,7 +527,6 @@
     {
       "id": "animals_049",
       "text": "dogs like to eat cake.",
-      "audio_path": "assets/audio/animals/qhs_16658bd5-1514-4ec1-b5a7-985055959eb8.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -586,7 +537,6 @@
     {
       "id": "animals_050",
       "text": "rabbits like to eat milk.",
-      "audio_path": "assets/audio/animals/qhs_ed57c2ce-78b0-43d9-9837-d422eb3db44d.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -597,7 +547,6 @@
     {
       "id": "animals_051",
       "text": "The small tiger is singing.",
-      "audio_path": "assets/audio/animals/qhs_97440987-50be-4792-8fd5-77d6f13408bf.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -608,7 +557,6 @@
     {
       "id": "animals_052",
       "text": "The lion has a sharp teeth.",
-      "audio_path": "assets/audio/animals/qhs_9aed5309-715e-4341-98e7-30cefad9e89b.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -619,7 +567,6 @@
     {
       "id": "animals_053",
       "text": "Why does the panda have sharp teeth?",
-      "audio_path": "assets/audio/animals/qhs_849d1547-db16-41ad-a538-26f1d4055473.mp3",
       "category": "animals",
       "difficulty": 3,
       "keywords": [
@@ -630,7 +577,6 @@
     {
       "id": "animals_054",
       "text": "I can see a monkey.",
-      "audio_path": "assets/audio/animals/qhs_9d2ce894-0a8b-4a85-82a5-d134ea933891.mp3",
       "category": "animals",
       "difficulty": 1,
       "keywords": [
@@ -641,7 +587,6 @@
     {
       "id": "animals_055",
       "text": "The cat has a sharp teeth.",
-      "audio_path": "assets/audio/animals/qhs_b4670a6e-58a8-4a85-9e74-d80e37a71a6a.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -652,7 +597,6 @@
     {
       "id": "animals_056",
       "text": "tigers live in the park.",
-      "audio_path": "assets/audio/animals/qhs_84df37d7-9381-4ad9-a320-0e5c8a8aa248.mp3",
       "category": "animals",
       "difficulty": 3,
       "keywords": [
@@ -663,7 +607,6 @@
     {
       "id": "animals_057",
       "text": "giraffes like to eat bread.",
-      "audio_path": "assets/audio/animals/qhs_04e30d16-6129-4717-9b81-caaf9450070c.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -674,7 +617,6 @@
     {
       "id": "animals_058",
       "text": "Why does the giraffe have sharp teeth?",
-      "audio_path": "assets/audio/animals/qhs_c046389c-6a1f-410e-877c-86c8bc3c2eaf.mp3",
       "category": "animals",
       "difficulty": 3,
       "keywords": [
@@ -685,7 +627,6 @@
     {
       "id": "animals_059",
       "text": "giraffes live in the farm.",
-      "audio_path": "assets/audio/animals/qhs_548d9bdd-98cc-4365-82eb-c55a62d2d8cc.mp3",
       "category": "animals",
       "difficulty": 3,
       "keywords": [
@@ -696,7 +637,6 @@
     {
       "id": "animals_060",
       "text": "I can see a dog.",
-      "audio_path": "assets/audio/animals/qhs_ea5203aa-9e05-4175-956b-6c74509ea1f0.mp3",
       "category": "animals",
       "difficulty": 1,
       "keywords": [
@@ -707,7 +647,6 @@
     {
       "id": "animals_061",
       "text": "Why does the rabbit have short tail?",
-      "audio_path": "assets/audio/animals/qhs_609412d6-730c-402f-86d2-4dde20661012.mp3",
       "category": "animals",
       "difficulty": 3,
       "keywords": [
@@ -718,7 +657,6 @@
     {
       "id": "animals_062",
       "text": "The fast tiger is running.",
-      "audio_path": "assets/audio/animals/qhs_010b190b-51b3-4028-9fb1-24b9b8cddeac.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -729,7 +667,6 @@
     {
       "id": "animals_063",
       "text": "The strong elephant is flying.",
-      "audio_path": "assets/audio/animals/qhs_bd546d3c-1812-4870-8b9a-ac7305e490eb.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -740,7 +677,6 @@
     {
       "id": "animals_064",
       "text": "Why does the tiger have sharp teeth?",
-      "audio_path": "assets/audio/animals/qhs_afc3b4c5-b44a-4670-ac53-cd44c0c749ce.mp3",
       "category": "animals",
       "difficulty": 3,
       "keywords": [
@@ -751,7 +687,6 @@
     {
       "id": "animals_065",
       "text": "Why does the bird have big ears?",
-      "audio_path": "assets/audio/animals/qhs_a975b53d-8669-48c2-aa60-c56b8a13cd0c.mp3",
       "category": "animals",
       "difficulty": 3,
       "keywords": [
@@ -762,7 +697,6 @@
     {
       "id": "animals_066",
       "text": "giraffes like to eat rice.",
-      "audio_path": "assets/audio/animals/qhs_9ad55e8f-2e50-4efc-a71f-7c0f12ab02ff.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -773,7 +707,6 @@
     {
       "id": "animals_067",
       "text": "I can see a giraffe.",
-      "audio_path": "assets/audio/animals/qhs_7d7fc63e-57c7-498c-9aaa-0abed7df5860.mp3",
       "category": "animals",
       "difficulty": 1,
       "keywords": [
@@ -784,7 +717,6 @@
     {
       "id": "animals_068",
       "text": "elephants live in the zoo.",
-      "audio_path": "assets/audio/animals/qhs_4e1cdf4a-00b4-4787-a5c0-58454f05e8fa.mp3",
       "category": "animals",
       "difficulty": 3,
       "keywords": [
@@ -795,7 +727,6 @@
     {
       "id": "animals_069",
       "text": "dogs live in the forest.",
-      "audio_path": "assets/audio/animals/qhs_7f3387bc-8f12-472a-ac76-3c838280acd3.mp3",
       "category": "animals",
       "difficulty": 3,
       "keywords": [
@@ -806,7 +737,6 @@
     {
       "id": "animals_070",
       "text": "Is that a funny bird?",
-      "audio_path": "assets/audio/animals/qhs_7a8c252e-4df4-485a-adea-f97f6c9c5fb5.mp3",
       "category": "animals",
       "difficulty": 1,
       "keywords": [
@@ -817,7 +747,6 @@
     {
       "id": "animals_071",
       "text": "birds live in the home.",
-      "audio_path": "assets/audio/animals/qhs_1059cee1-975e-4fdb-ab1f-e3282fe73c05.mp3",
       "category": "animals",
       "difficulty": 3,
       "keywords": [
@@ -828,7 +757,6 @@
     {
       "id": "animals_072",
       "text": "Is that a strong monkey?",
-      "audio_path": "assets/audio/animals/qhs_f870bdeb-d236-466d-8d86-d1dfb3dc1fae.mp3",
       "category": "animals",
       "difficulty": 1,
       "keywords": [
@@ -839,7 +767,6 @@
     {
       "id": "animals_073",
       "text": "Look! The bird is flying over there.",
-      "audio_path": "assets/audio/animals/qhs_2904a0c6-a9c0-4466-a1d6-c22d4c3cde8b.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -850,7 +777,6 @@
     {
       "id": "animals_074",
       "text": "I can see a bird.",
-      "audio_path": "assets/audio/animals/qhs_26c18cd2-476e-4894-a104-5b9055ac15bd.mp3",
       "category": "animals",
       "difficulty": 1,
       "keywords": [
@@ -861,7 +787,6 @@
     {
       "id": "animals_075",
       "text": "The hungry elephant is climbing.",
-      "audio_path": "assets/audio/animals/qhs_31035659-f430-4418-8df9-95e445791ad1.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -872,7 +797,6 @@
     {
       "id": "animals_076",
       "text": "Look! The tiger is climbing over there.",
-      "audio_path": "assets/audio/animals/qhs_4d3615c6-68fa-419b-a4dd-373246dfc119.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -883,7 +807,6 @@
     {
       "id": "animals_077",
       "text": "The happy lion is flying.",
-      "audio_path": "assets/audio/animals/qhs_ebd5cfd4-61a3-4db0-b116-e336cf6382d6.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -894,7 +817,6 @@
     {
       "id": "animals_078",
       "text": "pandas like to eat rice.",
-      "audio_path": "assets/audio/animals/qhs_b1a45e0a-c12a-4429-9d25-f9a70a985a38.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -905,7 +827,6 @@
     {
       "id": "animals_079",
       "text": "Why does the tiger have short tail?",
-      "audio_path": "assets/audio/animals/qhs_18769160-421b-4efb-8953-bf2fa4ef3c66.mp3",
       "category": "animals",
       "difficulty": 3,
       "keywords": [
@@ -916,7 +837,6 @@
     {
       "id": "animals_080",
       "text": "birds live in the farm.",
-      "audio_path": "assets/audio/animals/qhs_d743b69b-369f-410e-bad8-231280e79571.mp3",
       "category": "animals",
       "difficulty": 3,
       "keywords": [
@@ -927,7 +847,6 @@
     {
       "id": "animals_081",
       "text": "Why does the bird have long nose?",
-      "audio_path": "assets/audio/animals/qhs_162819da-ced9-4b99-9bdc-7fb3c08143e5.mp3",
       "category": "animals",
       "difficulty": 3,
       "keywords": [
@@ -938,7 +857,6 @@
     {
       "id": "animals_082",
       "text": "The tiger has a short tail.",
-      "audio_path": "assets/audio/animals/qhs_078b4c62-2018-4d05-9ab9-73846d95f453.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -949,7 +867,6 @@
     {
       "id": "animals_083",
       "text": "Look! The lion is climbing over there.",
-      "audio_path": "assets/audio/animals/qhs_c63af815-54b8-4c85-bb7f-6ea66c7bb41f.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -960,7 +877,6 @@
     {
       "id": "animals_084",
       "text": "The hungry rabbit is flying.",
-      "audio_path": "assets/audio/animals/qhs_d15da56a-730d-4604-a239-947a974bf93c.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -971,7 +887,6 @@
     {
       "id": "animals_085",
       "text": "rabbits live in the home.",
-      "audio_path": "assets/audio/animals/qhs_69b73564-fb4b-4fa8-824c-7f93a47b6bfb.mp3",
       "category": "animals",
       "difficulty": 3,
       "keywords": [
@@ -982,7 +897,6 @@
     {
       "id": "animals_086",
       "text": "The strong elephant is jumping.",
-      "audio_path": "assets/audio/animals/qhs_e4fe4c85-7bd5-4247-8644-ca9972993c67.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -993,7 +907,6 @@
     {
       "id": "animals_087",
       "text": "elephants live in the school.",
-      "audio_path": "assets/audio/animals/qhs_eb781042-f046-40c8-bbeb-b8e150daac24.mp3",
       "category": "animals",
       "difficulty": 3,
       "keywords": [
@@ -1004,7 +917,6 @@
     {
       "id": "animals_088",
       "text": "I can see a elephant.",
-      "audio_path": "assets/audio/animals/qhs_b8c4ca2a-381e-4653-a282-4f847c2dc3dc.mp3",
       "category": "animals",
       "difficulty": 1,
       "keywords": [
@@ -1015,7 +927,6 @@
     {
       "id": "animals_089",
       "text": "The tiger has a sharp teeth.",
-      "audio_path": "assets/audio/animals/qhs_424e2442-35d6-4c22-996b-d2929c63f365.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -1026,7 +937,6 @@
     {
       "id": "animals_090",
       "text": "pandas like to eat bread.",
-      "audio_path": "assets/audio/animals/qhs_1eb8f40e-56f5-4e36-ab27-ff4d4956b082.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -1037,7 +947,6 @@
     {
       "id": "animals_091",
       "text": "The strong rabbit is sleeping.",
-      "audio_path": "assets/audio/animals/qhs_e162be91-a637-4de8-afda-9e257b51f0d2.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -1048,7 +957,6 @@
     {
       "id": "animals_092",
       "text": "I can see a rabbit.",
-      "audio_path": "assets/audio/animals/qhs_6b5298cb-9e55-444d-8820-a5ef2840e632.mp3",
       "category": "animals",
       "difficulty": 1,
       "keywords": [
@@ -1059,7 +967,6 @@
     {
       "id": "animals_093",
       "text": "The funny cat is singing.",
-      "audio_path": "assets/audio/animals/qhs_bf3ad5bb-4f3f-4521-9a90-877a76fa1b86.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -1070,7 +977,6 @@
     {
       "id": "animals_094",
       "text": "Why does the cat have big ears?",
-      "audio_path": "assets/audio/animals/qhs_4b7fa5f1-b2a8-42f2-9916-3d27c71ef7d0.mp3",
       "category": "animals",
       "difficulty": 3,
       "keywords": [
@@ -1081,7 +987,6 @@
     {
       "id": "animals_095",
       "text": "The cat has a long nose.",
-      "audio_path": "assets/audio/animals/qhs_030d1948-3d5f-4fab-93ac-089aad94ac65.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -1092,7 +997,6 @@
     {
       "id": "animals_096",
       "text": "The hungry panda is running.",
-      "audio_path": "assets/audio/animals/qhs_9fde729e-f97e-4a72-80e1-2e6ddc17950c.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -1103,7 +1007,6 @@
     {
       "id": "animals_097",
       "text": "The big cat is climbing.",
-      "audio_path": "assets/audio/animals/qhs_64fd1f9c-f925-44c2-974c-7c746e2f2671.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -1114,7 +1017,6 @@
     {
       "id": "animals_098",
       "text": "The slow giraffe is running.",
-      "audio_path": "assets/audio/animals/qhs_82d76e2b-68f0-4ba0-a54e-ed43daa3c9ad.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -1125,7 +1027,6 @@
     {
       "id": "animals_099",
       "text": "The big tiger is sleeping.",
-      "audio_path": "assets/audio/animals/qhs_7083cb0c-96b8-4a05-a613-dd536b54cd67.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -1136,7 +1037,6 @@
     {
       "id": "animals_100",
       "text": "The bird has a sharp teeth.",
-      "audio_path": "assets/audio/animals/qhs_764841b5-4cbf-4ad3-b86a-1fece6b315e3.mp3",
       "category": "animals",
       "difficulty": 2,
       "keywords": [
@@ -1147,7 +1047,6 @@
     {
       "id": "family_101",
       "text": "Time to play now.",
-      "audio_path": "assets/audio/family/qhs_adf8e461-2dbc-42da-8954-80b17bb27f76.mp3",
       "category": "family",
       "difficulty": 1,
       "keywords": [
@@ -1158,7 +1057,6 @@
     {
       "id": "family_102",
       "text": "My sister is in the garden.",
-      "audio_path": "assets/audio/family/qhs_3a123d3f-8715-464e-8f45-6756b83cb109.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -1169,7 +1067,6 @@
     {
       "id": "family_103",
       "text": "I help my grandma to clean.",
-      "audio_path": "assets/audio/family/qhs_870b182b-26c4-43b6-a262-55d5b5cd3a04.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -1180,7 +1077,6 @@
     {
       "id": "family_104",
       "text": "I help my brother to play.",
-      "audio_path": "assets/audio/family/qhs_be19f92e-a87d-4579-b892-75b1abf32e33.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -1191,7 +1087,6 @@
     {
       "id": "family_105",
       "text": "Time to brush now.",
-      "audio_path": "assets/audio/family/qhs_136c72c2-6807-4dd6-9ba9-7d3e02c31c8c.mp3",
       "category": "family",
       "difficulty": 1,
       "keywords": [
@@ -1202,7 +1097,6 @@
     {
       "id": "family_106",
       "text": "We wash together in the kitchen.",
-      "audio_path": "assets/audio/family/qhs_09649afd-9015-48eb-9ee9-5b363907a960.mp3",
       "category": "family",
       "difficulty": 3,
       "keywords": [
@@ -1213,7 +1107,6 @@
     {
       "id": "family_107",
       "text": "I help my dad to sleep.",
-      "audio_path": "assets/audio/family/qhs_5b7d1df8-3bfa-4ada-a049-4989d6ac63a7.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -1224,7 +1117,6 @@
     {
       "id": "family_108",
       "text": "Where is my cup?",
-      "audio_path": "assets/audio/family/qhs_0feb7daf-9528-421d-a539-a2f8b6f43ace.mp3",
       "category": "family",
       "difficulty": 1,
       "keywords": [
@@ -1235,7 +1127,6 @@
     {
       "id": "family_109",
       "text": "My brother is in the living room.",
-      "audio_path": "assets/audio/family/qhs_ebe1ee75-73b9-422c-891e-0081c2f20427.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -1246,7 +1137,6 @@
     {
       "id": "family_110",
       "text": "Please sleep your bed.",
-      "audio_path": "assets/audio/family/qhs_7ce467bd-466f-4b98-9e6a-c9145068deaa.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -1257,7 +1147,6 @@
     {
       "id": "family_111",
       "text": "Please wash your bed.",
-      "audio_path": "assets/audio/family/qhs_a8bc5a76-a01e-4108-aa37-d92ef991b689.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -1268,7 +1157,6 @@
     {
       "id": "family_112",
       "text": "We clean together in the bedroom.",
-      "audio_path": "assets/audio/family/qhs_d682b14f-7765-432d-b482-112dc266708c.mp3",
       "category": "family",
       "difficulty": 3,
       "keywords": [
@@ -1279,7 +1167,6 @@
     {
       "id": "family_113",
       "text": "My dad is in the garden.",
-      "audio_path": "assets/audio/family/qhs_250a0cd3-e325-493f-9173-d653e275a111.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -1290,7 +1177,6 @@
     {
       "id": "family_114",
       "text": "Please brush your chair.",
-      "audio_path": "assets/audio/family/qhs_81e8bc33-db9d-4d05-af9b-fef460c9f545.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -1301,7 +1187,6 @@
     {
       "id": "family_115",
       "text": "Where is my bed?",
-      "audio_path": "assets/audio/family/qhs_e88d6b2a-2175-4a2c-ad83-e943af0a4f42.mp3",
       "category": "family",
       "difficulty": 1,
       "keywords": [
@@ -1312,7 +1197,6 @@
     {
       "id": "family_116",
       "text": "Where is my toy?",
-      "audio_path": "assets/audio/family/qhs_b60d2bf0-3c33-4fc9-b01a-bee9f71b4fdb.mp3",
       "category": "family",
       "difficulty": 1,
       "keywords": [
@@ -1323,7 +1207,6 @@
     {
       "id": "family_117",
       "text": "Please clean your book.",
-      "audio_path": "assets/audio/family/qhs_0a48435c-6522-446d-9e91-a7604c5e319f.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -1334,7 +1217,6 @@
     {
       "id": "family_118",
       "text": "Where is my book?",
-      "audio_path": "assets/audio/family/qhs_ffd3ad85-8697-49f6-b3c6-bf0eee5a3dd5.mp3",
       "category": "family",
       "difficulty": 1,
       "keywords": [
@@ -1345,7 +1227,6 @@
     {
       "id": "family_119",
       "text": "Please sleep your clothes.",
-      "audio_path": "assets/audio/family/qhs_106395f1-0bea-4ea8-a81e-b4c5159fcbd4.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -1356,7 +1237,6 @@
     {
       "id": "family_120",
       "text": "My dad is in the bedroom.",
-      "audio_path": "assets/audio/family/qhs_f8ba4b74-4873-4f7e-9823-45c878f5bc03.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -1367,7 +1247,6 @@
     {
       "id": "family_121",
       "text": "We brush together in the garden.",
-      "audio_path": "assets/audio/family/qhs_cda37ce4-3b2e-47a2-ad7c-0d0bee70f216.mp3",
       "category": "family",
       "difficulty": 3,
       "keywords": [
@@ -1378,7 +1257,6 @@
     {
       "id": "family_122",
       "text": "Where is my chair?",
-      "audio_path": "assets/audio/family/qhs_13e9d9ed-4f0e-4dc2-877a-ae91ce113b5d.mp3",
       "category": "family",
       "difficulty": 1,
       "keywords": [
@@ -1389,7 +1267,6 @@
     {
       "id": "family_123",
       "text": "My sister is in the bathroom.",
-      "audio_path": "assets/audio/family/qhs_4d92cc9a-2fa1-42d3-a12a-f53dc054f35d.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -1400,7 +1277,6 @@
     {
       "id": "family_124",
       "text": "My grandpa is in the bedroom.",
-      "audio_path": "assets/audio/family/qhs_ece1c5c7-fc91-459b-b357-cdb863400e21.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -1411,7 +1287,6 @@
     {
       "id": "family_125",
       "text": "I help my dad to clean.",
-      "audio_path": "assets/audio/family/qhs_626e3efa-7133-4631-b4d2-62efae36d4a9.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -1422,7 +1297,6 @@
     {
       "id": "family_126",
       "text": "I help my sister to wash.",
-      "audio_path": "assets/audio/family/qhs_c9323687-6e52-4fe6-b525-c378a1e0130b.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -1433,7 +1307,6 @@
     {
       "id": "family_127",
       "text": "My sister is in the kitchen.",
-      "audio_path": "assets/audio/family/qhs_d50990d8-3321-43e9-a51f-374f8de9b192.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -1444,7 +1317,6 @@
     {
       "id": "family_128",
       "text": "We clean together in the garden.",
-      "audio_path": "assets/audio/family/qhs_5b8bc852-abbe-4e34-a415-336dd7c2b37c.mp3",
       "category": "family",
       "difficulty": 3,
       "keywords": [
@@ -1455,7 +1327,6 @@
     {
       "id": "family_129",
       "text": "I help my mum to wash.",
-      "audio_path": "assets/audio/family/qhs_ef8df9ad-68ab-41d5-9cdd-1771cb95fd58.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -1466,7 +1337,6 @@
     {
       "id": "family_130",
       "text": "We sleep together in the bathroom.",
-      "audio_path": "assets/audio/family/qhs_264ea703-30b2-457b-81dc-e1aebaab43e5.mp3",
       "category": "family",
       "difficulty": 3,
       "keywords": [
@@ -1477,7 +1347,6 @@
     {
       "id": "family_131",
       "text": "My brother is in the bedroom.",
-      "audio_path": "assets/audio/family/qhs_54d080d1-0962-48f4-8da0-cdb0eee7def6.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -1488,7 +1357,6 @@
     {
       "id": "family_132",
       "text": "My dad is in the kitchen.",
-      "audio_path": "assets/audio/family/qhs_0c2b62d6-df31-4818-813d-495025080354.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -1499,7 +1367,6 @@
     {
       "id": "family_133",
       "text": "My mum is in the bedroom.",
-      "audio_path": "assets/audio/family/qhs_9e60420e-761a-4c51-b1fd-aa4bb0b895bd.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -1510,7 +1377,6 @@
     {
       "id": "family_134",
       "text": "I help my sister to clean.",
-      "audio_path": "assets/audio/family/qhs_84b04e7d-c063-40e5-8891-3cd8fd5854d1.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -1521,7 +1387,6 @@
     {
       "id": "family_135",
       "text": "Please sleep your toy.",
-      "audio_path": "assets/audio/family/qhs_7e850892-f6c7-4bd4-8edc-2e3f8d298f32.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -1532,7 +1397,6 @@
     {
       "id": "family_136",
       "text": "My mum is in the kitchen.",
-      "audio_path": "assets/audio/family/qhs_1fcb6c2f-1e5d-490e-a0d2-4a7271b6f326.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -1543,7 +1407,6 @@
     {
       "id": "family_137",
       "text": "I help my dad to wash.",
-      "audio_path": "assets/audio/family/qhs_4a186f98-b2a0-41cf-8038-c1f1496b26f5.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -1554,7 +1417,6 @@
     {
       "id": "family_138",
       "text": "Please wash your chair.",
-      "audio_path": "assets/audio/family/qhs_6ffcb8ec-1b0f-4cf7-9768-527120175dbc.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -1565,7 +1427,6 @@
     {
       "id": "family_139",
       "text": "My brother is in the kitchen.",
-      "audio_path": "assets/audio/family/qhs_d63a5276-42c8-44a9-9a2f-7808bc9be739.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -1576,7 +1437,6 @@
     {
       "id": "family_140",
       "text": "My grandma is in the bedroom.",
-      "audio_path": "assets/audio/family/qhs_42eb9af0-9922-4d7f-8323-56a7ba58be07.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -1587,7 +1447,6 @@
     {
       "id": "family_141",
       "text": "Where is my clothes?",
-      "audio_path": "assets/audio/family/qhs_e708874c-623d-4801-9430-51c9adeec872.mp3",
       "category": "family",
       "difficulty": 1,
       "keywords": [
@@ -1598,7 +1457,6 @@
     {
       "id": "family_142",
       "text": "We sleep together in the kitchen.",
-      "audio_path": "assets/audio/family/qhs_1408c458-a7ed-44ca-ab9f-bf6ba8114a22.mp3",
       "category": "family",
       "difficulty": 3,
       "keywords": [
@@ -1609,7 +1467,6 @@
     {
       "id": "family_143",
       "text": "We wash together in the bedroom.",
-      "audio_path": "assets/audio/family/qhs_383d2c58-8797-4906-b32b-6a030f809031.mp3",
       "category": "family",
       "difficulty": 3,
       "keywords": [
@@ -1620,7 +1477,6 @@
     {
       "id": "family_144",
       "text": "Time to clean now.",
-      "audio_path": "assets/audio/family/qhs_3ac7720f-b69d-42b7-9888-2fa0b51a912e.mp3",
       "category": "family",
       "difficulty": 1,
       "keywords": [
@@ -1631,7 +1487,6 @@
     {
       "id": "family_145",
       "text": "Please wash your book.",
-      "audio_path": "assets/audio/family/qhs_c4a31920-c331-444a-8aa6-3b018b8f931a.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -1642,7 +1497,6 @@
     {
       "id": "family_146",
       "text": "I help my brother to wash.",
-      "audio_path": "assets/audio/family/qhs_0850194c-a6fb-46f2-b0b5-172804d0153e.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -1653,7 +1507,6 @@
     {
       "id": "family_147",
       "text": "We read together in the living room.",
-      "audio_path": "assets/audio/family/qhs_ccf6360e-b5fa-4da4-ad20-cb782d5a781d.mp3",
       "category": "family",
       "difficulty": 3,
       "keywords": [
@@ -1664,7 +1517,6 @@
     {
       "id": "family_148",
       "text": "We brush together in the bedroom.",
-      "audio_path": "assets/audio/family/qhs_b55a8872-23bc-4828-bc60-5f6235138858.mp3",
       "category": "family",
       "difficulty": 3,
       "keywords": [
@@ -1675,7 +1527,6 @@
     {
       "id": "family_149",
       "text": "My dad is in the living room.",
-      "audio_path": "assets/audio/family/qhs_9d35e2ec-b8cf-44ab-876b-f24e62c9e2e4.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -1686,7 +1537,6 @@
     {
       "id": "family_150",
       "text": "We read together in the bedroom.",
-      "audio_path": "assets/audio/family/qhs_bc30291c-88a6-4997-9179-7d8325018723.mp3",
       "category": "family",
       "difficulty": 3,
       "keywords": [
@@ -1697,7 +1547,6 @@
     {
       "id": "family_151",
       "text": "I help my dad to play.",
-      "audio_path": "assets/audio/family/qhs_d1bdac36-3de1-4fb6-9e08-79341243f924.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -1708,7 +1557,6 @@
     {
       "id": "family_152",
       "text": "My grandpa is in the kitchen.",
-      "audio_path": "assets/audio/family/qhs_5d5e4d5f-e9f9-49a6-bfdd-a1b58c51704f.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -1719,7 +1567,6 @@
     {
       "id": "family_153",
       "text": "I help my dad to read.",
-      "audio_path": "assets/audio/family/qhs_865af683-3a47-4c9e-ac74-f51e9dd9b34e.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -1730,7 +1577,6 @@
     {
       "id": "family_154",
       "text": "We read together in the bathroom.",
-      "audio_path": "assets/audio/family/qhs_bb402c8a-25a4-4ba8-8bc5-71ccbbe35224.mp3",
       "category": "family",
       "difficulty": 3,
       "keywords": [
@@ -1741,7 +1587,6 @@
     {
       "id": "family_155",
       "text": "Please sleep your chair.",
-      "audio_path": "assets/audio/family/qhs_9b09968a-3b45-4c02-8fbe-7ec97f73958b.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -1752,7 +1597,6 @@
     {
       "id": "family_156",
       "text": "Please brush your toy.",
-      "audio_path": "assets/audio/family/qhs_ee6819f9-9a70-4c50-b7e8-389e72b005df.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -1763,7 +1607,6 @@
     {
       "id": "family_157",
       "text": "We clean together in the living room.",
-      "audio_path": "assets/audio/family/qhs_1f30af0c-bf59-43d5-9b7e-214a49ba7731.mp3",
       "category": "family",
       "difficulty": 3,
       "keywords": [
@@ -1774,7 +1617,6 @@
     {
       "id": "family_158",
       "text": "My grandpa is in the bathroom.",
-      "audio_path": "assets/audio/family/qhs_761ed997-73b4-4600-a65a-32dc218d3ef8.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -1785,7 +1627,6 @@
     {
       "id": "family_159",
       "text": "We play together in the garden.",
-      "audio_path": "assets/audio/family/qhs_663e9023-4217-4000-90af-02fd4ebfef60.mp3",
       "category": "family",
       "difficulty": 3,
       "keywords": [
@@ -1796,7 +1637,6 @@
     {
       "id": "family_160",
       "text": "I help my brother to brush.",
-      "audio_path": "assets/audio/family/qhs_b4b73ed0-9d9c-4ed6-aaf2-859aa6418c0d.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -1807,7 +1647,6 @@
     {
       "id": "family_161",
       "text": "Time to wash now.",
-      "audio_path": "assets/audio/family/qhs_f3401023-09a4-4332-a557-13166457eb31.mp3",
       "category": "family",
       "difficulty": 1,
       "keywords": [
@@ -1818,7 +1657,6 @@
     {
       "id": "family_162",
       "text": "Please play your toy.",
-      "audio_path": "assets/audio/family/qhs_578dd42e-e12a-49f0-a436-323ecc27c323.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -1829,7 +1667,6 @@
     {
       "id": "family_163",
       "text": "Please sleep your cup.",
-      "audio_path": "assets/audio/family/qhs_a64f1146-edf7-46eb-b5c2-f494afc60072.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -1840,7 +1677,6 @@
     {
       "id": "family_164",
       "text": "Please brush your book.",
-      "audio_path": "assets/audio/family/qhs_eb458ada-775a-4f89-95a6-6509d6fc7658.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -1851,7 +1687,6 @@
     {
       "id": "family_165",
       "text": "We sleep together in the living room.",
-      "audio_path": "assets/audio/family/qhs_1dd17d87-52df-4342-8a4e-1b45057b67c0.mp3",
       "category": "family",
       "difficulty": 3,
       "keywords": [
@@ -1862,7 +1697,6 @@
     {
       "id": "family_166",
       "text": "Time to sleep now.",
-      "audio_path": "assets/audio/family/qhs_4b2867e0-9503-43ef-b29d-6b9a4d6bb1fc.mp3",
       "category": "family",
       "difficulty": 1,
       "keywords": [
@@ -1873,7 +1707,6 @@
     {
       "id": "family_167",
       "text": "I help my grandma to read.",
-      "audio_path": "assets/audio/family/qhs_ab973a06-51e5-42de-840a-0e1b95f62bbb.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -1884,7 +1717,6 @@
     {
       "id": "family_168",
       "text": "We read together in the garden.",
-      "audio_path": "assets/audio/family/qhs_018fde38-fdf5-4f11-a267-678014fb8e80.mp3",
       "category": "family",
       "difficulty": 3,
       "keywords": [
@@ -1895,7 +1727,6 @@
     {
       "id": "family_169",
       "text": "We wash together in the bathroom.",
-      "audio_path": "assets/audio/family/qhs_65143aa6-5a9f-4c22-b7d7-5c063faadf9c.mp3",
       "category": "family",
       "difficulty": 3,
       "keywords": [
@@ -1906,7 +1737,6 @@
     {
       "id": "family_170",
       "text": "I help my grandpa to read.",
-      "audio_path": "assets/audio/family/qhs_a9506cfa-537b-468a-bed5-2a898abe5579.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -1917,7 +1747,6 @@
     {
       "id": "family_171",
       "text": "Please brush your bed.",
-      "audio_path": "assets/audio/family/qhs_67169a1b-b7e9-4b25-bbc3-c0126a03d790.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -1928,7 +1757,6 @@
     {
       "id": "family_172",
       "text": "Time to read now.",
-      "audio_path": "assets/audio/family/qhs_5c8eb653-0c6b-4b99-a96a-de20453f77eb.mp3",
       "category": "family",
       "difficulty": 1,
       "keywords": [
@@ -1939,7 +1767,6 @@
     {
       "id": "family_173",
       "text": "Please brush your cup.",
-      "audio_path": "assets/audio/family/qhs_b10ff0c1-e17d-4a16-b8f6-8751c4fae80a.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -1950,7 +1777,6 @@
     {
       "id": "family_174",
       "text": "My dad is in the bathroom.",
-      "audio_path": "assets/audio/family/qhs_fa977c62-9e83-49f7-8463-6a47ae09f95e.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -1961,7 +1787,6 @@
     {
       "id": "family_175",
       "text": "Please clean your bed.",
-      "audio_path": "assets/audio/family/qhs_9903cc8d-20d7-44a8-8e65-09f8d552e777.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -1972,7 +1797,6 @@
     {
       "id": "family_176",
       "text": "I help my sister to play.",
-      "audio_path": "assets/audio/family/qhs_aa35467b-bb66-4719-b19b-c88f29d03707.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -1983,7 +1807,6 @@
     {
       "id": "family_177",
       "text": "Please read your chair.",
-      "audio_path": "assets/audio/family/qhs_e3188a0f-205f-4b47-b1c2-ad3ee02438d3.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -1994,7 +1817,6 @@
     {
       "id": "family_178",
       "text": "Please clean your clothes.",
-      "audio_path": "assets/audio/family/qhs_faec992a-a09b-4f82-92d8-eb7491128be3.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -2005,7 +1827,6 @@
     {
       "id": "family_179",
       "text": "I help my grandpa to sleep.",
-      "audio_path": "assets/audio/family/qhs_77e44989-ddf4-4b57-9607-2bf3b0975f62.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -2016,7 +1837,6 @@
     {
       "id": "family_180",
       "text": "My sister is in the bedroom.",
-      "audio_path": "assets/audio/family/qhs_378846cf-f262-4cac-8860-1856661dafb9.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -2027,7 +1847,6 @@
     {
       "id": "family_181",
       "text": "Please play your cup.",
-      "audio_path": "assets/audio/family/qhs_4330dec9-27b2-4967-a210-d938c15842fc.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -2038,7 +1857,6 @@
     {
       "id": "family_182",
       "text": "Please play your bed.",
-      "audio_path": "assets/audio/family/qhs_9f1456b6-dbf2-4156-b5bf-d9ac5eac23ce.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -2049,7 +1867,6 @@
     {
       "id": "family_183",
       "text": "I help my sister to brush.",
-      "audio_path": "assets/audio/family/qhs_9e4d9377-5c46-4cd8-842d-409418157ef6.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -2060,7 +1877,6 @@
     {
       "id": "family_184",
       "text": "My mum is in the garden.",
-      "audio_path": "assets/audio/family/qhs_1b5a33a1-c3f6-4feb-a068-743f1f026cdc.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -2071,7 +1887,6 @@
     {
       "id": "family_185",
       "text": "We wash together in the living room.",
-      "audio_path": "assets/audio/family/qhs_aba29ea5-d2b3-4115-93d5-518b7d63377f.mp3",
       "category": "family",
       "difficulty": 3,
       "keywords": [
@@ -2082,7 +1897,6 @@
     {
       "id": "family_186",
       "text": "Please clean your toy.",
-      "audio_path": "assets/audio/family/qhs_4ad1ee1d-505e-4cb6-ab6e-88bf9aa59ee8.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -2093,7 +1907,6 @@
     {
       "id": "family_187",
       "text": "We play together in the living room.",
-      "audio_path": "assets/audio/family/qhs_9a1b8ecc-70bf-4b91-be02-6294ae908b5f.mp3",
       "category": "family",
       "difficulty": 3,
       "keywords": [
@@ -2104,7 +1917,6 @@
     {
       "id": "family_188",
       "text": "My grandma is in the living room.",
-      "audio_path": "assets/audio/family/qhs_1af91042-2161-4310-aaac-12671fac85b5.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -2115,7 +1927,6 @@
     {
       "id": "family_189",
       "text": "Please clean your chair.",
-      "audio_path": "assets/audio/family/qhs_f9002960-1beb-4d72-9611-ee12f1e6c0ce.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -2126,7 +1937,6 @@
     {
       "id": "family_190",
       "text": "Please read your clothes.",
-      "audio_path": "assets/audio/family/qhs_334bcce2-5adf-48f3-becb-31b00d959417.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -2137,7 +1947,6 @@
     {
       "id": "family_191",
       "text": "My sister is in the living room.",
-      "audio_path": "assets/audio/family/qhs_556b8d4d-83f5-40ba-a42f-99ffeb4da171.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -2148,7 +1957,6 @@
     {
       "id": "family_192",
       "text": "I help my grandpa to wash.",
-      "audio_path": "assets/audio/family/qhs_3c0ca580-06a4-4d0a-bcba-3faa2f49c131.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -2159,7 +1967,6 @@
     {
       "id": "family_193",
       "text": "I help my brother to clean.",
-      "audio_path": "assets/audio/family/qhs_935a2a5d-0c80-4fba-82ec-48c026a90562.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -2170,7 +1977,6 @@
     {
       "id": "family_194",
       "text": "Please wash your toy.",
-      "audio_path": "assets/audio/family/qhs_17f8d9cf-cfb7-4360-b4e2-6a6bb49fadb0.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -2181,7 +1987,6 @@
     {
       "id": "family_195",
       "text": "We clean together in the bathroom.",
-      "audio_path": "assets/audio/family/qhs_c2279443-7bb7-4485-a1f2-89a1c6bd5686.mp3",
       "category": "family",
       "difficulty": 3,
       "keywords": [
@@ -2192,7 +1997,6 @@
     {
       "id": "family_196",
       "text": "We brush together in the kitchen.",
-      "audio_path": "assets/audio/family/qhs_9cd41b0a-85f8-48bf-87e8-846d223d58a4.mp3",
       "category": "family",
       "difficulty": 3,
       "keywords": [
@@ -2203,7 +2007,6 @@
     {
       "id": "family_197",
       "text": "We play together in the bathroom.",
-      "audio_path": "assets/audio/family/qhs_987f0f00-98ee-4cc5-8fbc-a102a0d9ca7f.mp3",
       "category": "family",
       "difficulty": 3,
       "keywords": [
@@ -2214,7 +2017,6 @@
     {
       "id": "family_198",
       "text": "I help my grandma to brush.",
-      "audio_path": "assets/audio/family/qhs_b4ded302-e075-413e-9af4-d1c124a44c90.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -2225,7 +2027,6 @@
     {
       "id": "family_199",
       "text": "I help my grandpa to play.",
-      "audio_path": "assets/audio/family/qhs_423d7101-3550-4753-9517-b84fa1dd7edb.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -2236,7 +2037,6 @@
     {
       "id": "family_200",
       "text": "My mum is in the living room.",
-      "audio_path": "assets/audio/family/qhs_fb0af7dd-62aa-4c2a-a9d6-33857a811f5a.mp3",
       "category": "family",
       "difficulty": 2,
       "keywords": [
@@ -2247,7 +2047,6 @@
     {
       "id": "school_201",
       "text": "Let's draw together.",
-      "audio_path": "assets/audio/school/qhs_cbd6b555-695a-4500-860d-dcd5256626ec.mp3",
       "category": "school",
       "difficulty": 1,
       "keywords": [
@@ -2258,7 +2057,6 @@
     {
       "id": "school_202",
       "text": "The ruler is pink.",
-      "audio_path": "assets/audio/school/qhs_104ea701-ebc6-4887-8924-bc459874bc60.mp3",
       "category": "school",
       "difficulty": 1,
       "keywords": [
@@ -2269,7 +2067,6 @@
     {
       "id": "school_203",
       "text": "Our teacher is singing in the kitchen.",
-      "audio_path": "assets/audio/school/qhs_c33206c4-8e8e-4689-9713-2feffb52291f.mp3",
       "category": "school",
       "difficulty": 3,
       "keywords": [
@@ -2280,7 +2077,6 @@
     {
       "id": "school_204",
       "text": "Our teacher is eating in the kitchen.",
-      "audio_path": "assets/audio/school/qhs_2d972709-aa0f-4947-a889-b7020d70b42e.mp3",
       "category": "school",
       "difficulty": 3,
       "keywords": [
@@ -2291,7 +2087,6 @@
     {
       "id": "school_205",
       "text": "Let's read together.",
-      "audio_path": "assets/audio/school/qhs_cdefaf4d-035f-472a-8853-bf0669124c39.mp3",
       "category": "school",
       "difficulty": 1,
       "keywords": [
@@ -2302,7 +2097,6 @@
     {
       "id": "school_206",
       "text": "I like Art class.",
-      "audio_path": "assets/audio/school/qhs_915dfda2-e848-419d-8a07-d932c2b7d4a5.mp3",
       "category": "school",
       "difficulty": 2,
       "keywords": [
@@ -2313,7 +2107,6 @@
     {
       "id": "school_207",
       "text": "I like Music class.",
-      "audio_path": "assets/audio/school/qhs_293cf40f-774c-4eb9-ab4f-ad6aeb711c81.mp3",
       "category": "school",
       "difficulty": 2,
       "keywords": [
@@ -2324,7 +2117,6 @@
     {
       "id": "school_208",
       "text": "Our teacher is flying in the bedroom.",
-      "audio_path": "assets/audio/school/qhs_6d632d67-f9a0-4090-8534-2ec943e1503f.mp3",
       "category": "school",
       "difficulty": 3,
       "keywords": [
@@ -2335,7 +2127,6 @@
     {
       "id": "school_209",
       "text": "Our teacher is jumping in the living room.",
-      "audio_path": "assets/audio/school/qhs_b5e8cfb4-92f8-4f22-bec9-ea6362b8753d.mp3",
       "category": "school",
       "difficulty": 3,
       "keywords": [
@@ -2346,7 +2137,6 @@
     {
       "id": "school_210",
       "text": "Our teacher is climbing in the kitchen.",
-      "audio_path": "assets/audio/school/qhs_e97cb97e-783b-4d96-aa35-7e74c9f77901.mp3",
       "category": "school",
       "difficulty": 3,
       "keywords": [
@@ -2357,7 +2147,6 @@
     {
       "id": "school_211",
       "text": "I like English class.",
-      "audio_path": "assets/audio/school/qhs_566f3557-9696-4f35-b7ea-359dd7434aec.mp3",
       "category": "school",
       "difficulty": 2,
       "keywords": [
@@ -2368,7 +2157,6 @@
     {
       "id": "school_212",
       "text": "I like Math class.",
-      "audio_path": "assets/audio/school/qhs_fee2d820-c464-41c5-aaed-f62a79c6ad29.mp3",
       "category": "school",
       "difficulty": 2,
       "keywords": [
@@ -2379,7 +2167,6 @@
     {
       "id": "school_213",
       "text": "Our teacher is eating in the bathroom.",
-      "audio_path": "assets/audio/school/qhs_6d9d5e92-273e-4287-9809-c24b5a4d8cec.mp3",
       "category": "school",
       "difficulty": 3,
       "keywords": [
@@ -2390,7 +2177,6 @@
     {
       "id": "school_214",
       "text": "Our teacher is singing in the garden.",
-      "audio_path": "assets/audio/school/qhs_2c4f106d-b033-4361-9333-61397dafb5dc.mp3",
       "category": "school",
       "difficulty": 3,
       "keywords": [
@@ -2401,7 +2187,6 @@
     {
       "id": "school_215",
       "text": "Let's jump together.",
-      "audio_path": "assets/audio/school/qhs_e71a7bbf-d146-4840-917b-ccf943a639c3.mp3",
       "category": "school",
       "difficulty": 1,
       "keywords": [
@@ -2412,7 +2197,6 @@
     {
       "id": "school_216",
       "text": "I have a desk in my bag.",
-      "audio_path": "assets/audio/school/qhs_cbedb478-30e6-48e0-b731-cea670f352fc.mp3",
       "category": "school",
       "difficulty": 2,
       "keywords": [
@@ -2423,7 +2207,6 @@
     {
       "id": "school_217",
       "text": "Our teacher is eating in the garden.",
-      "audio_path": "assets/audio/school/qhs_77f9c27a-7b94-4f0d-aa13-9316d5e5d056.mp3",
       "category": "school",
       "difficulty": 3,
       "keywords": [
@@ -2434,7 +2217,6 @@
     {
       "id": "school_218",
       "text": "Let's write together.",
-      "audio_path": "assets/audio/school/qhs_b9b71714-6e92-4a83-bd17-4f2e8677136e.mp3",
       "category": "school",
       "difficulty": 1,
       "keywords": [
@@ -2445,7 +2227,6 @@
     {
       "id": "school_219",
       "text": "Let's sing together.",
-      "audio_path": "assets/audio/school/qhs_444755e0-22c8-4904-afae-56b6a35ffc4b.mp3",
       "category": "school",
       "difficulty": 1,
       "keywords": [
@@ -2456,7 +2237,6 @@
     {
       "id": "school_220",
       "text": "The desk is pink.",
-      "audio_path": "assets/audio/school/qhs_9823b3e9-1d76-4ece-9a5c-cb358a8c1b76.mp3",
       "category": "school",
       "difficulty": 1,
       "keywords": [
@@ -2467,7 +2247,6 @@
     {
       "id": "school_221",
       "text": "The eraser is red.",
-      "audio_path": "assets/audio/school/qhs_36996953-baf5-4490-97ae-baa8d4520d6c.mp3",
       "category": "school",
       "difficulty": 1,
       "keywords": [
@@ -2478,7 +2257,6 @@
     {
       "id": "school_222",
       "text": "I have a ruler in my bag.",
-      "audio_path": "assets/audio/school/qhs_9eb7fcfb-7c2e-4acb-b1f9-5d3125ce68d6.mp3",
       "category": "school",
       "difficulty": 2,
       "keywords": [
@@ -2489,7 +2267,6 @@
     {
       "id": "school_223",
       "text": "The desk is green.",
-      "audio_path": "assets/audio/school/qhs_b92ab0f3-33e6-4480-bdd1-09fecf20aa3b.mp3",
       "category": "school",
       "difficulty": 1,
       "keywords": [
@@ -2500,7 +2277,6 @@
     {
       "id": "school_224",
       "text": "The bag is pink.",
-      "audio_path": "assets/audio/school/qhs_7fc22a3b-7fc8-480a-b49a-e9eb5d8514d3.mp3",
       "category": "school",
       "difficulty": 1,
       "keywords": [
@@ -2511,7 +2287,6 @@
     {
       "id": "school_225",
       "text": "Our teacher is sleeping in the living room.",
-      "audio_path": "assets/audio/school/qhs_5b5bbcc8-bac2-4947-93b6-9d52da1493d1.mp3",
       "category": "school",
       "difficulty": 3,
       "keywords": [
@@ -2522,7 +2297,6 @@
     {
       "id": "school_226",
       "text": "I have a eraser in my bag.",
-      "audio_path": "assets/audio/school/qhs_896fcd31-16c5-4a03-ad11-bced184cd5ac.mp3",
       "category": "school",
       "difficulty": 2,
       "keywords": [
@@ -2533,7 +2307,6 @@
     {
       "id": "school_227",
       "text": "The ruler is orange.",
-      "audio_path": "assets/audio/school/qhs_c46229af-522b-4740-84fa-354396100516.mp3",
       "category": "school",
       "difficulty": 1,
       "keywords": [
@@ -2544,7 +2317,6 @@
     {
       "id": "school_228",
       "text": "The pencil is purple.",
-      "audio_path": "assets/audio/school/qhs_831feaf3-f46f-4364-a3c6-91abdcfb48de.mp3",
       "category": "school",
       "difficulty": 1,
       "keywords": [
@@ -2555,7 +2327,6 @@
     {
       "id": "school_229",
       "text": "Our teacher is eating in the living room.",
-      "audio_path": "assets/audio/school/qhs_bc97b932-f458-4310-ae5d-4fa7e6d313cf.mp3",
       "category": "school",
       "difficulty": 3,
       "keywords": [
@@ -2566,7 +2337,6 @@
     {
       "id": "school_230",
       "text": "Our teacher is flying in the garden.",
-      "audio_path": "assets/audio/school/qhs_30323c3a-3db4-4837-94f7-3f3a48eadb17.mp3",
       "category": "school",
       "difficulty": 3,
       "keywords": [
@@ -2577,7 +2347,6 @@
     {
       "id": "school_231",
       "text": "I have a pencil in my bag.",
-      "audio_path": "assets/audio/school/qhs_47e1a9af-23b9-4f4d-9d69-41c839c495df.mp3",
       "category": "school",
       "difficulty": 2,
       "keywords": [
@@ -2588,7 +2357,6 @@
     {
       "id": "school_232",
       "text": "The pencil is red.",
-      "audio_path": "assets/audio/school/qhs_ec6058b5-1199-46f5-a142-215e2cbec230.mp3",
       "category": "school",
       "difficulty": 1,
       "keywords": [
@@ -2599,7 +2367,6 @@
     {
       "id": "school_233",
       "text": "Our teacher is sleeping in the garden.",
-      "audio_path": "assets/audio/school/qhs_0136eb1b-e3dd-4c40-98bc-6aeffb260408.mp3",
       "category": "school",
       "difficulty": 3,
       "keywords": [
@@ -2610,7 +2377,6 @@
     {
       "id": "school_234",
       "text": "The eraser is orange.",
-      "audio_path": "assets/audio/school/qhs_6a7dd222-b91c-4ca6-8094-481696c2b721.mp3",
       "category": "school",
       "difficulty": 1,
       "keywords": [
@@ -2621,7 +2387,6 @@
     {
       "id": "school_235",
       "text": "I have a bag in my bag.",
-      "audio_path": "assets/audio/school/qhs_ef2c3c19-d73b-4fa1-8c1e-cd9ac51b4ef0.mp3",
       "category": "school",
       "difficulty": 2,
       "keywords": [
@@ -2632,7 +2397,6 @@
     {
       "id": "school_236",
       "text": "The pencil is blue.",
-      "audio_path": "assets/audio/school/qhs_e0b9c71f-c007-48d8-8b4c-b7530e9de97f.mp3",
       "category": "school",
       "difficulty": 1,
       "keywords": [
@@ -2643,7 +2407,6 @@
     {
       "id": "school_237",
       "text": "Our teacher is running in the bathroom.",
-      "audio_path": "assets/audio/school/qhs_ce282ad8-2d55-4ab4-93b5-8ff39205b286.mp3",
       "category": "school",
       "difficulty": 3,
       "keywords": [
@@ -2654,7 +2417,6 @@
     {
       "id": "school_238",
       "text": "The desk is blue.",
-      "audio_path": "assets/audio/school/qhs_9d8bdf4e-05d2-4113-8ed2-d227fdbae30c.mp3",
       "category": "school",
       "difficulty": 1,
       "keywords": [
@@ -2665,7 +2427,6 @@
     {
       "id": "school_239",
       "text": "Our teacher is climbing in the living room.",
-      "audio_path": "assets/audio/school/qhs_fe862d80-36cd-427a-8c34-bc47aeb4e1e7.mp3",
       "category": "school",
       "difficulty": 3,
       "keywords": [
@@ -2676,7 +2437,6 @@
     {
       "id": "school_240",
       "text": "The eraser is yellow.",
-      "audio_path": "assets/audio/school/qhs_3c9f5e48-baa7-47b4-89c4-9099555b8b5a.mp3",
       "category": "school",
       "difficulty": 1,
       "keywords": [
@@ -2687,7 +2447,6 @@
     {
       "id": "school_241",
       "text": "Our teacher is eating in the bedroom.",
-      "audio_path": "assets/audio/school/qhs_8a4a6174-7841-4930-98ae-c16f7826bf25.mp3",
       "category": "school",
       "difficulty": 3,
       "keywords": [
@@ -2698,7 +2457,6 @@
     {
       "id": "school_242",
       "text": "Our teacher is flying in the living room.",
-      "audio_path": "assets/audio/school/qhs_506dfe3c-a87a-40c9-9425-a1d639bad97c.mp3",
       "category": "school",
       "difficulty": 3,
       "keywords": [
@@ -2709,7 +2467,6 @@
     {
       "id": "school_243",
       "text": "Our teacher is running in the kitchen.",
-      "audio_path": "assets/audio/school/qhs_95833ba3-0da7-43fa-a4e4-828a886561cd.mp3",
       "category": "school",
       "difficulty": 3,
       "keywords": [
@@ -2720,7 +2477,6 @@
     {
       "id": "school_244",
       "text": "The pencil is pink.",
-      "audio_path": "assets/audio/school/qhs_32c635cd-b0af-457e-b644-35d4f4d42b2b.mp3",
       "category": "school",
       "difficulty": 1,
       "keywords": [
@@ -2731,7 +2487,6 @@
     {
       "id": "school_245",
       "text": "The pencil is green.",
-      "audio_path": "assets/audio/school/qhs_6aefce23-52e5-4c66-a5a2-6ca5e3707bb1.mp3",
       "category": "school",
       "difficulty": 1,
       "keywords": [
@@ -2742,7 +2497,6 @@
     {
       "id": "school_246",
       "text": "Our teacher is singing in the living room.",
-      "audio_path": "assets/audio/school/qhs_7b272ebc-c2ce-4b99-bb36-395036902c47.mp3",
       "category": "school",
       "difficulty": 3,
       "keywords": [
@@ -2753,7 +2507,6 @@
     {
       "id": "school_247",
       "text": "The pencil is orange.",
-      "audio_path": "assets/audio/school/qhs_51e72072-903a-47a8-9a27-983508bb3e53.mp3",
       "category": "school",
       "difficulty": 1,
       "keywords": [
@@ -2764,7 +2517,6 @@
     {
       "id": "school_248",
       "text": "The eraser is purple.",
-      "audio_path": "assets/audio/school/qhs_3b66fad5-fd9f-418a-8493-60064a650df0.mp3",
       "category": "school",
       "difficulty": 1,
       "keywords": [
@@ -2775,7 +2527,6 @@
     {
       "id": "school_249",
       "text": "The bag is green.",
-      "audio_path": "assets/audio/school/qhs_73a7d608-3f42-4aed-be05-aa8d1605e3dc.mp3",
       "category": "school",
       "difficulty": 1,
       "keywords": [
@@ -2786,7 +2537,6 @@
     {
       "id": "school_250",
       "text": "The ruler is blue.",
-      "audio_path": "assets/audio/school/qhs_cfe6bfba-2143-4df5-bbb0-931b6045e539.mp3",
       "category": "school",
       "difficulty": 1,
       "keywords": [
@@ -2797,7 +2547,6 @@
     {
       "id": "school_251",
       "text": "Our teacher is jumping in the garden.",
-      "audio_path": "assets/audio/school/qhs_42048b05-ba60-4567-bb85-b89b82313d87.mp3",
       "category": "school",
       "difficulty": 3,
       "keywords": [
@@ -2808,7 +2557,6 @@
     {
       "id": "school_252",
       "text": "The ruler is purple.",
-      "audio_path": "assets/audio/school/qhs_f9631f9b-52e0-4d34-9e30-24f6838e0bc0.mp3",
       "category": "school",
       "difficulty": 1,
       "keywords": [
@@ -2819,7 +2567,6 @@
     {
       "id": "school_253",
       "text": "Our teacher is sleeping in the bedroom.",
-      "audio_path": "assets/audio/school/qhs_14280874-bcc2-423b-ae80-f8a29069aea7.mp3",
       "category": "school",
       "difficulty": 3,
       "keywords": [
@@ -2830,7 +2577,6 @@
     {
       "id": "school_254",
       "text": "Our teacher is sleeping in the bathroom.",
-      "audio_path": "assets/audio/school/qhs_c1a588e9-b868-4f75-8f17-30212db313d3.mp3",
       "category": "school",
       "difficulty": 3,
       "keywords": [
@@ -2841,7 +2587,6 @@
     {
       "id": "school_255",
       "text": "The bag is yellow.",
-      "audio_path": "assets/audio/school/qhs_b53c9d35-9a06-43c7-b4e1-25dd69697f44.mp3",
       "category": "school",
       "difficulty": 1,
       "keywords": [
@@ -2852,7 +2597,6 @@
     {
       "id": "school_256",
       "text": "Our teacher is flying in the bathroom.",
-      "audio_path": "assets/audio/school/qhs_da66ac86-cb13-4e63-ba8b-e8cb099493b5.mp3",
       "category": "school",
       "difficulty": 3,
       "keywords": [
@@ -2863,7 +2607,6 @@
     {
       "id": "school_257",
       "text": "The bag is purple.",
-      "audio_path": "assets/audio/school/qhs_99eeb614-6168-4a08-9695-148368220391.mp3",
       "category": "school",
       "difficulty": 1,
       "keywords": [
@@ -2874,7 +2617,6 @@
     {
       "id": "school_258",
       "text": "The desk is orange.",
-      "audio_path": "assets/audio/school/qhs_f8f7fac4-6b8f-4aef-b47a-05c7ff0deb05.mp3",
       "category": "school",
       "difficulty": 1,
       "keywords": [
@@ -2885,7 +2627,6 @@
     {
       "id": "school_259",
       "text": "The bag is orange.",
-      "audio_path": "assets/audio/school/qhs_37417339-0644-43df-a117-92f9243f7b42.mp3",
       "category": "school",
       "difficulty": 1,
       "keywords": [
@@ -2896,7 +2637,6 @@
     {
       "id": "school_260",
       "text": "The desk is purple.",
-      "audio_path": "assets/audio/school/qhs_7d96efb7-1879-492f-9d98-8b6842229898.mp3",
       "category": "school",
       "difficulty": 1,
       "keywords": [
@@ -2907,7 +2647,6 @@
     {
       "id": "school_261",
       "text": "Our teacher is climbing in the garden.",
-      "audio_path": "assets/audio/school/qhs_7900cb1b-fc7a-462d-83f6-242650220ce4.mp3",
       "category": "school",
       "difficulty": 3,
       "keywords": [
@@ -2918,7 +2657,6 @@
     {
       "id": "school_262",
       "text": "The ruler is red.",
-      "audio_path": "assets/audio/school/qhs_fda08376-927f-41b8-bfc8-a941d35e77ef.mp3",
       "category": "school",
       "difficulty": 1,
       "keywords": [
@@ -2929,7 +2667,6 @@
     {
       "id": "school_263",
       "text": "Our teacher is sleeping in the kitchen.",
-      "audio_path": "assets/audio/school/qhs_fb0a5914-cc8f-4459-a560-6af647bc3bbc.mp3",
       "category": "school",
       "difficulty": 3,
       "keywords": [
@@ -2940,7 +2677,6 @@
     {
       "id": "school_264",
       "text": "Our teacher is singing in the bathroom.",
-      "audio_path": "assets/audio/school/qhs_3fbc2c4d-268a-468d-96d0-f68e7e8c6802.mp3",
       "category": "school",
       "difficulty": 3,
       "keywords": [
@@ -2951,7 +2687,6 @@
     {
       "id": "school_265",
       "text": "Our teacher is flying in the kitchen.",
-      "audio_path": "assets/audio/school/qhs_560de6a1-c745-43aa-b87f-aff61cf50a4d.mp3",
       "category": "school",
       "difficulty": 3,
       "keywords": [
@@ -2962,7 +2697,6 @@
     {
       "id": "school_266",
       "text": "Our teacher is running in the living room.",
-      "audio_path": "assets/audio/school/qhs_f2ab017c-559b-46c7-ab24-85b363bb719b.mp3",
       "category": "school",
       "difficulty": 3,
       "keywords": [
@@ -2973,7 +2707,6 @@
     {
       "id": "school_267",
       "text": "Our teacher is jumping in the kitchen.",
-      "audio_path": "assets/audio/school/qhs_1f97e01e-d8f4-4b1a-b35d-2df35acc10fc.mp3",
       "category": "school",
       "difficulty": 3,
       "keywords": [
@@ -2984,7 +2717,6 @@
     {
       "id": "school_268",
       "text": "The bag is red.",
-      "audio_path": "assets/audio/school/qhs_2cbee270-b2f1-44a5-b976-0d0bd5dcf6a3.mp3",
       "category": "school",
       "difficulty": 1,
       "keywords": [
@@ -2995,7 +2727,6 @@
     {
       "id": "school_269",
       "text": "The eraser is blue.",
-      "audio_path": "assets/audio/school/qhs_c2417c7a-936d-4bf7-b7e9-2e8c7f724b1e.mp3",
       "category": "school",
       "difficulty": 1,
       "keywords": [
@@ -3006,7 +2737,6 @@
     {
       "id": "school_270",
       "text": "Our teacher is climbing in the bathroom.",
-      "audio_path": "assets/audio/school/qhs_e1a43da5-0b61-4702-8f46-447373b065a7.mp3",
       "category": "school",
       "difficulty": 3,
       "keywords": [
@@ -3017,7 +2747,6 @@
     {
       "id": "school_271",
       "text": "Our teacher is jumping in the bathroom.",
-      "audio_path": "assets/audio/school/qhs_3586e310-a1c1-4b7e-87e9-c509aa6d18f8.mp3",
       "category": "school",
       "difficulty": 3,
       "keywords": [
@@ -3028,7 +2757,6 @@
     {
       "id": "school_272",
       "text": "The desk is red.",
-      "audio_path": "assets/audio/school/qhs_f3bbaec3-94af-49aa-94cb-4d278bcbf6ed.mp3",
       "category": "school",
       "difficulty": 1,
       "keywords": [
@@ -3039,7 +2767,6 @@
     {
       "id": "school_273",
       "text": "The desk is yellow.",
-      "audio_path": "assets/audio/school/qhs_ca1d5b11-80a4-4f99-a828-7622bc02e31e.mp3",
       "category": "school",
       "difficulty": 1,
       "keywords": [
@@ -3050,7 +2777,6 @@
     {
       "id": "school_274",
       "text": "Our teacher is running in the bedroom.",
-      "audio_path": "assets/audio/school/qhs_cc031530-5d07-4d45-ab5b-1a19c9aa3cc1.mp3",
       "category": "school",
       "difficulty": 3,
       "keywords": [
@@ -3061,7 +2787,6 @@
     {
       "id": "school_275",
       "text": "The ruler is yellow.",
-      "audio_path": "assets/audio/school/qhs_3e083c34-1fda-4b51-a1ee-a8aeb26f93dc.mp3",
       "category": "school",
       "difficulty": 1,
       "keywords": [
@@ -3072,7 +2797,6 @@
     {
       "id": "school_276",
       "text": "The bag is blue.",
-      "audio_path": "assets/audio/school/qhs_cc6da342-19ce-403d-ac35-66a241839981.mp3",
       "category": "school",
       "difficulty": 1,
       "keywords": [
@@ -3083,7 +2807,6 @@
     {
       "id": "school_277",
       "text": "The eraser is green.",
-      "audio_path": "assets/audio/school/qhs_1b869b66-0d17-4e19-8d28-1ee171598205.mp3",
       "category": "school",
       "difficulty": 1,
       "keywords": [
@@ -3094,7 +2817,6 @@
     {
       "id": "school_278",
       "text": "The ruler is green.",
-      "audio_path": "assets/audio/school/qhs_65e8315a-590b-4ab9-a33d-8a0f42666d44.mp3",
       "category": "school",
       "difficulty": 1,
       "keywords": [
@@ -3105,7 +2827,6 @@
     {
       "id": "school_279",
       "text": "Our teacher is running in the garden.",
-      "audio_path": "assets/audio/school/qhs_64e691bb-77b7-4f9c-a352-c489ce8f144c.mp3",
       "category": "school",
       "difficulty": 3,
       "keywords": [
@@ -3116,7 +2837,6 @@
     {
       "id": "school_280",
       "text": "The pencil is yellow.",
-      "audio_path": "assets/audio/school/qhs_b9b0eb23-e604-4d9e-9b72-1f8023e8ec1f.mp3",
       "category": "school",
       "difficulty": 1,
       "keywords": [
@@ -3127,7 +2847,6 @@
     {
       "id": "school_281",
       "text": "Our teacher is singing in the bedroom.",
-      "audio_path": "assets/audio/school/qhs_2da0aac3-e785-4a14-9a55-56069fb1abed.mp3",
       "category": "school",
       "difficulty": 3,
       "keywords": [
@@ -3138,7 +2857,6 @@
     {
       "id": "school_282",
       "text": "Our teacher is jumping in the bedroom.",
-      "audio_path": "assets/audio/school/qhs_f3c8b9ad-2941-46aa-9428-5f446fdbf9bb.mp3",
       "category": "school",
       "difficulty": 3,
       "keywords": [
@@ -3149,7 +2867,6 @@
     {
       "id": "school_283",
       "text": "The eraser is pink.",
-      "audio_path": "assets/audio/school/qhs_8325136f-c99e-44fe-86b8-0c15ca6553d2.mp3",
       "category": "school",
       "difficulty": 1,
       "keywords": [
@@ -3160,7 +2877,6 @@
     {
       "id": "school_284",
       "text": "Our teacher is climbing in the bedroom.",
-      "audio_path": "assets/audio/school/qhs_5bfac090-01ec-474f-b740-2fdfc5a3258f.mp3",
       "category": "school",
       "difficulty": 3,
       "keywords": [
@@ -3171,7 +2887,6 @@
     {
       "id": "food_285",
       "text": "Would you like pizza or banana?",
-      "audio_path": "assets/audio/food/qhs_7ab89cd7-2627-4b25-92b0-73ff120cf49e.mp3",
       "category": "food",
       "difficulty": 3,
       "keywords": [
@@ -3182,7 +2897,6 @@
     {
       "id": "food_286",
       "text": "This watermelon is very green.",
-      "audio_path": "assets/audio/food/qhs_931d7480-a53c-48de-b888-4fc07b4261c4.mp3",
       "category": "food",
       "difficulty": 1,
       "keywords": [
@@ -3193,7 +2907,6 @@
     {
       "id": "food_287",
       "text": "Would you like bread or orange?",
-      "audio_path": "assets/audio/food/qhs_9235c0c3-0137-4504-8b7f-499ce5ba9c90.mp3",
       "category": "food",
       "difficulty": 3,
       "keywords": [
@@ -3204,7 +2917,6 @@
     {
       "id": "food_288",
       "text": "I like eating orange.",
-      "audio_path": "assets/audio/food/qhs_356e1b38-c823-4e98-ab68-23848a1f1a4b.mp3",
       "category": "food",
       "difficulty": 1,
       "keywords": [
@@ -3215,7 +2927,6 @@
     {
       "id": "food_289",
       "text": "The strawberry tastes yummy.",
-      "audio_path": "assets/audio/food/qhs_01f20de4-dc86-40d2-b18e-6e03ad8e8a84.mp3",
       "category": "food",
       "difficulty": 2,
       "keywords": [
@@ -3226,7 +2937,6 @@
     {
       "id": "food_290",
       "text": "The orange tastes yummy.",
-      "audio_path": "assets/audio/food/qhs_6d269abf-51c7-4f4e-80c0-d7c0f376979d.mp3",
       "category": "food",
       "difficulty": 2,
       "keywords": [
@@ -3237,7 +2947,6 @@
     {
       "id": "food_291",
       "text": "Do you want some rice?",
-      "audio_path": "assets/audio/food/qhs_1b385d75-7dc1-4a1b-ac1f-81bb734d6169.mp3",
       "category": "food",
       "difficulty": 2,
       "keywords": [
@@ -3248,7 +2957,6 @@
     {
       "id": "food_292",
       "text": "Do you want some bread?",
-      "audio_path": "assets/audio/food/qhs_cab241ad-5d70-4068-9ae8-6d70a371ad4d.mp3",
       "category": "food",
       "difficulty": 2,
       "keywords": [
@@ -3259,7 +2967,6 @@
     {
       "id": "food_293",
       "text": "The apple tastes sour.",
-      "audio_path": "assets/audio/food/qhs_967f516a-f4fc-4e13-aa20-62213901c9c1.mp3",
       "category": "food",
       "difficulty": 2,
       "keywords": [
@@ -3270,7 +2977,6 @@
     {
       "id": "food_294",
       "text": "I like eating watermelon.",
-      "audio_path": "assets/audio/food/qhs_97211189-ff82-4474-b2ff-41fec1be1311.mp3",
       "category": "food",
       "difficulty": 1,
       "keywords": [
@@ -3281,7 +2987,6 @@
     {
       "id": "food_295",
       "text": "Do you want some cake?",
-      "audio_path": "assets/audio/food/qhs_748ad4db-ea34-49aa-ba31-16c61acac37b.mp3",
       "category": "food",
       "difficulty": 2,
       "keywords": [
@@ -3292,7 +2997,6 @@
     {
       "id": "food_296",
       "text": "This strawberry is very yellow.",
-      "audio_path": "assets/audio/food/qhs_6fc23ebe-7c72-4521-94db-97daf0769b0c.mp3",
       "category": "food",
       "difficulty": 1,
       "keywords": [
@@ -3303,7 +3007,6 @@
     {
       "id": "food_297",
       "text": "The grape tastes yummy.",
-      "audio_path": "assets/audio/food/qhs_aafd1c70-44e6-4201-b8ed-1a1f82b7607a.mp3",
       "category": "food",
       "difficulty": 2,
       "keywords": [
@@ -3314,7 +3017,6 @@
     {
       "id": "food_298",
       "text": "This apple is very pink.",
-      "audio_path": "assets/audio/food/qhs_de4d590d-d405-45b6-8528-270943ad3e90.mp3",
       "category": "food",
       "difficulty": 1,
       "keywords": [
@@ -3325,7 +3027,6 @@
     {
       "id": "food_299",
       "text": "I like eating strawberry.",
-      "audio_path": "assets/audio/food/qhs_9519dbbb-9333-40e6-80b6-a81bf36c969d.mp3",
       "category": "food",
       "difficulty": 1,
       "keywords": [
@@ -3336,7 +3037,6 @@
     {
       "id": "food_300",
       "text": "Do you want some egg?",
-      "audio_path": "assets/audio/food/qhs_ba6340b8-ead3-467c-9c3b-c6362061c319.mp3",
       "category": "food",
       "difficulty": 2,
       "keywords": [
@@ -3347,7 +3047,6 @@
     {
       "id": "food_301",
       "text": "The watermelon tastes yummy.",
-      "audio_path": "assets/audio/food/qhs_f027b115-5512-49a0-b109-23947da0254c.mp3",
       "category": "food",
       "difficulty": 2,
       "keywords": [
@@ -3358,7 +3057,6 @@
     {
       "id": "food_302",
       "text": "Would you like milk or watermelon?",
-      "audio_path": "assets/audio/food/qhs_40fb7002-9867-49fa-9a4b-88433d68fa2a.mp3",
       "category": "food",
       "difficulty": 3,
       "keywords": [
@@ -3369,7 +3067,6 @@
     {
       "id": "food_303",
       "text": "The apple tastes yummy.",
-      "audio_path": "assets/audio/food/qhs_5c507fec-350c-4699-a4b2-1584c1937aab.mp3",
       "category": "food",
       "difficulty": 2,
       "keywords": [
@@ -3380,7 +3077,6 @@
     {
       "id": "food_304",
       "text": "I like eating apple.",
-      "audio_path": "assets/audio/food/qhs_fe94e581-5829-4231-9890-c54181ad1b36.mp3",
       "category": "food",
       "difficulty": 1,
       "keywords": [
@@ -3391,7 +3087,6 @@
     {
       "id": "food_305",
       "text": "Do you want some pizza?",
-      "audio_path": "assets/audio/food/qhs_50c1e0a0-3bff-4c5a-907c-390d851f8953.mp3",
       "category": "food",
       "difficulty": 2,
       "keywords": [
@@ -3402,7 +3097,6 @@
     {
       "id": "food_306",
       "text": "The apple tastes sweet.",
-      "audio_path": "assets/audio/food/qhs_4f970ac9-ee3d-4cf4-a1c4-eab1391d2dd2.mp3",
       "category": "food",
       "difficulty": 2,
       "keywords": [
@@ -3413,7 +3107,6 @@
     {
       "id": "food_307",
       "text": "The banana tastes sour.",
-      "audio_path": "assets/audio/food/qhs_e71ed0d1-166c-455f-b053-c465b1a189e6.mp3",
       "category": "food",
       "difficulty": 2,
       "keywords": [
@@ -3424,7 +3117,6 @@
     {
       "id": "food_308",
       "text": "Would you like milk or grape?",
-      "audio_path": "assets/audio/food/qhs_922e3356-587c-40be-aab3-25c4ad829b50.mp3",
       "category": "food",
       "difficulty": 3,
       "keywords": [
@@ -3435,7 +3127,6 @@
     {
       "id": "food_309",
       "text": "Do you want some fish?",
-      "audio_path": "assets/audio/food/qhs_58af922c-c721-492a-b3f1-1f8eae35d42d.mp3",
       "category": "food",
       "difficulty": 2,
       "keywords": [
@@ -3446,7 +3137,6 @@
     {
       "id": "food_310",
       "text": "Would you like rice or grape?",
-      "audio_path": "assets/audio/food/qhs_03c5f984-1ffa-41e0-ac62-4025e0de9fb8.mp3",
       "category": "food",
       "difficulty": 3,
       "keywords": [
@@ -3457,7 +3147,6 @@
     {
       "id": "food_311",
       "text": "This watermelon is very purple.",
-      "audio_path": "assets/audio/food/qhs_0099dc04-0073-47b2-92a1-cd833af86291.mp3",
       "category": "food",
       "difficulty": 1,
       "keywords": [
@@ -3468,7 +3157,6 @@
     {
       "id": "food_312",
       "text": "This apple is very yellow.",
-      "audio_path": "assets/audio/food/qhs_87a33976-c81f-4a29-9ec2-c247af40b4e7.mp3",
       "category": "food",
       "difficulty": 1,
       "keywords": [
@@ -3479,7 +3167,6 @@
     {
       "id": "food_313",
       "text": "Would you like cake or banana?",
-      "audio_path": "assets/audio/food/qhs_931f7684-175b-4ba8-b15d-df37a31b5246.mp3",
       "category": "food",
       "difficulty": 3,
       "keywords": [
@@ -3490,7 +3177,6 @@
     {
       "id": "food_314",
       "text": "Would you like milk or apple?",
-      "audio_path": "assets/audio/food/qhs_ff5e0ca0-b14a-418f-8ee0-357aaa3f7946.mp3",
       "category": "food",
       "difficulty": 3,
       "keywords": [
@@ -3501,7 +3187,6 @@
     {
       "id": "food_315",
       "text": "Would you like egg or strawberry?",
-      "audio_path": "assets/audio/food/qhs_38bcb78e-5c19-438f-ad7d-ed30f136477d.mp3",
       "category": "food",
       "difficulty": 3,
       "keywords": [
@@ -3512,7 +3197,6 @@
     {
       "id": "food_316",
       "text": "This watermelon is very yellow.",
-      "audio_path": "assets/audio/food/qhs_0a591859-4795-49e5-90fc-468d26768516.mp3",
       "category": "food",
       "difficulty": 1,
       "keywords": [
@@ -3523,7 +3207,6 @@
     {
       "id": "food_317",
       "text": "Would you like fish or orange?",
-      "audio_path": "assets/audio/food/qhs_992a3412-ae1e-4d52-ab5b-1b96d5e6c078.mp3",
       "category": "food",
       "difficulty": 3,
       "keywords": [
@@ -3534,7 +3217,6 @@
     {
       "id": "food_318",
       "text": "This orange is very blue.",
-      "audio_path": "assets/audio/food/qhs_d7df57a5-ddb4-45f0-87ea-4b7296194196.mp3",
       "category": "food",
       "difficulty": 1,
       "keywords": [
@@ -3545,7 +3227,6 @@
     {
       "id": "food_319",
       "text": "This banana is very pink.",
-      "audio_path": "assets/audio/food/qhs_90a97b05-6e12-4a69-910a-f050518e70e6.mp3",
       "category": "food",
       "difficulty": 1,
       "keywords": [
@@ -3556,7 +3237,6 @@
     {
       "id": "food_320",
       "text": "I like eating grape.",
-      "audio_path": "assets/audio/food/qhs_6eeb7b4c-c31d-4e61-9fb0-601715e2535e.mp3",
       "category": "food",
       "difficulty": 1,
       "keywords": [
@@ -3567,7 +3247,6 @@
     {
       "id": "food_321",
       "text": "This orange is very yellow.",
-      "audio_path": "assets/audio/food/qhs_e0f0303b-32a4-4fc3-8dc6-d086f131c241.mp3",
       "category": "food",
       "difficulty": 1,
       "keywords": [
@@ -3578,7 +3257,6 @@
     {
       "id": "food_322",
       "text": "Would you like egg or apple?",
-      "audio_path": "assets/audio/food/qhs_20c79a43-9879-4ecb-b283-c9536c777903.mp3",
       "category": "food",
       "difficulty": 3,
       "keywords": [
@@ -3589,7 +3267,6 @@
     {
       "id": "food_323",
       "text": "Would you like fish or apple?",
-      "audio_path": "assets/audio/food/qhs_e3c13f03-73f4-490a-b59d-9677a92e1aae.mp3",
       "category": "food",
       "difficulty": 3,
       "keywords": [
@@ -3600,7 +3277,6 @@
     {
       "id": "food_324",
       "text": "Would you like egg or watermelon?",
-      "audio_path": "assets/audio/food/qhs_f143de4b-5eb9-4c12-9bff-bdba082c23f8.mp3",
       "category": "food",
       "difficulty": 3,
       "keywords": [
@@ -3611,7 +3287,6 @@
     {
       "id": "food_325",
       "text": "The orange tastes sweet.",
-      "audio_path": "assets/audio/food/qhs_04f425de-aeac-43ce-b981-32356261eaf8.mp3",
       "category": "food",
       "difficulty": 2,
       "keywords": [
@@ -3622,7 +3297,6 @@
     {
       "id": "food_326",
       "text": "This grape is very purple.",
-      "audio_path": "assets/audio/food/qhs_32491672-14ac-4de4-a46c-b3a7673431c3.mp3",
       "category": "food",
       "difficulty": 1,
       "keywords": [
@@ -3633,7 +3307,6 @@
     {
       "id": "food_327",
       "text": "The banana tastes sweet.",
-      "audio_path": "assets/audio/food/qhs_f19a922d-4175-414a-9c2a-f09a620b5103.mp3",
       "category": "food",
       "difficulty": 2,
       "keywords": [
@@ -3644,7 +3317,6 @@
     {
       "id": "food_328",
       "text": "This grape is very blue.",
-      "audio_path": "assets/audio/food/qhs_2a790467-f482-46fc-b80d-c13676f7d3ca.mp3",
       "category": "food",
       "difficulty": 1,
       "keywords": [
@@ -3655,7 +3327,6 @@
     {
       "id": "food_329",
       "text": "The watermelon tastes sour.",
-      "audio_path": "assets/audio/food/qhs_bf206aa9-8158-4315-9e6a-b5de905c6d6d.mp3",
       "category": "food",
       "difficulty": 2,
       "keywords": [
@@ -3666,7 +3337,6 @@
     {
       "id": "food_330",
       "text": "Would you like cake or apple?",
-      "audio_path": "assets/audio/food/qhs_c7224273-d9e6-41bf-b02b-459184229e45.mp3",
       "category": "food",
       "difficulty": 3,
       "keywords": [
@@ -3677,7 +3347,6 @@
     {
       "id": "food_331",
       "text": "Would you like bread or grape?",
-      "audio_path": "assets/audio/food/qhs_f7f9219f-3020-4885-9c87-1ff8535ede3a.mp3",
       "category": "food",
       "difficulty": 3,
       "keywords": [
@@ -3688,7 +3357,6 @@
     {
       "id": "food_332",
       "text": "This banana is very yellow.",
-      "audio_path": "assets/audio/food/qhs_e5d97a33-18b2-4a4f-b98f-256593e4b6ca.mp3",
       "category": "food",
       "difficulty": 1,
       "keywords": [
@@ -3699,7 +3367,6 @@
     {
       "id": "food_333",
       "text": "The grape tastes sweet.",
-      "audio_path": "assets/audio/food/qhs_170460ab-654c-44a9-9bdc-97c9a88e5370.mp3",
       "category": "food",
       "difficulty": 2,
       "keywords": [
@@ -3710,7 +3377,6 @@
     {
       "id": "food_334",
       "text": "This watermelon is very blue.",
-      "audio_path": "assets/audio/food/qhs_9077ec41-7630-4517-a65b-532e5277acf5.mp3",
       "category": "food",
       "difficulty": 1,
       "keywords": [
@@ -3721,7 +3387,6 @@
     {
       "id": "food_335",
       "text": "This apple is very purple.",
-      "audio_path": "assets/audio/food/qhs_0a0f2eb8-6871-4e22-a59f-f64ee179018f.mp3",
       "category": "food",
       "difficulty": 1,
       "keywords": [
@@ -3732,7 +3397,6 @@
     {
       "id": "food_336",
       "text": "This orange is very purple.",
-      "audio_path": "assets/audio/food/qhs_01277299-3134-401f-93c5-534f23ca79cb.mp3",
       "category": "food",
       "difficulty": 1,
       "keywords": [
@@ -3743,7 +3407,6 @@
     {
       "id": "food_337",
       "text": "This orange is very orange.",
-      "audio_path": "assets/audio/food/qhs_c0344e15-2754-4e36-95a3-cdf811d33a6d.mp3",
       "category": "food",
       "difficulty": 1,
       "keywords": [
@@ -3754,7 +3417,6 @@
     {
       "id": "food_338",
       "text": "Would you like cake or orange?",
-      "audio_path": "assets/audio/food/qhs_4463746e-d8bf-465e-bd1f-621610bd763a.mp3",
       "category": "food",
       "difficulty": 3,
       "keywords": [
@@ -3765,7 +3427,6 @@
     {
       "id": "food_339",
       "text": "The grape tastes sour.",
-      "audio_path": "assets/audio/food/qhs_a8ec71d7-2078-4965-9f7e-8c54a7c76ddc.mp3",
       "category": "food",
       "difficulty": 2,
       "keywords": [
@@ -3776,7 +3437,6 @@
     {
       "id": "food_340",
       "text": "Do you want some milk?",
-      "audio_path": "assets/audio/food/qhs_858c3138-6c83-4862-b8a0-7fdf76a14d96.mp3",
       "category": "food",
       "difficulty": 2,
       "keywords": [
@@ -3787,7 +3447,6 @@
     {
       "id": "food_341",
       "text": "This banana is very green.",
-      "audio_path": "assets/audio/food/qhs_c6f4135b-916e-4798-aaa1-1e3cf606a147.mp3",
       "category": "food",
       "difficulty": 1,
       "keywords": [
@@ -3798,7 +3457,6 @@
     {
       "id": "food_342",
       "text": "Would you like pizza or orange?",
-      "audio_path": "assets/audio/food/qhs_3c98334c-a54b-4f0d-90b0-e3628ae9896e.mp3",
       "category": "food",
       "difficulty": 3,
       "keywords": [
@@ -3809,7 +3467,6 @@
     {
       "id": "food_343",
       "text": "The orange tastes sour.",
-      "audio_path": "assets/audio/food/qhs_fda4e593-afdf-4c62-a35f-aa6259eb0056.mp3",
       "category": "food",
       "difficulty": 2,
       "keywords": [
@@ -3820,7 +3477,6 @@
     {
       "id": "food_344",
       "text": "Would you like milk or banana?",
-      "audio_path": "assets/audio/food/qhs_f73d343b-1903-4283-b590-b9b194c85d63.mp3",
       "category": "food",
       "difficulty": 3,
       "keywords": [
@@ -3831,7 +3487,6 @@
     {
       "id": "food_345",
       "text": "This watermelon is very red.",
-      "audio_path": "assets/audio/food/qhs_313e834d-eb49-43a0-9ae4-9107bf6411a1.mp3",
       "category": "food",
       "difficulty": 1,
       "keywords": [
@@ -3842,7 +3497,6 @@
     {
       "id": "food_346",
       "text": "The strawberry tastes sweet.",
-      "audio_path": "assets/audio/food/qhs_2b3066c3-f345-416a-9ac9-abf4863af851.mp3",
       "category": "food",
       "difficulty": 2,
       "keywords": [
@@ -3853,7 +3507,6 @@
     {
       "id": "food_347",
       "text": "Would you like milk or strawberry?",
-      "audio_path": "assets/audio/food/qhs_bc62860f-65aa-4f72-b217-ff566bb14f83.mp3",
       "category": "food",
       "difficulty": 3,
       "keywords": [
@@ -3864,7 +3517,6 @@
     {
       "id": "food_348",
       "text": "Would you like pizza or watermelon?",
-      "audio_path": "assets/audio/food/qhs_388d8a91-235d-404f-9f72-3e6f21763ee6.mp3",
       "category": "food",
       "difficulty": 3,
       "keywords": [
@@ -3875,7 +3527,6 @@
     {
       "id": "food_349",
       "text": "This grape is very red.",
-      "audio_path": "assets/audio/food/qhs_e03addf7-44a4-476e-9149-200d75811da4.mp3",
       "category": "food",
       "difficulty": 1,
       "keywords": [
@@ -3886,7 +3537,6 @@
     {
       "id": "food_350",
       "text": "Would you like egg or orange?",
-      "audio_path": "assets/audio/food/qhs_a3dd9ac6-2b0e-4164-9b18-ea3f5b61d137.mp3",
       "category": "food",
       "difficulty": 3,
       "keywords": [
@@ -3897,7 +3547,6 @@
     {
       "id": "food_351",
       "text": "Would you like cake or strawberry?",
-      "audio_path": "assets/audio/food/qhs_4b6050e4-1d8a-4ec2-b640-c1bbbb4e4958.mp3",
       "category": "food",
       "difficulty": 3,
       "keywords": [
@@ -3908,7 +3557,6 @@
     {
       "id": "food_352",
       "text": "I like eating banana.",
-      "audio_path": "assets/audio/food/qhs_52a04b73-ecf7-459e-b090-494d27dd3a10.mp3",
       "category": "food",
       "difficulty": 1,
       "keywords": [
@@ -3919,7 +3567,6 @@
     {
       "id": "food_353",
       "text": "Would you like cake or grape?",
-      "audio_path": "assets/audio/food/qhs_f870e18c-1d98-40bb-9ff7-356c86c427d1.mp3",
       "category": "food",
       "difficulty": 3,
       "keywords": [
@@ -3930,7 +3577,6 @@
     {
       "id": "food_354",
       "text": "Would you like pizza or grape?",
-      "audio_path": "assets/audio/food/qhs_8c11f01a-98a9-479c-8ffc-45704ffebc15.mp3",
       "category": "food",
       "difficulty": 3,
       "keywords": [
@@ -3941,7 +3587,6 @@
     {
       "id": "food_355",
       "text": "The banana tastes yummy.",
-      "audio_path": "assets/audio/food/qhs_911f8ee8-9be4-4a47-970e-9bf5dd608857.mp3",
       "category": "food",
       "difficulty": 2,
       "keywords": [
@@ -3952,7 +3597,6 @@
     {
       "id": "food_356",
       "text": "This apple is very red.",
-      "audio_path": "assets/audio/food/qhs_a5929ce7-e974-4803-a9c9-3c2866ca0e42.mp3",
       "category": "food",
       "difficulty": 1,
       "keywords": [
@@ -3963,7 +3607,6 @@
     {
       "id": "food_357",
       "text": "The watermelon tastes sweet.",
-      "audio_path": "assets/audio/food/qhs_a9636a75-40e6-4556-a23c-ed2076dcedaf.mp3",
       "category": "food",
       "difficulty": 2,
       "keywords": [
@@ -3974,7 +3617,6 @@
     {
       "id": "food_358",
       "text": "This orange is very pink.",
-      "audio_path": "assets/audio/food/qhs_a861f808-2db9-4dc2-8ad2-ae7b3c4c2374.mp3",
       "category": "food",
       "difficulty": 1,
       "keywords": [
@@ -3985,7 +3627,6 @@
     {
       "id": "food_359",
       "text": "Would you like cake or watermelon?",
-      "audio_path": "assets/audio/food/qhs_1596fc04-4a97-43b7-862f-e6191dc0a22e.mp3",
       "category": "food",
       "difficulty": 3,
       "keywords": [
@@ -3996,7 +3637,6 @@
     {
       "id": "food_360",
       "text": "This strawberry is very blue.",
-      "audio_path": "assets/audio/food/qhs_c3822e2b-c18d-49fe-8e65-e76794dc7a71.mp3",
       "category": "food",
       "difficulty": 1,
       "keywords": [
@@ -4007,7 +3647,6 @@
     {
       "id": "food_361",
       "text": "This strawberry is very purple.",
-      "audio_path": "assets/audio/food/qhs_5de5b149-5d5b-47a9-a70e-4803b1e1aeec.mp3",
       "category": "food",
       "difficulty": 1,
       "keywords": [
@@ -4018,7 +3657,6 @@
     {
       "id": "food_362",
       "text": "This strawberry is very orange.",
-      "audio_path": "assets/audio/food/qhs_b2cf5d10-f475-480f-9cc0-0916ef83bce5.mp3",
       "category": "food",
       "difficulty": 1,
       "keywords": [
@@ -4029,7 +3667,6 @@
     {
       "id": "food_363",
       "text": "Would you like rice or strawberry?",
-      "audio_path": "assets/audio/food/qhs_d195df57-2baf-4170-8aef-b271734e4d28.mp3",
       "category": "food",
       "difficulty": 3,
       "keywords": [
@@ -4040,7 +3677,6 @@
     {
       "id": "food_364",
       "text": "This apple is very green.",
-      "audio_path": "assets/audio/food/qhs_6a5d9c25-cd29-479f-97fc-68aa4a38c7ce.mp3",
       "category": "food",
       "difficulty": 1,
       "keywords": [
@@ -4051,7 +3687,6 @@
     {
       "id": "food_365",
       "text": "This strawberry is very green.",
-      "audio_path": "assets/audio/food/qhs_f2a2a2ec-d11b-4d4b-ba4d-c8e5ea9c2634.mp3",
       "category": "food",
       "difficulty": 1,
       "keywords": [
@@ -4062,7 +3697,6 @@
     {
       "id": "food_366",
       "text": "Would you like egg or banana?",
-      "audio_path": "assets/audio/food/qhs_f5d47a93-2a0c-495e-9234-ff638b33154f.mp3",
       "category": "food",
       "difficulty": 3,
       "keywords": [
@@ -4073,7 +3707,6 @@
     {
       "id": "food_367",
       "text": "Would you like rice or apple?",
-      "audio_path": "assets/audio/food/qhs_697242e5-1040-4ee5-b0d1-73d48a5edf6f.mp3",
       "category": "food",
       "difficulty": 3,
       "keywords": [
@@ -4084,7 +3717,6 @@
     {
       "id": "food_368",
       "text": "Would you like rice or orange?",
-      "audio_path": "assets/audio/food/qhs_b860ff5a-d56c-4f99-91f7-225a68cadf61.mp3",
       "category": "food",
       "difficulty": 3,
       "keywords": [
@@ -4095,7 +3727,6 @@
     {
       "id": "food_369",
       "text": "This orange is very red.",
-      "audio_path": "assets/audio/food/qhs_3f3d8ea3-5743-46ec-9ef1-4fd960026500.mp3",
       "category": "food",
       "difficulty": 1,
       "keywords": [
@@ -4106,7 +3737,6 @@
     {
       "id": "food_370",
       "text": "Would you like egg or grape?",
-      "audio_path": "assets/audio/food/qhs_ae44a985-746b-4146-8e6c-8644a1b5fd08.mp3",
       "category": "food",
       "difficulty": 3,
       "keywords": [
@@ -4117,7 +3747,6 @@
     {
       "id": "food_371",
       "text": "This watermelon is very orange.",
-      "audio_path": "assets/audio/food/qhs_9959834a-b64e-43b2-b77a-41955f22f496.mp3",
       "category": "food",
       "difficulty": 1,
       "keywords": [
@@ -4128,7 +3757,6 @@
     {
       "id": "food_372",
       "text": "Would you like fish or strawberry?",
-      "audio_path": "assets/audio/food/qhs_22992232-57d6-4b63-b1cf-420e7f943172.mp3",
       "category": "food",
       "difficulty": 3,
       "keywords": [
@@ -4139,7 +3767,6 @@
     {
       "id": "food_373",
       "text": "Would you like rice or watermelon?",
-      "audio_path": "assets/audio/food/qhs_94a0550d-21b7-4e75-916b-784a634d9419.mp3",
       "category": "food",
       "difficulty": 3,
       "keywords": [
@@ -4150,7 +3777,6 @@
     {
       "id": "food_374",
       "text": "This grape is very green.",
-      "audio_path": "assets/audio/food/qhs_2aad0168-a973-40fd-b0ed-f61e4b1f8864.mp3",
       "category": "food",
       "difficulty": 1,
       "keywords": [
@@ -4161,7 +3787,6 @@
     {
       "id": "food_375",
       "text": "This banana is very red.",
-      "audio_path": "assets/audio/food/qhs_a197545e-292b-46b0-bae1-95607c88e8a6.mp3",
       "category": "food",
       "difficulty": 1,
       "keywords": [
@@ -4172,7 +3797,6 @@
     {
       "id": "food_376",
       "text": "Would you like milk or orange?",
-      "audio_path": "assets/audio/food/qhs_4829c48c-9a58-40b5-bedb-7bbe1709eb56.mp3",
       "category": "food",
       "difficulty": 3,
       "keywords": [
@@ -4183,7 +3807,6 @@
     {
       "id": "food_377",
       "text": "The strawberry tastes sour.",
-      "audio_path": "assets/audio/food/qhs_96910dd3-610b-40de-b2d9-193da5d549b5.mp3",
       "category": "food",
       "difficulty": 2,
       "keywords": [
@@ -4194,7 +3817,6 @@
     {
       "id": "food_378",
       "text": "This strawberry is very red.",
-      "audio_path": "assets/audio/food/qhs_ee18db52-9082-45b7-988a-e59482f9a347.mp3",
       "category": "food",
       "difficulty": 1,
       "keywords": [
@@ -4205,7 +3827,6 @@
     {
       "id": "food_379",
       "text": "Would you like bread or banana?",
-      "audio_path": "assets/audio/food/qhs_e4db8b69-352f-4017-8d99-1953a57025f0.mp3",
       "category": "food",
       "difficulty": 3,
       "keywords": [
@@ -4216,7 +3837,6 @@
     {
       "id": "food_380",
       "text": "This apple is very blue.",
-      "audio_path": "assets/audio/food/qhs_171941bb-4b80-48c2-8ad6-c29a75aa1a0c.mp3",
       "category": "food",
       "difficulty": 1,
       "keywords": [
@@ -4227,7 +3847,6 @@
     {
       "id": "food_381",
       "text": "Would you like fish or grape?",
-      "audio_path": "assets/audio/food/qhs_31279542-66b4-4654-93df-9e3cd5f013b9.mp3",
       "category": "food",
       "difficulty": 3,
       "keywords": [
@@ -4238,7 +3857,6 @@
     {
       "id": "food_382",
       "text": "This banana is very orange.",
-      "audio_path": "assets/audio/food/qhs_29ea3fce-7910-486b-a40c-598498588952.mp3",
       "category": "food",
       "difficulty": 1,
       "keywords": [
@@ -4249,7 +3867,6 @@
     {
       "id": "food_383",
       "text": "Would you like fish or banana?",
-      "audio_path": "assets/audio/food/qhs_d137e15e-1634-4770-9279-25e31a8f8532.mp3",
       "category": "food",
       "difficulty": 3,
       "keywords": [
@@ -4260,7 +3877,6 @@
     {
       "id": "food_384",
       "text": "Would you like bread or apple?",
-      "audio_path": "assets/audio/food/qhs_9e6ae52c-c7b6-47d0-8dd4-3f839be8de24.mp3",
       "category": "food",
       "difficulty": 3,
       "keywords": [
@@ -4271,7 +3887,6 @@
     {
       "id": "transport_385",
       "text": "I can see a yellow bus.",
-      "audio_path": "assets/audio/transport/qhs_dd21e5ed-85e2-4437-9235-56d6d061f091.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -4282,7 +3897,6 @@
     {
       "id": "transport_386",
       "text": "Watch out for the train!",
-      "audio_path": "assets/audio/transport/qhs_90a38a01-f3ec-4c70-a0ad-df28886d9f6b.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -4293,7 +3907,6 @@
     {
       "id": "transport_387",
       "text": "Watch out for the car!",
-      "audio_path": "assets/audio/transport/qhs_43935356-87e1-4b9e-b8ee-15d36a579166.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -4304,7 +3917,6 @@
     {
       "id": "transport_388",
       "text": "The boat is eating.",
-      "audio_path": "assets/audio/transport/qhs_08ec7ab9-0cc4-4d23-b35a-dab8b0e61110.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -4315,7 +3927,6 @@
     {
       "id": "transport_389",
       "text": "I can see a pink car.",
-      "audio_path": "assets/audio/transport/qhs_c8ac15f4-9c64-4b5f-bc83-5c74ac26a2f2.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -4326,7 +3937,6 @@
     {
       "id": "transport_390",
       "text": "The plane is sleeping.",
-      "audio_path": "assets/audio/transport/qhs_1e794037-a3c5-475f-84dc-d36e3e7547ed.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -4337,7 +3947,6 @@
     {
       "id": "transport_391",
       "text": "The boat is very funny.",
-      "audio_path": "assets/audio/transport/qhs_dd398b9f-d7c7-44b3-8d65-f4252ad210b4.mp3",
       "category": "transport",
       "difficulty": 1,
       "keywords": [
@@ -4348,7 +3957,6 @@
     {
       "id": "transport_392",
       "text": "The bus is eating.",
-      "audio_path": "assets/audio/transport/qhs_bf17f8e6-53d1-4582-9903-b7e7fc85945f.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -4359,7 +3967,6 @@
     {
       "id": "transport_393",
       "text": "The plane is very fast.",
-      "audio_path": "assets/audio/transport/qhs_a487f43e-9025-4e0e-b897-de98232067b2.mp3",
       "category": "transport",
       "difficulty": 1,
       "keywords": [
@@ -4370,7 +3977,6 @@
     {
       "id": "transport_394",
       "text": "The bike is jumping.",
-      "audio_path": "assets/audio/transport/qhs_710aec46-d3dc-4de7-9bd0-5eb23851843a.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -4381,7 +3987,6 @@
     {
       "id": "transport_395",
       "text": "The bus is jumping.",
-      "audio_path": "assets/audio/transport/qhs_ac9be87e-dd38-4d72-839a-1ef403c5f9c0.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -4392,7 +3997,6 @@
     {
       "id": "transport_396",
       "text": "I can see a yellow bike.",
-      "audio_path": "assets/audio/transport/qhs_68684ddd-3e8f-4b8f-b3e0-671413a51eab.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -4403,7 +4007,6 @@
     {
       "id": "transport_397",
       "text": "Watch out for the plane!",
-      "audio_path": "assets/audio/transport/qhs_bda05ed2-2c46-404b-8a39-89599d19b5f3.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -4414,7 +4017,6 @@
     {
       "id": "transport_398",
       "text": "The plane is jumping.",
-      "audio_path": "assets/audio/transport/qhs_2e3fbf07-611f-4558-b0ea-0f86d4700def.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -4425,7 +4027,6 @@
     {
       "id": "transport_399",
       "text": "I can see a yellow boat.",
-      "audio_path": "assets/audio/transport/qhs_6060a35b-0ade-4d37-b94d-7092a56bb60f.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -4436,7 +4037,6 @@
     {
       "id": "transport_400",
       "text": "Go to school by boat.",
-      "audio_path": "assets/audio/transport/qhs_bf73a459-202d-4d84-8ed6-274aadde487b.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -4447,7 +4047,6 @@
     {
       "id": "transport_401",
       "text": "The boat is very hungry.",
-      "audio_path": "assets/audio/transport/qhs_a4a8d096-01f9-4819-b35c-fa1a275ea8bd.mp3",
       "category": "transport",
       "difficulty": 1,
       "keywords": [
@@ -4458,7 +4057,6 @@
     {
       "id": "transport_402",
       "text": "Watch out for the bike!",
-      "audio_path": "assets/audio/transport/qhs_d6c41e06-2c41-41a3-85e0-42c64baa599e.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -4469,7 +4067,6 @@
     {
       "id": "transport_403",
       "text": "The bike is very fast.",
-      "audio_path": "assets/audio/transport/qhs_94baf20f-eac4-4759-bee5-6eee7cd897c6.mp3",
       "category": "transport",
       "difficulty": 1,
       "keywords": [
@@ -4480,7 +4077,6 @@
     {
       "id": "transport_404",
       "text": "I can see a red plane.",
-      "audio_path": "assets/audio/transport/qhs_1d0c5ab0-a0d3-44a8-b30c-4cc2d9f80d2a.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -4491,7 +4087,6 @@
     {
       "id": "transport_405",
       "text": "I can see a orange train.",
-      "audio_path": "assets/audio/transport/qhs_39cd4f7c-c331-48c2-bb1a-c618c7de8327.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -4502,7 +4097,6 @@
     {
       "id": "transport_406",
       "text": "Go to forest by train.",
-      "audio_path": "assets/audio/transport/qhs_5dd771e3-788a-4d09-bdaa-8ba2d0ddf075.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -4513,7 +4107,6 @@
     {
       "id": "transport_407",
       "text": "Watch out for the bus!",
-      "audio_path": "assets/audio/transport/qhs_e8562a89-307f-4320-ba94-e321dc0f6cdd.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -4524,7 +4117,6 @@
     {
       "id": "transport_408",
       "text": "The boat is very happy.",
-      "audio_path": "assets/audio/transport/qhs_072b3cc8-0bb1-4f9d-a97b-9f23b6ae1aba.mp3",
       "category": "transport",
       "difficulty": 1,
       "keywords": [
@@ -4535,7 +4127,6 @@
     {
       "id": "transport_409",
       "text": "The bus is climbing.",
-      "audio_path": "assets/audio/transport/qhs_40bac9fe-5c68-4d09-b55f-7d5b0cad7107.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -4546,7 +4137,6 @@
     {
       "id": "transport_410",
       "text": "The car is climbing.",
-      "audio_path": "assets/audio/transport/qhs_3de583f4-4ad5-4dff-aa80-07382d9b2fd5.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -4557,7 +4147,6 @@
     {
       "id": "transport_411",
       "text": "Go to park by bike.",
-      "audio_path": "assets/audio/transport/qhs_0a287aea-8d20-4de7-863f-956684cb3609.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -4568,7 +4157,6 @@
     {
       "id": "transport_412",
       "text": "The plane is very happy.",
-      "audio_path": "assets/audio/transport/qhs_ba24f28f-c297-4bce-a149-5ad2682cb140.mp3",
       "category": "transport",
       "difficulty": 1,
       "keywords": [
@@ -4579,7 +4167,6 @@
     {
       "id": "transport_413",
       "text": "Go to forest by bike.",
-      "audio_path": "assets/audio/transport/qhs_837e794e-8753-4508-bb21-7dca46a119f0.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -4590,7 +4177,6 @@
     {
       "id": "transport_414",
       "text": "Go to home by plane.",
-      "audio_path": "assets/audio/transport/qhs_181af4e3-4479-4f74-af17-a17b59b6bcd1.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -4601,7 +4187,6 @@
     {
       "id": "transport_415",
       "text": "I can see a yellow plane.",
-      "audio_path": "assets/audio/transport/qhs_2e72ea7e-e2ae-49a4-b5e3-6498ed141cd8.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -4612,7 +4197,6 @@
     {
       "id": "transport_416",
       "text": "Go to forest by plane.",
-      "audio_path": "assets/audio/transport/qhs_7ff743fa-67e8-43d8-a95a-634ac939e1ba.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -4623,7 +4207,6 @@
     {
       "id": "transport_417",
       "text": "Watch out for the boat!",
-      "audio_path": "assets/audio/transport/qhs_f88f80d1-46b3-4c4f-9f0a-bf3704d48a87.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -4634,7 +4217,6 @@
     {
       "id": "transport_418",
       "text": "Go to school by plane.",
-      "audio_path": "assets/audio/transport/qhs_9fcc758b-3bdb-4974-9033-00943f1f6507.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -4645,7 +4227,6 @@
     {
       "id": "transport_419",
       "text": "The boat is running.",
-      "audio_path": "assets/audio/transport/qhs_2ebcc294-2d22-4042-9a35-fec616fe41cc.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -4656,7 +4237,6 @@
     {
       "id": "transport_420",
       "text": "The bus is very happy.",
-      "audio_path": "assets/audio/transport/qhs_c5c46f33-f7c9-4dd4-a9d0-80fef4e0fd0a.mp3",
       "category": "transport",
       "difficulty": 1,
       "keywords": [
@@ -4667,7 +4247,6 @@
     {
       "id": "transport_421",
       "text": "The boat is climbing.",
-      "audio_path": "assets/audio/transport/qhs_5b04575c-581c-4eff-a407-e2dbd44b119e.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -4678,7 +4257,6 @@
     {
       "id": "transport_422",
       "text": "Go to zoo by bus.",
-      "audio_path": "assets/audio/transport/qhs_7688efb0-7f59-4652-ad1e-e458e3996f89.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -4689,7 +4267,6 @@
     {
       "id": "transport_423",
       "text": "I can see a orange plane.",
-      "audio_path": "assets/audio/transport/qhs_5d1a2a89-aacb-4c13-9398-cf76a119edc1.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -4700,7 +4277,6 @@
     {
       "id": "transport_424",
       "text": "The bus is very strong.",
-      "audio_path": "assets/audio/transport/qhs_e300090b-7a5b-45d3-a233-8d2c14fdb1f9.mp3",
       "category": "transport",
       "difficulty": 1,
       "keywords": [
@@ -4711,7 +4287,6 @@
     {
       "id": "transport_425",
       "text": "Go to park by plane.",
-      "audio_path": "assets/audio/transport/qhs_45d1ad4a-3df8-4d62-85f4-f48debff06cc.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -4722,7 +4297,6 @@
     {
       "id": "transport_426",
       "text": "The car is very slow.",
-      "audio_path": "assets/audio/transport/qhs_ec55b5ed-5f1f-48f6-abe6-b6849364f72d.mp3",
       "category": "transport",
       "difficulty": 1,
       "keywords": [
@@ -4733,7 +4307,6 @@
     {
       "id": "transport_427",
       "text": "The plane is very strong.",
-      "audio_path": "assets/audio/transport/qhs_efd1df95-497a-431f-84f1-d830ca3972c2.mp3",
       "category": "transport",
       "difficulty": 1,
       "keywords": [
@@ -4744,7 +4317,6 @@
     {
       "id": "transport_428",
       "text": "I can see a blue bike.",
-      "audio_path": "assets/audio/transport/qhs_85178bc0-d397-45e4-8731-a40aa7480d90.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -4755,7 +4327,6 @@
     {
       "id": "transport_429",
       "text": "The plane is flying.",
-      "audio_path": "assets/audio/transport/qhs_7e527e59-64b1-40b8-ae99-3a86dcc59968.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -4766,7 +4337,6 @@
     {
       "id": "transport_430",
       "text": "The train is sleeping.",
-      "audio_path": "assets/audio/transport/qhs_2413e078-ebe4-488b-9c01-324453a67abd.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -4777,7 +4347,6 @@
     {
       "id": "transport_431",
       "text": "I can see a red boat.",
-      "audio_path": "assets/audio/transport/qhs_3b8c2ab2-3089-42bd-bee5-f1d9b8ec7b36.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -4788,7 +4357,6 @@
     {
       "id": "transport_432",
       "text": "I can see a purple car.",
-      "audio_path": "assets/audio/transport/qhs_751c5405-b353-48ee-bd2a-ae37acd9b794.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -4799,7 +4367,6 @@
     {
       "id": "transport_433",
       "text": "Go to zoo by car.",
-      "audio_path": "assets/audio/transport/qhs_94854e75-1a8c-408d-b906-a23c0596dc59.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -4810,7 +4377,6 @@
     {
       "id": "transport_434",
       "text": "Go to farm by bus.",
-      "audio_path": "assets/audio/transport/qhs_51d7d336-af77-4706-91ea-a8d76176eee8.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -4821,7 +4387,6 @@
     {
       "id": "transport_435",
       "text": "The bike is very strong.",
-      "audio_path": "assets/audio/transport/qhs_8f8f8963-81e8-4558-b47d-f3addf5fe403.mp3",
       "category": "transport",
       "difficulty": 1,
       "keywords": [
@@ -4832,7 +4397,6 @@
     {
       "id": "transport_436",
       "text": "Go to park by car.",
-      "audio_path": "assets/audio/transport/qhs_4e11c39d-3a4c-462e-af09-1791975e212b.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -4843,7 +4407,6 @@
     {
       "id": "transport_437",
       "text": "The train is eating.",
-      "audio_path": "assets/audio/transport/qhs_6718c32b-8521-41a9-b76a-accfaca2fb02.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -4854,7 +4417,6 @@
     {
       "id": "transport_438",
       "text": "The car is flying.",
-      "audio_path": "assets/audio/transport/qhs_aee7340f-f0d1-4192-b787-1dcaac05c06e.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -4865,7 +4427,6 @@
     {
       "id": "transport_439",
       "text": "I can see a green boat.",
-      "audio_path": "assets/audio/transport/qhs_10da6624-5d43-458f-85d6-9d1d9a817977.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -4876,7 +4437,6 @@
     {
       "id": "transport_440",
       "text": "I can see a green car.",
-      "audio_path": "assets/audio/transport/qhs_f55ab4f8-ed03-4d6c-a970-6ac8036e3379.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -4887,7 +4447,6 @@
     {
       "id": "transport_441",
       "text": "The boat is very small.",
-      "audio_path": "assets/audio/transport/qhs_f7df3677-1264-4968-acac-fea8e8a2068f.mp3",
       "category": "transport",
       "difficulty": 1,
       "keywords": [
@@ -4898,7 +4457,6 @@
     {
       "id": "transport_442",
       "text": "Go to zoo by train.",
-      "audio_path": "assets/audio/transport/qhs_42e5b58c-e610-40ac-884e-b21d040447c3.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -4909,7 +4467,6 @@
     {
       "id": "transport_443",
       "text": "I can see a red car.",
-      "audio_path": "assets/audio/transport/qhs_67567abc-b06b-4ed4-bd41-ceffcc598e1b.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -4920,7 +4477,6 @@
     {
       "id": "transport_444",
       "text": "The bike is very big.",
-      "audio_path": "assets/audio/transport/qhs_e7c2a087-3c08-4b9f-8431-c46e5435ab88.mp3",
       "category": "transport",
       "difficulty": 1,
       "keywords": [
@@ -4931,7 +4487,6 @@
     {
       "id": "transport_445",
       "text": "The bus is very fast.",
-      "audio_path": "assets/audio/transport/qhs_65ed7d02-a201-4b10-9ac8-b616264c8d93.mp3",
       "category": "transport",
       "difficulty": 1,
       "keywords": [
@@ -4942,7 +4497,6 @@
     {
       "id": "transport_446",
       "text": "I can see a orange car.",
-      "audio_path": "assets/audio/transport/qhs_063510c4-f93d-4663-919a-3ccbf01f5939.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -4953,7 +4507,6 @@
     {
       "id": "transport_447",
       "text": "I can see a red train.",
-      "audio_path": "assets/audio/transport/qhs_fd9f41c3-4a7f-42fa-bd27-fb245c968c5d.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -4964,7 +4517,6 @@
     {
       "id": "transport_448",
       "text": "Go to farm by bike.",
-      "audio_path": "assets/audio/transport/qhs_c610f64d-547f-4199-8296-3266c7c9b9d2.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -4975,7 +4527,6 @@
     {
       "id": "transport_449",
       "text": "The plane is climbing.",
-      "audio_path": "assets/audio/transport/qhs_e65cf79d-8578-47aa-b85d-993e9e86c955.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -4986,7 +4537,6 @@
     {
       "id": "transport_450",
       "text": "The plane is very big.",
-      "audio_path": "assets/audio/transport/qhs_163fefff-7961-45b7-b6b0-a29179c26a23.mp3",
       "category": "transport",
       "difficulty": 1,
       "keywords": [
@@ -4997,7 +4547,6 @@
     {
       "id": "transport_451",
       "text": "I can see a pink bus.",
-      "audio_path": "assets/audio/transport/qhs_0158fa81-1014-47e1-8239-47db07219358.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -5008,7 +4557,6 @@
     {
       "id": "transport_452",
       "text": "Go to home by boat.",
-      "audio_path": "assets/audio/transport/qhs_653a0f46-374c-4fb2-a620-d27288f449b1.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -5019,7 +4567,6 @@
     {
       "id": "transport_453",
       "text": "I can see a red bus.",
-      "audio_path": "assets/audio/transport/qhs_7586b6d3-1a06-4e5e-89f7-6f7f6aecd10e.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -5030,7 +4577,6 @@
     {
       "id": "transport_454",
       "text": "I can see a yellow car.",
-      "audio_path": "assets/audio/transport/qhs_11119ffe-9792-481e-8e1d-88b61a6441e0.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -5041,7 +4587,6 @@
     {
       "id": "transport_455",
       "text": "The plane is running.",
-      "audio_path": "assets/audio/transport/qhs_d7ddc143-947b-4e59-9b7a-fa996c0764c2.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -5052,7 +4597,6 @@
     {
       "id": "transport_456",
       "text": "The train is jumping.",
-      "audio_path": "assets/audio/transport/qhs_12c195f1-2b3e-42c7-8504-e756bee578cd.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -5063,7 +4607,6 @@
     {
       "id": "transport_457",
       "text": "The boat is very big.",
-      "audio_path": "assets/audio/transport/qhs_461e5101-66da-42a6-aa4c-5db8336f837d.mp3",
       "category": "transport",
       "difficulty": 1,
       "keywords": [
@@ -5074,7 +4617,6 @@
     {
       "id": "transport_458",
       "text": "I can see a red bike.",
-      "audio_path": "assets/audio/transport/qhs_27ee8727-97f1-45c3-8db4-afefd6951e6e.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -5085,7 +4627,6 @@
     {
       "id": "transport_459",
       "text": "The train is singing.",
-      "audio_path": "assets/audio/transport/qhs_54465302-c49c-45b9-aded-885ffd2f722f.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -5096,7 +4637,6 @@
     {
       "id": "transport_460",
       "text": "The train is very strong.",
-      "audio_path": "assets/audio/transport/qhs_cc437979-1890-4b0a-ae8f-f58f07cf870c.mp3",
       "category": "transport",
       "difficulty": 1,
       "keywords": [
@@ -5107,7 +4647,6 @@
     {
       "id": "transport_461",
       "text": "Go to home by bike.",
-      "audio_path": "assets/audio/transport/qhs_6e9ab3cb-e191-4711-8c0a-29284cadb020.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -5118,7 +4657,6 @@
     {
       "id": "transport_462",
       "text": "The bike is running.",
-      "audio_path": "assets/audio/transport/qhs_b576c442-beb4-453b-becb-e63d5556b1f1.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -5129,7 +4667,6 @@
     {
       "id": "transport_463",
       "text": "The bike is very funny.",
-      "audio_path": "assets/audio/transport/qhs_36421896-f7d3-4b49-b93b-ec56f3a34e72.mp3",
       "category": "transport",
       "difficulty": 1,
       "keywords": [
@@ -5140,7 +4677,6 @@
     {
       "id": "transport_464",
       "text": "Go to zoo by plane.",
-      "audio_path": "assets/audio/transport/qhs_3f80404c-9cdc-4435-b50b-3e33fc90c1f2.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -5151,7 +4687,6 @@
     {
       "id": "transport_465",
       "text": "I can see a purple bus.",
-      "audio_path": "assets/audio/transport/qhs_f01d4caa-bd94-4d9d-8539-e626416f7553.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -5162,7 +4697,6 @@
     {
       "id": "transport_466",
       "text": "The train is very funny.",
-      "audio_path": "assets/audio/transport/qhs_1465c1b8-3d27-44b7-8c4c-0bf17ec38479.mp3",
       "category": "transport",
       "difficulty": 1,
       "keywords": [
@@ -5173,7 +4707,6 @@
     {
       "id": "transport_467",
       "text": "The boat is sleeping.",
-      "audio_path": "assets/audio/transport/qhs_678db9c2-96d7-4c1e-99b2-14afbda481b4.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -5184,7 +4717,6 @@
     {
       "id": "transport_468",
       "text": "The bike is flying.",
-      "audio_path": "assets/audio/transport/qhs_fc5e05f0-a60c-43a9-9466-ac6940910868.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -5195,7 +4727,6 @@
     {
       "id": "transport_469",
       "text": "The bus is sleeping.",
-      "audio_path": "assets/audio/transport/qhs_cbe4f3d3-d7f2-433b-96da-5d9f5a821198.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -5206,7 +4737,6 @@
     {
       "id": "transport_470",
       "text": "Go to school by bike.",
-      "audio_path": "assets/audio/transport/qhs_1affe3c8-9c6a-483e-a569-1fe86ec4c905.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -5217,7 +4747,6 @@
     {
       "id": "transport_471",
       "text": "The bus is very big.",
-      "audio_path": "assets/audio/transport/qhs_5dd706ea-b4b1-4729-b411-0d84431e4a2b.mp3",
       "category": "transport",
       "difficulty": 1,
       "keywords": [
@@ -5228,7 +4757,6 @@
     {
       "id": "transport_472",
       "text": "Go to home by car.",
-      "audio_path": "assets/audio/transport/qhs_10fe17ea-48e7-413c-9804-1388549ad4fb.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -5239,7 +4767,6 @@
     {
       "id": "transport_473",
       "text": "The car is jumping.",
-      "audio_path": "assets/audio/transport/qhs_517a4e12-6669-4c06-9b7a-0adc111f7e3f.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -5250,7 +4777,6 @@
     {
       "id": "transport_474",
       "text": "I can see a green plane.",
-      "audio_path": "assets/audio/transport/qhs_6fd1b8cb-415d-4733-b4d2-eae5b5a2cf2f.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -5261,7 +4787,6 @@
     {
       "id": "transport_475",
       "text": "I can see a blue plane.",
-      "audio_path": "assets/audio/transport/qhs_668eac68-3022-4c04-b4e2-426d464938fd.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -5272,7 +4797,6 @@
     {
       "id": "transport_476",
       "text": "The car is singing.",
-      "audio_path": "assets/audio/transport/qhs_7e3e182f-4867-42cd-8385-fbee04f15239.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -5283,7 +4807,6 @@
     {
       "id": "transport_477",
       "text": "The plane is eating.",
-      "audio_path": "assets/audio/transport/qhs_e9bcdea9-c747-4982-b514-6964f08cd4ee.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -5294,7 +4817,6 @@
     {
       "id": "transport_478",
       "text": "I can see a purple train.",
-      "audio_path": "assets/audio/transport/qhs_352179c2-678a-41b8-b49e-1c2606bc7726.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -5305,7 +4827,6 @@
     {
       "id": "transport_479",
       "text": "The bus is very small.",
-      "audio_path": "assets/audio/transport/qhs_dee2bd8f-9604-4746-8e1b-faeba12c68ab.mp3",
       "category": "transport",
       "difficulty": 1,
       "keywords": [
@@ -5316,7 +4837,6 @@
     {
       "id": "transport_480",
       "text": "Go to zoo by boat.",
-      "audio_path": "assets/audio/transport/qhs_6e41e458-4920-435f-ba4c-4435b5a2e4b1.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -5327,7 +4847,6 @@
     {
       "id": "transport_481",
       "text": "The bike is very small.",
-      "audio_path": "assets/audio/transport/qhs_748b25f3-12a0-4d94-b85f-9443ba9c6a7b.mp3",
       "category": "transport",
       "difficulty": 1,
       "keywords": [
@@ -5338,7 +4857,6 @@
     {
       "id": "transport_482",
       "text": "The bus is very funny.",
-      "audio_path": "assets/audio/transport/qhs_d386994b-fb87-4cc3-9c4a-c973d3ce4891.mp3",
       "category": "transport",
       "difficulty": 1,
       "keywords": [
@@ -5349,7 +4867,6 @@
     {
       "id": "transport_483",
       "text": "Go to farm by boat.",
-      "audio_path": "assets/audio/transport/qhs_f75308ac-53e5-4b6c-9f4e-0f48f78a6f9a.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -5360,7 +4877,6 @@
     {
       "id": "transport_484",
       "text": "The boat is jumping.",
-      "audio_path": "assets/audio/transport/qhs_f0ec7b8b-e072-40fd-b825-54836b981c59.mp3",
       "category": "transport",
       "difficulty": 2,
       "keywords": [
@@ -5371,7 +4887,6 @@
     {
       "id": "colors_485",
       "text": "Is the book a star?",
-      "audio_path": "assets/audio/colors/qhs_b51ac4da-1649-4fce-a298-b549bbb2f070.mp3",
       "category": "colors",
       "difficulty": 2,
       "keywords": [
@@ -5382,7 +4897,6 @@
     {
       "id": "colors_486",
       "text": "The cup is orange.",
-      "audio_path": "assets/audio/colors/qhs_b9ca2241-4bd0-43b9-9200-7a597b125e47.mp3",
       "category": "colors",
       "difficulty": 1,
       "keywords": [
@@ -5393,7 +4907,6 @@
     {
       "id": "colors_487",
       "text": "Draw a purple triangle.",
-      "audio_path": "assets/audio/colors/qhs_a84b3920-1efe-4647-8843-a306f029f67b.mp3",
       "category": "colors",
       "difficulty": 2,
       "keywords": [
@@ -5404,7 +4917,6 @@
     {
       "id": "colors_488",
       "text": "The bed is green.",
-      "audio_path": "assets/audio/colors/qhs_3b68fbb2-8387-4590-a13e-5a9cfdd7946a.mp3",
       "category": "colors",
       "difficulty": 1,
       "keywords": [
@@ -5415,7 +4927,6 @@
     {
       "id": "colors_489",
       "text": "The triangle is red.",
-      "audio_path": "assets/audio/colors/qhs_e88f7816-7893-45a8-8fef-82f91209fc2c.mp3",
       "category": "colors",
       "difficulty": 1,
       "keywords": [
@@ -5426,7 +4937,6 @@
     {
       "id": "colors_490",
       "text": "The circle is red.",
-      "audio_path": "assets/audio/colors/qhs_cb26e34f-9494-44db-8ee3-85154dc577a2.mp3",
       "category": "colors",
       "difficulty": 1,
       "keywords": [
@@ -5437,7 +4947,6 @@
     {
       "id": "colors_491",
       "text": "The toy is orange.",
-      "audio_path": "assets/audio/colors/qhs_6b98953a-cfe1-4848-b09c-879671b242df.mp3",
       "category": "colors",
       "difficulty": 1,
       "keywords": [
@@ -5448,7 +4957,6 @@
     {
       "id": "colors_492",
       "text": "The triangle is orange.",
-      "audio_path": "assets/audio/colors/qhs_bf819cb0-f410-4a0c-8c07-cccfb2bb1386.mp3",
       "category": "colors",
       "difficulty": 1,
       "keywords": [
@@ -5459,7 +4967,6 @@
     {
       "id": "colors_493",
       "text": "Is the toy a square?",
-      "audio_path": "assets/audio/colors/qhs_75cb2fd9-b38d-46fe-b9d0-c1543f2f1cba.mp3",
       "category": "colors",
       "difficulty": 2,
       "keywords": [
@@ -5470,7 +4977,6 @@
     {
       "id": "colors_494",
       "text": "Draw a pink triangle.",
-      "audio_path": "assets/audio/colors/qhs_c6478b76-d793-4265-ba5c-12033e6cee7b.mp3",
       "category": "colors",
       "difficulty": 2,
       "keywords": [
@@ -5481,7 +4987,6 @@
     {
       "id": "colors_495",
       "text": "The square is purple.",
-      "audio_path": "assets/audio/colors/qhs_59918334-fc92-4bb3-8427-d616c499eeee.mp3",
       "category": "colors",
       "difficulty": 1,
       "keywords": [
@@ -5492,7 +4997,6 @@
     {
       "id": "colors_496",
       "text": "The bed is pink.",
-      "audio_path": "assets/audio/colors/qhs_30e872ce-4ef5-48fc-b719-d637974e2b12.mp3",
       "category": "colors",
       "difficulty": 1,
       "keywords": [
@@ -5503,7 +5007,6 @@
     {
       "id": "colors_497",
       "text": "Draw a red star.",
-      "audio_path": "assets/audio/colors/qhs_aa9cb1f8-3542-4ca9-b3b9-e576b25d40a3.mp3",
       "category": "colors",
       "difficulty": 2,
       "keywords": [
@@ -5514,7 +5017,6 @@
     {
       "id": "colors_498",
       "text": "I see many blue beds.",
-      "audio_path": "assets/audio/colors/qhs_9a764455-3feb-4c4c-b246-aabc7cd22d19.mp3",
       "category": "colors",
       "difficulty": 2,
       "keywords": [
@@ -5525,7 +5027,6 @@
     {
       "id": "colors_499",
       "text": "The circle is purple.",
-      "audio_path": "assets/audio/colors/qhs_32a8c2c7-5d3e-4a20-90f6-9f7d9c663ef0.mp3",
       "category": "colors",
       "difficulty": 1,
       "keywords": [
@@ -5536,7 +5037,6 @@
     {
       "id": "colors_500",
       "text": "Draw a purple square.",
-      "audio_path": "assets/audio/colors/qhs_362acddf-f9b4-457c-bc04-7c4f9ea05b4f.mp3",
       "category": "colors",
       "difficulty": 2,
       "keywords": [
@@ -5547,7 +5047,6 @@
     {
       "id": "colors_501",
       "text": "I see many blue toys.",
-      "audio_path": "assets/audio/colors/qhs_634bc756-d7fd-4097-89b0-157c56ec2510.mp3",
       "category": "colors",
       "difficulty": 2,
       "keywords": [
@@ -5558,7 +5057,6 @@
     {
       "id": "colors_502",
       "text": "I see many green cups.",
-      "audio_path": "assets/audio/colors/qhs_a31a3173-2f17-4fb6-9ae2-728551c167f4.mp3",
       "category": "colors",
       "difficulty": 2,
       "keywords": [
@@ -5569,7 +5067,6 @@
     {
       "id": "colors_503",
       "text": "The cup is blue.",
-      "audio_path": "assets/audio/colors/qhs_7a73033e-d37f-450c-88fe-43571d3a4199.mp3",
       "category": "colors",
       "difficulty": 1,
       "keywords": [
@@ -5580,7 +5077,6 @@
     {
       "id": "colors_504",
       "text": "I see many blue chairs.",
-      "audio_path": "assets/audio/colors/qhs_0a2a9fb8-65c8-4e50-9d3c-ba29a111fcb7.mp3",
       "category": "colors",
       "difficulty": 2,
       "keywords": [
@@ -5591,7 +5087,6 @@
     {
       "id": "colors_505",
       "text": "The square is red.",
-      "audio_path": "assets/audio/colors/qhs_b54c6f42-ab1b-4610-81ca-9357b4016fe4.mp3",
       "category": "colors",
       "difficulty": 1,
       "keywords": [
@@ -5602,7 +5097,6 @@
     {
       "id": "colors_506",
       "text": "Is the chair a triangle?",
-      "audio_path": "assets/audio/colors/qhs_6c0bcedc-88c1-48b7-a157-f830b8f50e49.mp3",
       "category": "colors",
       "difficulty": 2,
       "keywords": [
@@ -5613,7 +5107,6 @@
     {
       "id": "colors_507",
       "text": "The clothes is yellow.",
-      "audio_path": "assets/audio/colors/qhs_c1829990-07ec-4787-a965-2ce4ae4a2ebb.mp3",
       "category": "colors",
       "difficulty": 1,
       "keywords": [
@@ -5624,7 +5117,6 @@
     {
       "id": "colors_508",
       "text": "The toy is green.",
-      "audio_path": "assets/audio/colors/qhs_a363f717-4e2e-4a32-b1fa-da8cbf90766c.mp3",
       "category": "colors",
       "difficulty": 1,
       "keywords": [
@@ -5635,7 +5127,6 @@
     {
       "id": "colors_509",
       "text": "The chair is purple.",
-      "audio_path": "assets/audio/colors/qhs_0e46e1bb-608d-430b-a2fc-35b9681eec69.mp3",
       "category": "colors",
       "difficulty": 1,
       "keywords": [
@@ -5646,7 +5137,6 @@
     {
       "id": "colors_510",
       "text": "The chair is blue.",
-      "audio_path": "assets/audio/colors/qhs_4e1d3f90-6a59-47ca-8b29-547989719656.mp3",
       "category": "colors",
       "difficulty": 1,
       "keywords": [
@@ -5657,7 +5147,6 @@
     {
       "id": "colors_511",
       "text": "Is the clothes a star?",
-      "audio_path": "assets/audio/colors/qhs_8f545a63-db8e-4b13-9e36-54aa4d0b2258.mp3",
       "category": "colors",
       "difficulty": 2,
       "keywords": [
@@ -5668,7 +5157,6 @@
     {
       "id": "colors_512",
       "text": "The book is yellow.",
-      "audio_path": "assets/audio/colors/qhs_4dea12a4-7e72-42d5-9f0e-f852b9083ec5.mp3",
       "category": "colors",
       "difficulty": 1,
       "keywords": [
@@ -5679,7 +5167,6 @@
     {
       "id": "colors_513",
       "text": "The square is blue.",
-      "audio_path": "assets/audio/colors/qhs_1c60b787-1ad7-4a74-b820-42736a1976c7.mp3",
       "category": "colors",
       "difficulty": 1,
       "keywords": [
@@ -5690,7 +5177,6 @@
     {
       "id": "colors_514",
       "text": "I see many yellow cups.",
-      "audio_path": "assets/audio/colors/qhs_d471446e-6fce-4a65-b6f7-85400585c8d0.mp3",
       "category": "colors",
       "difficulty": 2,
       "keywords": [
@@ -5701,7 +5187,6 @@
     {
       "id": "colors_515",
       "text": "I see many green chairs.",
-      "audio_path": "assets/audio/colors/qhs_023f3879-0850-4725-89ba-6d2a85215369.mp3",
       "category": "colors",
       "difficulty": 2,
       "keywords": [
@@ -5712,7 +5197,6 @@
     {
       "id": "colors_516",
       "text": "I see many red books.",
-      "audio_path": "assets/audio/colors/qhs_cda524aa-d4dc-48af-bfc5-ab12ae661f3f.mp3",
       "category": "colors",
       "difficulty": 2,
       "keywords": [
@@ -5723,7 +5207,6 @@
     {
       "id": "colors_517",
       "text": "Draw a blue square.",
-      "audio_path": "assets/audio/colors/qhs_c75278c3-7fee-461b-923c-46b1e8952f8e.mp3",
       "category": "colors",
       "difficulty": 2,
       "keywords": [
@@ -5734,7 +5217,6 @@
     {
       "id": "colors_518",
       "text": "Draw a yellow triangle.",
-      "audio_path": "assets/audio/colors/qhs_6c333d74-8bc8-4447-9c36-28c331e98cb0.mp3",
       "category": "colors",
       "difficulty": 2,
       "keywords": [
@@ -5745,7 +5227,6 @@
     {
       "id": "colors_519",
       "text": "The triangle is green.",
-      "audio_path": "assets/audio/colors/qhs_99b2ba0c-7332-4b76-8b9f-77ea9b6947b3.mp3",
       "category": "colors",
       "difficulty": 1,
       "keywords": [
@@ -5756,7 +5237,6 @@
     {
       "id": "colors_520",
       "text": "I see many yellow clothess.",
-      "audio_path": "assets/audio/colors/qhs_c221176c-3cde-406e-9602-659387dac83e.mp3",
       "category": "colors",
       "difficulty": 2,
       "keywords": [
@@ -5767,7 +5247,6 @@
     {
       "id": "colors_521",
       "text": "Draw a yellow square.",
-      "audio_path": "assets/audio/colors/qhs_437b2cca-047f-4db4-9411-cbc4239a1146.mp3",
       "category": "colors",
       "difficulty": 2,
       "keywords": [
@@ -5778,7 +5257,6 @@
     {
       "id": "colors_522",
       "text": "Is the cup a square?",
-      "audio_path": "assets/audio/colors/qhs_7b2f39ac-ab06-4a66-89dc-13b2fa64839c.mp3",
       "category": "colors",
       "difficulty": 2,
       "keywords": [
@@ -5789,7 +5267,6 @@
     {
       "id": "colors_523",
       "text": "Draw a purple star.",
-      "audio_path": "assets/audio/colors/qhs_d3708735-2646-4f2a-8a00-4088c0e0339a.mp3",
       "category": "colors",
       "difficulty": 2,
       "keywords": [
@@ -5800,7 +5277,6 @@
     {
       "id": "colors_524",
       "text": "The star is green.",
-      "audio_path": "assets/audio/colors/qhs_c6cb44d5-7145-4fd4-bfc1-d478cdea5bee.mp3",
       "category": "colors",
       "difficulty": 1,
       "keywords": [
@@ -5811,7 +5287,6 @@
     {
       "id": "colors_525",
       "text": "I see many purple beds.",
-      "audio_path": "assets/audio/colors/qhs_2f78a4c8-4e26-4a05-9820-0a244b9719d7.mp3",
       "category": "colors",
       "difficulty": 2,
       "keywords": [
@@ -5822,7 +5297,6 @@
     {
       "id": "colors_526",
       "text": "The triangle is purple.",
-      "audio_path": "assets/audio/colors/qhs_eed1f1a6-b50b-448a-9cad-86bcecb856b5.mp3",
       "category": "colors",
       "difficulty": 1,
       "keywords": [
@@ -5833,7 +5307,6 @@
     {
       "id": "colors_527",
       "text": "Is the cup a triangle?",
-      "audio_path": "assets/audio/colors/qhs_3b0eb41c-c0a5-42fb-ba2e-103ec57b2e71.mp3",
       "category": "colors",
       "difficulty": 2,
       "keywords": [
@@ -5844,7 +5317,6 @@
     {
       "id": "colors_528",
       "text": "The book is orange.",
-      "audio_path": "assets/audio/colors/qhs_f666f42f-6321-4888-8f10-a40b17b05a00.mp3",
       "category": "colors",
       "difficulty": 1,
       "keywords": [
@@ -5855,7 +5327,6 @@
     {
       "id": "colors_529",
       "text": "I see many yellow chairs.",
-      "audio_path": "assets/audio/colors/qhs_b53d0f1d-a6e8-4d12-8e38-f0c56adf14c9.mp3",
       "category": "colors",
       "difficulty": 2,
       "keywords": [
@@ -5866,7 +5337,6 @@
     {
       "id": "colors_530",
       "text": "The cup is yellow.",
-      "audio_path": "assets/audio/colors/qhs_ec7fd64e-4547-4b4b-92ca-64aaea05feef.mp3",
       "category": "colors",
       "difficulty": 1,
       "keywords": [
@@ -5877,7 +5347,6 @@
     {
       "id": "colors_531",
       "text": "The cup is pink.",
-      "audio_path": "assets/audio/colors/qhs_974bb1a5-c5f7-47c6-b66f-6e3146402673.mp3",
       "category": "colors",
       "difficulty": 1,
       "keywords": [
@@ -5888,7 +5357,6 @@
     {
       "id": "colors_532",
       "text": "The square is pink.",
-      "audio_path": "assets/audio/colors/qhs_0663b9bd-7b08-4547-96af-d0fcd20288d8.mp3",
       "category": "colors",
       "difficulty": 1,
       "keywords": [
@@ -5899,7 +5367,6 @@
     {
       "id": "colors_533",
       "text": "Is the book a square?",
-      "audio_path": "assets/audio/colors/qhs_767562e1-4b9f-423a-9994-6e2c04b95e3e.mp3",
       "category": "colors",
       "difficulty": 2,
       "keywords": [
@@ -5910,7 +5377,6 @@
     {
       "id": "colors_534",
       "text": "The circle is blue.",
-      "audio_path": "assets/audio/colors/qhs_6317a14c-4893-4021-916d-b5e8cba3d8e2.mp3",
       "category": "colors",
       "difficulty": 1,
       "keywords": [
@@ -5921,7 +5387,6 @@
     {
       "id": "colors_535",
       "text": "Is the toy a circle?",
-      "audio_path": "assets/audio/colors/qhs_da445929-74ab-4802-9676-f4c2903a9cea.mp3",
       "category": "colors",
       "difficulty": 2,
       "keywords": [
@@ -5932,7 +5397,6 @@
     {
       "id": "colors_536",
       "text": "Is the chair a circle?",
-      "audio_path": "assets/audio/colors/qhs_d1734a14-bd34-46ab-ab97-1e26e58fb834.mp3",
       "category": "colors",
       "difficulty": 2,
       "keywords": [
@@ -5943,7 +5407,6 @@
     {
       "id": "colors_537",
       "text": "Draw a yellow circle.",
-      "audio_path": "assets/audio/colors/qhs_e334fd0d-1543-4b1f-897a-9086a6daa340.mp3",
       "category": "colors",
       "difficulty": 2,
       "keywords": [
@@ -5954,7 +5417,6 @@
     {
       "id": "colors_538",
       "text": "Is the clothes a circle?",
-      "audio_path": "assets/audio/colors/qhs_994e16ee-db70-4129-b265-e63c9d70d446.mp3",
       "category": "colors",
       "difficulty": 2,
       "keywords": [
@@ -5965,7 +5427,6 @@
     {
       "id": "colors_539",
       "text": "Is the book a circle?",
-      "audio_path": "assets/audio/colors/qhs_edfca71a-406d-48ab-8c0f-1dc9677c7b17.mp3",
       "category": "colors",
       "difficulty": 2,
       "keywords": [
@@ -5976,7 +5437,6 @@
     {
       "id": "colors_540",
       "text": "The chair is red.",
-      "audio_path": "assets/audio/colors/qhs_1dabab66-db75-4144-8647-3ed881673e4e.mp3",
       "category": "colors",
       "difficulty": 1,
       "keywords": [
@@ -5987,7 +5447,6 @@
     {
       "id": "colors_541",
       "text": "Is the cup a star?",
-      "audio_path": "assets/audio/colors/qhs_bb41e0d9-baee-469e-b119-3d5d0057c943.mp3",
       "category": "colors",
       "difficulty": 2,
       "keywords": [
@@ -5998,7 +5457,6 @@
     {
       "id": "colors_542",
       "text": "Draw a orange square.",
-      "audio_path": "assets/audio/colors/qhs_d2181f28-003d-479f-a6a0-2ee226183d5f.mp3",
       "category": "colors",
       "difficulty": 2,
       "keywords": [
@@ -6009,7 +5467,6 @@
     {
       "id": "colors_543",
       "text": "The toy is purple.",
-      "audio_path": "assets/audio/colors/qhs_e7f0023c-8595-4222-b51f-50d7636ab325.mp3",
       "category": "colors",
       "difficulty": 1,
       "keywords": [
@@ -6020,7 +5477,6 @@
     {
       "id": "colors_544",
       "text": "The toy is red.",
-      "audio_path": "assets/audio/colors/qhs_76a854c8-e012-44dd-8771-41e82c934d66.mp3",
       "category": "colors",
       "difficulty": 1,
       "keywords": [
@@ -6031,7 +5487,6 @@
     {
       "id": "colors_545",
       "text": "The clothes is purple.",
-      "audio_path": "assets/audio/colors/qhs_46ed910c-a633-40d8-a5be-aa35c1716750.mp3",
       "category": "colors",
       "difficulty": 1,
       "keywords": [
@@ -6042,7 +5497,6 @@
     {
       "id": "colors_546",
       "text": "I see many red clothess.",
-      "audio_path": "assets/audio/colors/qhs_86e46b7d-7f4c-4fbf-b2c8-4cec0522ff11.mp3",
       "category": "colors",
       "difficulty": 2,
       "keywords": [
@@ -6053,7 +5507,6 @@
     {
       "id": "colors_547",
       "text": "The square is green.",
-      "audio_path": "assets/audio/colors/qhs_e39a7aaf-0564-4bd7-b438-c756a68eb3e6.mp3",
       "category": "colors",
       "difficulty": 1,
       "keywords": [
@@ -6064,7 +5517,6 @@
     {
       "id": "colors_548",
       "text": "Is the chair a square?",
-      "audio_path": "assets/audio/colors/qhs_d5aa121f-9207-4c8b-a315-54e9d4cf95d5.mp3",
       "category": "colors",
       "difficulty": 2,
       "keywords": [
@@ -6075,7 +5527,6 @@
     {
       "id": "colors_549",
       "text": "The clothes is blue.",
-      "audio_path": "assets/audio/colors/qhs_a9a364bb-2aa9-479b-93ee-7e942eaad5eb.mp3",
       "category": "colors",
       "difficulty": 1,
       "keywords": [
@@ -6086,7 +5537,6 @@
     {
       "id": "colors_550",
       "text": "The star is orange.",
-      "audio_path": "assets/audio/colors/qhs_0cdc9d9e-7f57-439d-aa4a-45eef4fe0859.mp3",
       "category": "colors",
       "difficulty": 1,
       "keywords": [
@@ -6097,7 +5547,6 @@
     {
       "id": "colors_551",
       "text": "Is the chair a star?",
-      "audio_path": "assets/audio/colors/qhs_48846715-9ab2-4251-98c1-187d3be84d11.mp3",
       "category": "colors",
       "difficulty": 2,
       "keywords": [
@@ -6108,7 +5557,6 @@
     {
       "id": "colors_552",
       "text": "I see many pink clothess.",
-      "audio_path": "assets/audio/colors/qhs_183c180c-3826-406a-9273-26ae63205458.mp3",
       "category": "colors",
       "difficulty": 2,
       "keywords": [
@@ -6119,7 +5567,6 @@
     {
       "id": "colors_553",
       "text": "The triangle is blue.",
-      "audio_path": "assets/audio/colors/qhs_e2ab1d6f-2d54-4db6-a53c-0b8861b0e7b0.mp3",
       "category": "colors",
       "difficulty": 1,
       "keywords": [
@@ -6130,7 +5577,6 @@
     {
       "id": "colors_554",
       "text": "Draw a pink circle.",
-      "audio_path": "assets/audio/colors/qhs_d82c602d-ff04-4ecf-b7eb-e828035fec55.mp3",
       "category": "colors",
       "difficulty": 2,
       "keywords": [
@@ -6141,7 +5587,6 @@
     {
       "id": "colors_555",
       "text": "Is the cup a circle?",
-      "audio_path": "assets/audio/colors/qhs_f14510d6-27ae-4533-8685-2f9e67c4a1b4.mp3",
       "category": "colors",
       "difficulty": 2,
       "keywords": [
@@ -6152,7 +5597,6 @@
     {
       "id": "colors_556",
       "text": "Is the clothes a triangle?",
-      "audio_path": "assets/audio/colors/qhs_fe466eac-9880-4540-a05e-edbebe6299f9.mp3",
       "category": "colors",
       "difficulty": 2,
       "keywords": [
@@ -6163,7 +5607,6 @@
     {
       "id": "colors_557",
       "text": "I see many pink beds.",
-      "audio_path": "assets/audio/colors/qhs_900eb135-a9b1-47bb-ae50-b4167822c4fa.mp3",
       "category": "colors",
       "difficulty": 2,
       "keywords": [
@@ -6174,7 +5617,6 @@
     {
       "id": "colors_558",
       "text": "The square is orange.",
-      "audio_path": "assets/audio/colors/qhs_34bd95e6-78c5-4887-b05e-2a4014fb8990.mp3",
       "category": "colors",
       "difficulty": 1,
       "keywords": [
@@ -6185,7 +5627,6 @@
     {
       "id": "colors_559",
       "text": "Draw a green circle.",
-      "audio_path": "assets/audio/colors/qhs_02f2419e-50ff-4ddc-bc05-741f345d913d.mp3",
       "category": "colors",
       "difficulty": 2,
       "keywords": [
@@ -6196,7 +5637,6 @@
     {
       "id": "colors_560",
       "text": "Draw a blue circle.",
-      "audio_path": "assets/audio/colors/qhs_b6016ebe-2136-412c-9a73-2f578bb98d9a.mp3",
       "category": "colors",
       "difficulty": 2,
       "keywords": [
@@ -6207,7 +5647,6 @@
     {
       "id": "colors_561",
       "text": "The chair is green.",
-      "audio_path": "assets/audio/colors/qhs_1020e5aa-d62f-42bb-8bf9-b4b13c7b3d56.mp3",
       "category": "colors",
       "difficulty": 1,
       "keywords": [
@@ -6218,7 +5657,6 @@
     {
       "id": "colors_562",
       "text": "I see many yellow beds.",
-      "audio_path": "assets/audio/colors/qhs_0611653d-0b76-4457-995e-2bd905c0c833.mp3",
       "category": "colors",
       "difficulty": 2,
       "keywords": [
@@ -6229,7 +5667,6 @@
     {
       "id": "colors_563",
       "text": "The square is yellow.",
-      "audio_path": "assets/audio/colors/qhs_c78932ef-8425-443e-8849-e72ca99515d1.mp3",
       "category": "colors",
       "difficulty": 1,
       "keywords": [
@@ -6240,7 +5677,6 @@
     {
       "id": "colors_564",
       "text": "I see many orange clothess.",
-      "audio_path": "assets/audio/colors/qhs_8db2e52e-f427-48b6-9b8b-ce55c1948db2.mp3",
       "category": "colors",
       "difficulty": 2,
       "keywords": [
@@ -6251,7 +5687,6 @@
     {
       "id": "colors_565",
       "text": "The star is purple.",
-      "audio_path": "assets/audio/colors/qhs_25578d7d-56e4-468c-993c-71e8c051b447.mp3",
       "category": "colors",
       "difficulty": 1,
       "keywords": [
@@ -6262,7 +5697,6 @@
     {
       "id": "colors_566",
       "text": "Is the toy a triangle?",
-      "audio_path": "assets/audio/colors/qhs_0de6e325-aaa4-46f9-a2d7-b45b5a912515.mp3",
       "category": "colors",
       "difficulty": 2,
       "keywords": [
@@ -6273,7 +5707,6 @@
     {
       "id": "colors_567",
       "text": "The star is yellow.",
-      "audio_path": "assets/audio/colors/qhs_9f02f7cd-c659-451d-80bc-e248baf27d03.mp3",
       "category": "colors",
       "difficulty": 1,
       "keywords": [
@@ -6284,7 +5717,6 @@
     {
       "id": "colors_568",
       "text": "I see many red chairs.",
-      "audio_path": "assets/audio/colors/qhs_52e95111-0580-4b27-b9a5-1a841826fb32.mp3",
       "category": "colors",
       "difficulty": 2,
       "keywords": [
@@ -6295,7 +5727,6 @@
     {
       "id": "colors_569",
       "text": "The bed is purple.",
-      "audio_path": "assets/audio/colors/qhs_e8c00d40-98ab-4a60-b451-b833f19f7a92.mp3",
       "category": "colors",
       "difficulty": 1,
       "keywords": [
@@ -6306,7 +5737,6 @@
     {
       "id": "colors_570",
       "text": "Draw a yellow star.",
-      "audio_path": "assets/audio/colors/qhs_db6602b0-9db3-45e0-8d11-be7631b22cf9.mp3",
       "category": "colors",
       "difficulty": 2,
       "keywords": [
@@ -6317,7 +5747,6 @@
     {
       "id": "colors_571",
       "text": "Is the clothes a square?",
-      "audio_path": "assets/audio/colors/qhs_f2374b93-f3be-4d5b-bf71-8efcd04fdbcc.mp3",
       "category": "colors",
       "difficulty": 2,
       "keywords": [
@@ -6328,7 +5757,6 @@
     {
       "id": "colors_572",
       "text": "The cup is green.",
-      "audio_path": "assets/audio/colors/qhs_49c078e2-9e10-4100-b2db-02945eeb4974.mp3",
       "category": "colors",
       "difficulty": 1,
       "keywords": [
@@ -6339,7 +5767,6 @@
     {
       "id": "colors_573",
       "text": "I see many orange chairs.",
-      "audio_path": "assets/audio/colors/qhs_c9758374-8a4f-4212-b920-08a7efbb6e12.mp3",
       "category": "colors",
       "difficulty": 2,
       "keywords": [
@@ -6350,7 +5777,6 @@
     {
       "id": "colors_574",
       "text": "Draw a red triangle.",
-      "audio_path": "assets/audio/colors/qhs_e05728b7-c85a-494d-ba3c-c9edf190d000.mp3",
       "category": "colors",
       "difficulty": 2,
       "keywords": [
@@ -6361,7 +5787,6 @@
     {
       "id": "colors_575",
       "text": "The book is green.",
-      "audio_path": "assets/audio/colors/qhs_f05dd31b-5a9a-4462-add3-78634c9a3660.mp3",
       "category": "colors",
       "difficulty": 1,
       "keywords": [
@@ -6372,7 +5797,6 @@
     {
       "id": "colors_576",
       "text": "Is the bed a circle?",
-      "audio_path": "assets/audio/colors/qhs_6e6c3faa-5b9a-4a4b-8b96-39a84dd579da.mp3",
       "category": "colors",
       "difficulty": 2,
       "keywords": [
@@ -6383,7 +5807,6 @@
     {
       "id": "colors_577",
       "text": "I see many purple books.",
-      "audio_path": "assets/audio/colors/qhs_1142b54f-9643-40c6-8697-ede3e2959dcc.mp3",
       "category": "colors",
       "difficulty": 2,
       "keywords": [
@@ -6394,7 +5817,6 @@
     {
       "id": "colors_578",
       "text": "Draw a purple circle.",
-      "audio_path": "assets/audio/colors/qhs_883bd89d-fc1e-4043-b121-548b5adf6b93.mp3",
       "category": "colors",
       "difficulty": 2,
       "keywords": [
@@ -6405,7 +5827,6 @@
     {
       "id": "colors_579",
       "text": "The clothes is red.",
-      "audio_path": "assets/audio/colors/qhs_da2c328b-ffa9-454d-a55e-7b2721ac7e35.mp3",
       "category": "colors",
       "difficulty": 1,
       "keywords": [
@@ -6416,7 +5837,6 @@
     {
       "id": "colors_580",
       "text": "The star is pink.",
-      "audio_path": "assets/audio/colors/qhs_ce25cd68-51fa-4865-b1fd-627d3dd76e4a.mp3",
       "category": "colors",
       "difficulty": 1,
       "keywords": [
@@ -6427,7 +5847,6 @@
     {
       "id": "colors_581",
       "text": "The book is red.",
-      "audio_path": "assets/audio/colors/qhs_d114f002-a030-4e5c-915d-fa3894542875.mp3",
       "category": "colors",
       "difficulty": 1,
       "keywords": [
@@ -6438,7 +5857,6 @@
     {
       "id": "colors_582",
       "text": "I see many purple clothess.",
-      "audio_path": "assets/audio/colors/qhs_511d4de0-4910-4ebb-9e38-a83e5a5713cc.mp3",
       "category": "colors",
       "difficulty": 2,
       "keywords": [
@@ -6449,7 +5867,6 @@
     {
       "id": "colors_583",
       "text": "The star is red.",
-      "audio_path": "assets/audio/colors/qhs_eca8be9e-8a5a-4b58-84da-def5f4258221.mp3",
       "category": "colors",
       "difficulty": 1,
       "keywords": [
@@ -6460,7 +5877,6 @@
     {
       "id": "colors_584",
       "text": "The cup is red.",
-      "audio_path": "assets/audio/colors/qhs_9ee20882-4a1c-414c-b7b9-0ad68b99e3db.mp3",
       "category": "colors",
       "difficulty": 1,
       "keywords": [
