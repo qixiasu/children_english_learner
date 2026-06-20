@@ -64,5 +64,15 @@ ios/Runner.xcworkspace/xcuserdata/
 Thumbs.db
 Desktop.ini
 
-
+# Audio files (use TTS instead)
 *.mp3
+*.wav
+*.m4a
+assets/audio/
+
+# Claude Code settings (may contain secrets)
+.claude/settings.local.json
+scripts/dev_run.bat
+
+# CodeGraph
+.codegraph/
