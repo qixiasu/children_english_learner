@@ -1,4 +1,5 @@
 // lib/services/tts_service.dart
+import 'dart:async';
 import 'package:flutter_tts/flutter_tts.dart';
 
 /// TtsService encapsulates the flutter_tts package to provide
@@ -6,14 +7,23 @@ import 'package:flutter_tts/flutter_tts.dart';
 class TtsService {
   final FlutterTts _flutterTts = FlutterTts();
   bool _isInitialized = false;
-  bool _isPlaying = false;
   double _speechRate = 0.4; // Child-friendly speech rate
 
   // In-memory cache for durations of already-spoken sentences
   final Map<String, Duration> _durationCache = {};
 
+  final StreamController<void> _completionController = StreamController<void>.broadcast();
+
+  Stream<void> get onComplete => _completionController.stream;
+
   Future<void> _ensureInitialized() async {
     if (_isInitialized) return;
+
+    // 设置播放完成监听
+    _flutterTts.setCompletionHandler(() {
+      _completionController.add(null);
+    });
+
     await _flutterTts.setLanguage('en-US');
     await _flutterTts.setSpeechRate(_speechRate);
     await _flutterTts.setVolume(1.0);
@@ -30,7 +40,6 @@ class TtsService {
   /// Stops any ongoing speech playback.
   void stop() {
     _flutterTts.stop();
-    _isPlaying = false;
   }
 
   /// Sets the speech rate (0.1 to 1.0, child-friendly default is 0.4).
@@ -38,9 +47,6 @@ class TtsService {
     _speechRate = rate.clamp(0.1, 1.0);
     _flutterTts.setSpeechRate(_speechRate);
   }
-
-  /// Returns true if TTS is currently playing.
-  bool get isPlaying => _isPlaying;
 
   /// Returns cached duration for a given text, or null if not cached.
   Duration? getCachedDuration(String text) => _durationCache[text];
@@ -53,5 +59,6 @@ class TtsService {
   /// Disposes of the TTS service resources.
   void dispose() {
     _flutterTts.stop();
+    _completionController.close();
   }
 }

@@ -163,31 +163,29 @@ class _LearningScreenState extends State<LearningScreen>
     });
 
     try {
-      // 检查是否有本地音频
-      final hasLocalAudio = sentence.audioPath.isNotEmpty &&
-          !sentence.audioPath.startsWith('http');
-
-      if (hasLocalAudio) {
-        await _audioService.playSentence(sentence.audioPath,
-            volume: appProvider.settings.volume);
-      } else {
-        // 使用 TTS 播放
-        await _ttsService.speak(sentence.text);
-
-        // 请求翻译
-        try {
-          final translation = await _translationService.translate(sentence.text);
-          if (mounted) {
-            setState(() {
-              _currentTranslation = translation;
-              _showTranslation = true;
-            });
-          }
-        } catch (e) {
-          debugPrint('翻译失败: $e');
-        }
+      // 使用 TTS 播放
+      await _ttsService.speak(sentence.text);
+      // TTS speak() 同步返回，等待播放完成
+      await Future.delayed(const Duration(milliseconds: 1500));
+      if (mounted) {
+        setState(() {
+          _isPlaying = false;
+        });
       }
-    } on Exception catch (e) {
+
+      // 请求翻译
+      try {
+        final translation = await _translationService.translate(sentence.text);
+        if (mounted) {
+          setState(() {
+            _currentTranslation = translation;
+            _showTranslation = true;
+          });
+        }
+      } catch (e) {
+        debugPrint('翻译失败: $e');
+      }
+    } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
