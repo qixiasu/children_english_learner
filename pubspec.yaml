@@ -93,12 +93,6 @@ flutter:
   # Assets
   assets:
     - assets/data/sentences.json
-    - assets/audio/animals/
-    - assets/audio/family/
-    - assets/audio/school/
-    - assets/audio/food/
-    - assets/audio/transport/
-    - assets/audio/colors/
     - assets/animations/
     - assets/images/
 

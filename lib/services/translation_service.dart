@@ -39,7 +39,10 @@ class TranslationService {
   })  : _secretId = secretId,
         _secretKey = secretKey,
         _region = region,
-        _dio = dio ?? Dio();
+        _dio = dio ?? Dio(BaseOptions(
+          connectTimeout: const Duration(seconds: 10),
+          receiveTimeout: const Duration(seconds: 10),
+        ));
 
   /// Translates the given text from English to Chinese.
   /// Returns the translated text.
@@ -111,8 +114,8 @@ class TranslationService {
       'POST',
       '/',
       '',
-      'content-type:application/json',
-      'host:$_endpoint',
+      'content-type: application/json',
+      'host: $_endpoint',
       '',
       '$hashedPayload',
       '$_service-$_version',

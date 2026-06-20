@@ -8,10 +8,8 @@ import 'package:children_english_learner/providers/app_provider.dart';
 import 'package:children_english_learner/services/audio_service.dart';
 import 'package:children_english_learner/services/speech_assessment_service.dart';
 import 'package:children_english_learner/services/tts_service.dart';
-import 'package:children_english_learner/services/translation_service.dart';
 import 'package:children_english_learner/models/assessment_result.dart';
 import 'package:children_english_learner/models/sentence.dart';
-import 'package:children_english_learner/utils/constants.dart';
 import 'package:children_english_learner/widgets/audio_play_button.dart';
 import 'package:children_english_learner/widgets/recording_button.dart';
 import 'package:children_english_learner/widgets/assessment_result_card.dart';
@@ -34,7 +32,6 @@ class _LearningScreenState extends State<LearningScreen>
   late AudioService _audioService;
   late SpeechAssessmentService _assessmentService;
   late TtsService _ttsService;
-  late TranslationService _translationService;
 
   bool _isPlaying = false;
   bool _isRecording = false;
@@ -83,12 +80,8 @@ class _LearningScreenState extends State<LearningScreen>
     final provider = _parseApiProvider(appProvider.settings.assessmentProvider);
     _assessmentService = AssessmentServiceFactory.createService(provider);
     await _audioService.initialization;
-    // TTS 和翻译服务
+    // TTS 服务
     _ttsService = TtsService();
-    _translationService = TranslationService(
-      secretId: AppConstants.tencentSecretId,
-      secretKey: AppConstants.tencentSecretKey,
-    );
   }
 
   ApiProvider _parseApiProvider(String provider) {
@@ -173,17 +166,14 @@ class _LearningScreenState extends State<LearningScreen>
         });
       }
 
-      // 请求翻译
-      try {
-        final translation = await _translationService.translate(sentence.text);
+      // 使用本地翻译
+      if (sentence.translationZh != null && sentence.translationZh!.isNotEmpty) {
         if (mounted) {
           setState(() {
-            _currentTranslation = translation;
+            _currentTranslation = sentence.translationZh;
             _showTranslation = true;
           });
         }
-      } catch (e) {
-        debugPrint('翻译失败: $e');
       }
     } catch (e) {
       if (mounted) {
@@ -427,7 +417,6 @@ class _LearningScreenState extends State<LearningScreen>
     _audioService.dispose();
     _assessmentService.dispose();
     _ttsService.dispose();
-    _translationService.dispose();
     super.dispose();
   }
 
