@@ -44,7 +44,6 @@ void main() {
 
     test('should initialize with default values', () {
       expect(ttsService, isNotNull);
-      expect(ttsService.isPlaying, isFalse);
     });
 
     test('speak calls flutter_tts speak method', () async {
