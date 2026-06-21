@@ -24,7 +24,7 @@ class Sentence {
       id: json['id'] as String,
       text: json['text'] as String,
       translationZh: json['translation_zh'] as String?,
-      audioPath: json['audio_path'] as String,
+      audioPath: (json['audio_path'] as String?) ?? '',
       category: json['category'] as String,
       difficulty: json['difficulty'] as int,
       keywords: List.unmodifiable(List<String>.from(json['keywords'] ?? [])),
