@@ -36,15 +36,17 @@ class SentenceRepository {
   }
 
   Future<void> _importInitialSentences() async {
+    await _databaseService.insertSentences(await _loadInitialSentences());
+  }
+
+  /// 从 assets 加载内置句子到内存（不触碰数据库）
+  Future<List<Sentence>> _loadInitialSentences() async {
     final jsonString = await rootBundle.loadString('assets/data/sentences.json');
     final jsonData = json.decode(jsonString) as Map<String, dynamic>;
     final sentencesJson = jsonData['sentences'] as List<dynamic>;
-
-    final sentences = sentencesJson.map((sentenceJson) {
+    return sentencesJson.map((sentenceJson) {
       return Sentence.fromJson(sentenceJson as Map<String, dynamic>);
     }).toList();
-
-    await _databaseService.insertSentences(sentences);
   }
 
   /// 从 JSON 字符串批量导入句子（用于用户导入自己的数据）
@@ -61,11 +63,12 @@ class SentenceRepository {
     return sentences.length;
   }
 
-  /// 清空所有句子并重新导入（用于更新数据）
+  /// 清空所有句子并重新导入（用于更新内置数据；先加载成功再清空，避免空库）
   Future<int> reimportAllFromAssets() async {
     await initialize();
+    final sentences = await _loadInitialSentences();
     await _databaseService.deleteAllSentences();
-    await _importInitialSentences();
+    await _databaseService.insertSentences(sentences);
     return _databaseService.countSentences();
   }
 
@@ -102,6 +105,57 @@ class SentenceRepository {
     });
 
     return result;
+  }
+
+  /// 获取所有句子（内容管理页列表用）
+  Future<List<Sentence>> getAllSentences() async {
+    await initialize();
+    return _databaseService.getAllSentences();
+  }
+
+  /// 更新已有句子（校验规则与 addCustomSentence 一致）
+  Future<void> updateSentence({
+    required String id,
+    required String text,
+    String? translationZh,
+    required String category,
+    int difficulty = 2,
+    List<String> keywords = const [],
+    String? audioPath,
+  }) async {
+    await initialize();
+
+    if (text.trim().isEmpty) {
+      throw ArgumentError('句子文本不能为空');
+    }
+    if (text.length > 500) {
+      throw ArgumentError('句子文本不能超过 500 字符');
+    }
+    if (category.trim().isEmpty) {
+      throw ArgumentError('分类名称不能为空');
+    }
+    if (category.length > 50) {
+      throw ArgumentError('分类名称不能超过 50 字符');
+    }
+    if (keywords.length > 20) {
+      throw ArgumentError('关键词不能超过 20 个');
+    }
+
+    await _databaseService.updateSentence(
+      id: id,
+      text: text.trim(),
+      translationZh: translationZh,
+      category: category.trim(),
+      difficulty: difficulty,
+      keywords: keywords,
+      audioPath: audioPath,
+    );
+  }
+
+  /// 删除单个句子
+  Future<void> deleteSentence(String sentenceId) async {
+    await initialize();
+    await _databaseService.deleteSentence(sentenceId);
   }
 
   Future<List<Sentence>> searchSentences(String query) async {

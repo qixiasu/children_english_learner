@@ -249,5 +249,62 @@ void main() {
       // Assert
       expect(count, 3);
     });
+
+    test('should get all sentences', () async {
+      when(() => mockDatabaseService.getAllSentences())
+          .thenAnswer((_) async => testSentences);
+
+      final all = await repository.getAllSentences();
+
+      expect(all.length, 3);
+    });
+
+    test('should update sentence', () async {
+      when(() => mockDatabaseService.updateSentence(
+        id: any(named: 'id'),
+        text: any(named: 'text'),
+        translationZh: any(named: 'translationZh'),
+        category: any(named: 'category'),
+        difficulty: any(named: 'difficulty'),
+        keywords: any(named: 'keywords'),
+        audioPath: any(named: 'audioPath'),
+      )).thenAnswer((_) async => {});
+
+      await repository.updateSentence(
+        id: 'test1',
+        text: 'Updated text.',
+        translationZh: '更新',
+        category: 'family',
+        difficulty: 2,
+        keywords: const ['updated'],
+        audioPath: 'assets/updated.wav',
+      );
+
+      verify(() => mockDatabaseService.updateSentence(
+        id: 'test1',
+        text: 'Updated text.',
+        translationZh: '更新',
+        category: 'family',
+        difficulty: 2,
+        keywords: const ['updated'],
+        audioPath: 'assets/updated.wav',
+      )).called(1);
+    });
+
+    test('should throw ArgumentError when updating with empty text', () async {
+      expect(
+        () => repository.updateSentence(id: 'test1', text: '', category: 'animals'),
+        throwsA(isA<ArgumentError>()),
+      );
+    });
+
+    test('should delete sentence', () async {
+      when(() => mockDatabaseService.deleteSentence(any()))
+          .thenAnswer((_) async => {});
+
+      await repository.deleteSentence('test1');
+
+      verify(() => mockDatabaseService.deleteSentence('test1')).called(1);
+    });
   });
 }
