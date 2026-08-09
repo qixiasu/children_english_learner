@@ -47,7 +47,7 @@ echo "==> 5/7 配置环境变量 (~/.bashrc)"
 ENV_BLOCK='# >>> 口语喵 WSL 开发环境 >>>
 export ANDROID_HOME="$HOME/Android/Sdk"
 export JAVA_HOME="/usr/lib/jvm/java-17-openjdk-amd64"
-export PATH="$FLUTTER_ROOT/bin:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
+export PATH="$HOME/flutter/bin:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
 # <<< 口语喵 WSL 开发环境 <<<'
 # 幂等：仅当未包含标记时追加
 if ! grep -q '口语喵 WSL 开发环境' "$HOME/.bashrc"; then
