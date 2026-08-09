@@ -35,12 +35,6 @@
       "name": "颜色形状",
       "icon": "🎨",
       "description": "学习颜色和形状的英语表达"
-    },
-    {
-      "id": "daily",
-      "name": "日常生活",
-      "icon": "📅",
-      "description": "日常生活常用表达"
     }
   ],
   "sentences": [
