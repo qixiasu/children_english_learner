@@ -596,5 +596,68 @@ void main() {
       final sentence = await dbService.getSentenceById('difficulty_test');
       expect(sentence!.difficulty, 3);
     });
+
+    test('should update sentence fields', () async {
+      final now = DateTime.now();
+      final s = Sentence(
+        id: 'u1',
+        text: 'Hello world.',
+        audioPath: '',
+        category: 'animals',
+        difficulty: 1,
+        keywords: const ['hello'],
+        createdAt: now,
+      );
+      await dbService.insertSentences([s]);
+
+      await dbService.updateSentence(
+        id: 'u1',
+        text: 'Hello again.',
+        translationZh: '你好',
+        category: 'school',
+        difficulty: 2,
+        keywords: const ['hello', 'again'],
+        audioPath: 'assets/u1.mp3',
+      );
+
+      final updated = await dbService.getSentenceById('u1');
+      expect(updated, isNotNull);
+      expect(updated!.text, 'Hello again.');
+      expect(updated.translationZh, '你好');
+      expect(updated.category, 'school');
+      expect(updated.difficulty, 2);
+      expect(updated.keywords, contains('again'));
+      expect(updated.audioPath, 'assets/u1.mp3');
+    });
+
+    test('should delete sentence and its progress records', () async {
+      final s = Sentence(
+        id: 'd1',
+        text: 'Delete me.',
+        audioPath: '',
+        category: 'animals',
+        difficulty: 1,
+        keywords: const [],
+        createdAt: DateTime.now(),
+      );
+      await dbService.insertSentences([s]);
+      await dbService.updateUserProgress(
+        userId: 'user1',
+        sentenceId: 'd1',
+        score: 90,
+        stars: 3,
+      );
+
+      await dbService.deleteSentence('d1');
+
+      expect(await dbService.getSentenceById('d1'), isNull);
+      final db = await dbService.database;
+      final progress = await db.query(
+        'user_progress',
+        where: 'sentence_id = ?',
+        whereArgs: ['d1'],
+      );
+      expect(progress, isEmpty);
+    });
   });
 }

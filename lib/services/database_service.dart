@@ -591,6 +591,57 @@ class DatabaseService {
     }
   }
 
+  /// 更新句子字段
+  Future<void> updateSentence({
+    required String id,
+    required String text,
+    String? translationZh,
+    required String category,
+    required int difficulty,
+    List<String> keywords = const [],
+    String? audioPath,
+  }) async {
+    try {
+      final db = await database;
+      await db.update(
+        'sentences',
+        {
+          'text': text,
+          'translation_zh': translationZh,
+          'category': category,
+          'difficulty': difficulty,
+          'keywords': keywords.join(','),
+          'audio_path': audioPath ?? '',
+        },
+        where: 'id = ?',
+        whereArgs: [id],
+      );
+    } on Exception catch (e) {
+      debugPrint('Error in updateSentence: $e');
+      rethrow;
+    }
+  }
+
+  /// 删除句子及其关联的进度记录（外键约束要求先删 user_progress）
+  Future<void> deleteSentence(String sentenceId) async {
+    try {
+      final db = await database;
+      await db.delete(
+        'user_progress',
+        where: 'sentence_id = ?',
+        whereArgs: [sentenceId],
+      );
+      await db.delete(
+        'sentences',
+        where: 'id = ?',
+        whereArgs: [sentenceId],
+      );
+    } on Exception catch (e) {
+      debugPrint('Error in deleteSentence: $e');
+      rethrow;
+    }
+  }
+
   /// 根据ID获取单个句子
   Future<Sentence?> getSentenceById(String sentenceId) async {
     try {
@@ -607,6 +658,7 @@ class DatabaseService {
       return Sentence(
         id: maps.first['id'] as String,
         text: maps.first['text'] as String,
+        translationZh: maps.first['translation_zh'] as String?,
         audioPath: maps.first['audio_path'] as String,
         category: maps.first['category'] as String,
         difficulty: maps.first['difficulty'] as int,
