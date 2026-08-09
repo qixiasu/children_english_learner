@@ -18,6 +18,11 @@ class HomeScreen extends StatelessWidget {
         elevation: 4,
         actions: [
           IconButton(
+            icon: const Icon(Icons.library_books),
+            tooltip: '内容管理',
+            onPressed: () => context.push(AppRoutes.content),
+          ),
+          IconButton(
             icon: const Icon(Icons.emoji_events),
             tooltip: '我的徽章',
             onPressed: () => context.push(AppRoutes.badges),
