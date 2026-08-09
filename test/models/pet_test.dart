@@ -4,7 +4,7 @@ import 'package:children_english_learner/models/pet.dart';
 void main() {
   group('Pet - Constructor', () {
     test('creates Pet with all required fields', () {
-      final pet = Pet(
+      const pet = Pet(
         id: 'pet_cat',
         type: PetType.cat,
         name: '小喵',
@@ -22,7 +22,7 @@ void main() {
     });
 
     test('creates Pet with default unlocked false', () {
-      final pet = Pet(
+      const pet = Pet(
         id: 'pet_dog',
         type: PetType.dog,
         name: '小汪',
@@ -110,7 +110,7 @@ void main() {
     });
 
     test('preserves original when no changes', () {
-      final original = Pet(
+      const original = Pet(
         id: 'pet_cat',
         type: PetType.cat,
         name: '小喵',

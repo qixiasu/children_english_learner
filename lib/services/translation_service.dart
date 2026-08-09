@@ -117,7 +117,7 @@ class TranslationService {
       'content-type: application/json',
       'host: $_endpoint',
       '',
-      '$hashedPayload',
+      hashedPayload,
       '$_service-$_version',
     ].join('\n');
 

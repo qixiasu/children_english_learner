@@ -237,7 +237,7 @@ _resultCompleter = Completer<Map<String, dynamic>>();
       // 根据整体分数给出不同反馈
       if (score >= 90 && lowestScore >= 90) {
         // 高分：给出积极反馈
-        tips.add(PronunciationTip(
+        tips.add(const PronunciationTip(
           description: '太棒了！所有单词发音都很准确！',
           type: TipType.pronunciation,
         ));

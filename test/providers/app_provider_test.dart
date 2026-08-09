@@ -892,7 +892,7 @@ void main() {
 
     test('loadPets updates allPets and activePet', () async {
       // Arrange
-      final mockPet = Pet(
+      const mockPet = Pet(
         id: 'pet_cat',
         type: PetType.cat,
         name: '小喵',
@@ -919,7 +919,7 @@ void main() {
 
     test('setActivePet does nothing when pet is locked', () async {
       // Arrange
-      final lockedPet = Pet(
+      const lockedPet = Pet(
         id: 'pet_dog',
         type: PetType.dog,
         name: '小汪',
@@ -937,7 +937,7 @@ void main() {
 
     test('setActivePet calls service when pet is unlocked', () async {
       // Arrange
-      final unlockedPet = Pet(
+      const unlockedPet = Pet(
         id: 'pet_dog',
         type: PetType.dog,
         name: '小汪',
