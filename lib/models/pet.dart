@@ -59,6 +59,19 @@ class Pet {
     );
   }
 
+  static bool _toBool(dynamic value) {
+    if (value is bool) return value;
+    if (value is num) return value != 0;
+    return value == true;
+  }
+
+  static DateTime? _toDateTime(dynamic value) {
+    if (value == null) return null;
+    if (value is int) return DateTime.fromMillisecondsSinceEpoch(value);
+    if (value is String) return DateTime.parse(value);
+    return null;
+  }
+
   static String getPetName(PetType type) {
     switch (type) {
       case PetType.cat:
@@ -135,11 +148,9 @@ class Pet {
       ),
       name: json['name'] as String,
       emoji: json['emoji'] as String,
-      isUnlocked: json['is_unlocked'] as bool? ?? false,
-      unlockedAt: json['unlocked_at'] != null
-          ? DateTime.parse(json['unlocked_at'] as String)
-          : null,
-      isActive: json['is_active'] as bool? ?? false,
+      isUnlocked: _toBool(json['is_unlocked']),
+      unlockedAt: _toDateTime(json['unlocked_at']),
+      isActive: _toBool(json['is_active']),
     );
   }
 }
