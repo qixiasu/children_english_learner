@@ -76,3 +76,9 @@ scripts/dev_run.bat
 
 # CodeGraph
 .codegraph/
+
+# SDD/Superpowers work directory
+.superpowers/
+
+# Obfuscation output (--split-debug-info)
+/debug-info/
